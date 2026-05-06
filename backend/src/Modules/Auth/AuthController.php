@@ -61,6 +61,8 @@ class AuthController
     // Auth logs
     public function authLogs()
     {
-        echo json_encode($this->service->getAuthLogs());
+        echo json_encode(
+            $this->service->getAuthLogs()
+        );
     }
 }

@@ -1,3 +1,6 @@
 export const API = {
-    LOCAL: 'http://localhost/THERMONTA_PORTAL/php'
+    BACKEND_URL: { 
+        LOCAL: 'http://localhost/APLIKACE_TERMONTA/backend/public',
+        PUBLIC: 'https://portal-vs-2026.cz/backend/public'
+    }
 }

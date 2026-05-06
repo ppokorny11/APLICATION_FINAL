@@ -14,9 +14,9 @@ class AuditService {
         $this->midle = new AuthMiddleware();
     }
 
-    public function getAll() 
+    public function getAllLogs(string $search, int $page, int $limit, string $sort, string $dir): array
     {
-        return $this->repo->getAllLogs();
+        return $this->repo->getAllLogs($search, $page, $limit, $sort, $dir);
     }
 
     public function insertLog(string $action, string $description):array

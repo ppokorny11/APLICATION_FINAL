@@ -1,10 +1,17 @@
-<div class="container">
+<div class="container nadpis-container">
     <div class="row">
         <div class="col-md-6">
-            <h3 class="title-position">
+            <h3 class="">
                 <i class="bi nadpis-item" [ngClass]="ICON.MENU.USERS_ONLINE"></i>
                 <span class="nadpis-text">{{title()}}</span>
             </h3>
+        </div>
+        <div class="col-md-2">
+            <h6 class="search-text">{{GLOBAL.SEARCH.SEARCH_LOGS_TEXT}}</h6>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" placeholder="{{GLOBAL.SEARCH.SEARCH_PLACEHOLDER}}"
+                (input)="onSearch($any($event.target).value)" />
         </div>
     </div>
 </div>
@@ -14,22 +21,60 @@
         <table class="table table-striped ">
             <thead>
                 <tr>
-                    <th>{{ONLINE.ONLINE_USERS.FIRST_NAME}}</th>
-                    <th>{{ONLINE.ONLINE_USERS.SURNAME}}</th>
-                    <th>{{ONLINE.ONLINE_USERS.EMAIL}}</th>
-                    <th>{{ONLINE.ONLINE_USERS.PHONE}}</th>
+                    <th>{{AUDIT.AUTH_LOGS.SURNAME_NAME}}</th>
+                    <th>{{AUDIT.AUTH_LOGS.EMAIL}}</th>
+                    <th>{{AUDIT.AUTH_LOGS.ACTION}}</th>
+                    <th>{{AUDIT.AUTH_LOGS.CREATED_AT}}</th>
+                    <th>{{AUDIT.AUTH_LOGS.DESCRIPTION}}</th>
                 </tr>
             </thead>
             <tbody>
-                @for (u of users(); track u.id) {
-                <tr> 
-                    <td>{{u.first_name}}</td>
-                    <td>{{u.surname}}</td>
+                @for (u of authLogs(); track u.id) {
+                <tr>
+                    <td>{{u.first_name}} {{u.surname}}</td>
                     <td>{{u.email}}</td>
-                    <td>{{u.phone}}</td>
+                    <td>{{u.action}}</td>
+                    <td>{{u.created_at}}</td>
+                    <td>{{u.description}}</td>
                 </tr>
                 }
             </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2">
+                        <div class="d-flex justify-content-between mt-3">
+
+                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
+                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
+                            </button>
+
+                            <span class="page-text">
+                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
+                            </span>
+
+                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
+                                {{GLOBAL.PAGINATOG.NEXT}} →
+                            </button>
+
+                        </div>
+                    </td>
+                    <td colspan="1">
+                        <div class="count-page-text">
+                            <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>
+                        </div>
+                    </td>
+                    <td colspan="1">
+                        <select class="form-select w-auto input-search" [ngModel]="limit()"
+                            (ngModelChange)="changeLimit($event)">
+                            <option [ngValue]="10">10</option>
+                            <option [ngValue]="25">25</option>
+                            <option [ngValue]="50">50</option>
+                            <option [ngValue]="100">100</option>
+                        </select>
+                    </td>
+                    <td colspan="1"></td>
+                </tr>
+            </tfoot>
         </table>
     </div>
 </div>

@@ -36,6 +36,11 @@ export const ICONS = {
         EXCHANGERS: 'bi-lightning-charge-fill',
         EXCHANGER_ADD: 'bi-plus-circle',
         EXCHANGER_LIST: 'bi-card-list',
+
+        // REPORTS
+        REPORTS: 'bi-graph-up',
+        REPORT_ONLINE: 'bi-wifi',
+        REPORT_AUTHLOGS: 'bi-journal-text'
     },
 
     COMPANY: {

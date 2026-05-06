@@ -60,6 +60,7 @@ export class Main implements OnInit {
     else if (url.includes('/contact')) this.openedMenu = 'contact';
     else if (url.includes('/station')) this.openedMenu = 'station';
     else if (url.includes('/exchanger')) this.openedMenu = 'exchanger';
+    else if (url.includes('/report')) this.openedMenu = 'report';
     else this.openedMenu = null;
   }
 

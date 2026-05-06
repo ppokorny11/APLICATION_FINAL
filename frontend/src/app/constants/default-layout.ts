@@ -22,7 +22,12 @@ export const DEFAULT = {
         // EXCHANGERS
         EXCHANGER_TITLE: 'Výměníkové stanice',
         EXCHANGER_ADD: 'Přidat',
-        EXCHANGER_LIST: 'Seznam'
+        EXCHANGER_LIST: 'Seznam',
+
+        // REPORTS
+        REPORT_TITLE: 'Přehledy',
+        REPORT_ONLINE: 'Online uživatelé',
+        REPORT_AUTHLOGS: 'Logy - přehledy',
     },
 
     USER: {

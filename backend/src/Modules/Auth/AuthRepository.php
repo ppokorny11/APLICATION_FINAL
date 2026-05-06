@@ -161,11 +161,7 @@ class AuthRepository
     public function getAuthLogs()
     {
         $stmt = $this->db->query("
-            SELECT a.*, u.* 
-            FROM auth_logs a
-            JOIN users u ON u.id = a.user_id
-            ORDER BY created_at DESC
-            LIMIT 50
+            SELECT * FROM `auth_logs` ORDER BY `id` DESC
         ");
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
