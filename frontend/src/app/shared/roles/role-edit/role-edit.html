@@ -1,0 +1,14 @@
+<h3>Práva role</h3>
+
+@for (p of permissions(); track p.id) {
+  <div>
+    <input
+      type="checkbox"
+      [checked]="selected().includes(p.id)"
+      (change)="toggle(p.id)"
+    />
+    {{ p.name }}
+  </div>
+}
+
+<button (click)="save()">Uložit</button>

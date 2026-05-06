@@ -1,0 +1,74 @@
+<?php
+namespace App\Core;
+
+use App\Middleware\AuthMiddleware;
+use App\Middleware\PermissionMiddleware;
+use App\Modules\Auth\AuthController;
+use App\Modules\Audit\AuditController;
+use App\Core\Ping;
+
+
+$router->post('/api/login', [AuthController::class, 'login']);
+$router->get('/api/me', [AuthController::class, 'me']);
+$router->post('/api/logout', [AuthController::class, 'logout']);
+
+$router->post('/api/request-password', [AuthController::class, 'requestPassword']);
+$router->post('/api/reset-password', [AuthController::class, 'resetPassword']);
+
+/* LOGS and ONLINE USERS */
+$router->get('/api/online-users', [AuthController::class, 'onlineUsers']);
+$router->get('/api/auth-logs', [AuditController::class, 'getLogs']);
+$router->get('/api/ping', [Ping::class, 'index']);
+
+/* USERS */
+use App\Modules\Users\UserController;
+
+$router->get('/api/users', [UserController::class, 'index']);
+$router->post('/api/users', [UserController::class, 'store']);
+$router->put('/api/users/toggle/deactivate/{id}', [UserController::class, 'toggleDeactivate']);
+$router->put('/api/users/toggle/activate/{id}', [UserController::class, 'toggleActivate']);
+$router->get('/api/users/{id}', [UserController::class, 'show']);
+$router->put('/api/users/{id}', [UserController::class, 'update']);
+$router->delete('/api/users/{id}', [UserController::class, 'delete']);
+$router->get('/api/users/check-email', [UserController::class, 'checkEmail']);
+
+/* ROLES - PERMISSIONS */
+use App\Modules\RBAC\RBACController;
+
+$router->get('/api/roles', [RBACController::class, 'index']);
+$router->get('/api/roles/{id}', [RBACController::class, 'show']);
+$router->put('/api/roles/permissions/{id}', [RBACController::class, 'updatePermissions']);
+$router->get('/api/permissions', [RBACController::class, 'permissions']);
+
+/* CONTACS */
+use App\Modules\Contacts\ContactController;
+
+$router->get('/api/contacts', [ContactController::class, 'index']);
+$router->get('/api/contacts/{id}', [ContactController::class, 'show']);
+$router->post('/api/contacts', [ContactController::class, 'store']);
+$router->put('/api/contacts/{id}', [ContactController::class, 'update']);
+$router->delete('/api/contacts/{id}', [ContactController::class, 'delete']);
+
+/* STATIONS OLD */
+use App\Modules\StationOld\StationController;
+
+$router->get('/api/stations-old', [StationController::class, 'index']);
+$router->get('/api/stations-old/{id}', [StationController::class, 'show']);
+$router->post('/api/stations-old', [StationController::class, 'store']);
+$router->put('/api/stations-old/basic/{id}', [StationController::class, 'updateBasic']);
+$router->put('/api/stations-old/site/{id}', [StationController::class, 'updateSite']);
+$router->put('/api/stations-old/software/{id}', [StationController::class, 'updateSoftware']);
+$router->delete('/api/stations-old/{id}', [StationController::class, 'delete']);
+
+/* EXCHANGERS */
+use App\Modules\Exchangers\ExchangerController;
+
+$router->get('/api/exchangers', [ExchangerController::class, 'index']);
+$router->get('/api/exchangers/{id}', [ExchangerController::class, 'show']);
+$router->get('/api/exchangers/header/{id}', [ExchangerController::class, 'getHeaderDetails']);
+$router->post('/api/exchangers/basic', [ExchangerController::class, 'store']);
+$router->put('/api/exchangers/basic/{id}', [ExchangerController::class, 'updateBasic']);
+$router->put('/api/exchangers/site/{id}', [ExchangerController::class, 'updateSite']);
+$router->put('/api/exchangers/software/{id}', [ExchangerController::class, 'updateSoftware']);
+$router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 'updateDocumentation']);
+$router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);

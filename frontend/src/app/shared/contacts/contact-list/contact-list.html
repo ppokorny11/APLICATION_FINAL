@@ -1,0 +1,104 @@
+<div class="container add-container">
+    <div class="row">
+        <div class="col-md-10"></div>
+        <div class="col-md-2 add-button-container">
+            <button class="btn btn-add-private" (click)="addContact()">
+                {{GLOBAL.CONFIRM.TITLE_CREATE_CONTACT}}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.CONTACT"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+        <div class="col-md-2">
+            <h6 class="search-text">{{GLOBAL.SEARCH.SEARCH_CONTACT_TEXT}}</h6>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" placeholder="{{GLOBAL.SEARCH.SEARCH_PLACEHOLDER}}"
+                (input)="onSearch($any($event.target).value)" />
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th class="sort-table-item" (click)="changeSort('surname')">{{CONTACT.CONTACTS.NAME_SURNAME}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('email')">{{CONTACT.CONTACTS.EMAIL}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('mob_phone')">{{CONTACT.CONTACTS.MOB_PHONE}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('phone')">{{CONTACT.CONTACTS.PHONE}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('street')">{{CONTACT.CONTACTS.STREET}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('city')">{{CONTACT.CONTACTS.CITY}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" (click)="changeSort('zip_code')">{{CONTACT.CONTACTS.ZIP_CODE}} <i
+                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="text-center">{{CONTACT.CONTACTS.BUTTON_EDIT}}</th>
+                    <th class="text-center">{{CONTACT.CONTACTS.BUTTON_DELETE}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (c of contacts(); track c.id) {
+                <tr>
+                    <td>{{c.first_name}} {{c.surname}}</td>
+                    <td>{{c.email}}</td>
+                    <td>{{c.mob_phone}}</td>
+                    <td>{{c.phone}}</td>
+                    <td>{{c.street}}</td>
+                    <td>{{c.city}}</td>
+                    <td>{{c.zip_code}}</td>
+                    <td class="text-center"><button class="btn btn-update-private" (click)="edit(c.id)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
+                        </button></td>
+                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(c)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
+                        </button></td>
+                </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="7"></td>
+                    <td colspan="2">
+                        <div class="d-flex justify-content-between mt-3">
+
+                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
+                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
+                            </button>
+
+                            <span class="page-text">
+                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
+                            </span>
+
+                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
+                                {{GLOBAL.PAGINATOG.NEXT}} →
+                            </button>
+
+                        </div>
+
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<app-confirm-modal [visible]="confirmVisible()" title={{GLOBAL.CONFIRM.TITLE_DELETE_CONTACT}} [message]="
+    deleteTitle() + '<br><br><b>' + 
+    selectedUser()?.first_name + ' ' + 
+    selectedUser()?.surname + 
+    '</b><br>' + 
+    selectedUser()?.email
+  " confirmText={{GLOBAL.CONFIRM.CONFIRM_DELETE}} cancelText={{GLOBAL.CONFIRM.CONFIRM_CANCEL}}
+    (confirmed)="confirmDelete()" (cancelled)="cancelDelete()" />

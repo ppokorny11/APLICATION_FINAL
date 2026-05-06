@@ -1,0 +1,35 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="title-position">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.USERS_ONLINE"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped ">
+            <thead>
+                <tr>
+                    <th>{{ONLINE.ONLINE_USERS.FIRST_NAME}}</th>
+                    <th>{{ONLINE.ONLINE_USERS.SURNAME}}</th>
+                    <th>{{ONLINE.ONLINE_USERS.EMAIL}}</th>
+                    <th>{{ONLINE.ONLINE_USERS.PHONE}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (u of users(); track u.id) {
+                <tr> 
+                    <td>{{u.first_name}}</td>
+                    <td>{{u.surname}}</td>
+                    <td>{{u.email}}</td>
+                    <td>{{u.phone}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

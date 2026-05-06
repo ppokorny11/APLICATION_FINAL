@@ -1,0 +1,8 @@
+<h2>Role</h2>
+
+    @for (r of roles(); track r.id) {
+      <div>
+        {{ r.name }} (level: {{ r.level }})
+        <button (click)="edit(r)">Edit</button>
+      </div>
+    }

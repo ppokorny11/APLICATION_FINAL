@@ -1,0 +1,25 @@
+/* =============== LOGO MAIN PAGE ============ */
+.page-logo {
+  flex: 1;
+  margin-top: 20%;
+  padding: 25px;
+  overflow: auto;
+  display: flex;
+}
+
+.dashboard-wrapper {
+  height: 100%;
+  display: flex;
+}
+
+.dashboard-center {
+  margin: auto;
+  text-align: center;
+}
+
+.dashboard-logo {
+  max-width: 420px;
+  width: 70%;
+  opacity: 0.95;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.18));
+}

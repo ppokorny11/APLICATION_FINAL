@@ -1,0 +1,47 @@
+<div class="login-container">
+    <div class="login-main">
+        <div class="logo">
+            <img src="assets/logo/termonta_logo.png" alt="Logo" />
+        </div>
+        <div class="welcome-message">
+            <h2>{{GLOBAL.LOGIN.TITLE}}</h2>
+            <p>{{GLOBAL.LOGIN.WELCOME}}</p>
+        </div>
+        @if(error) {
+            <div class="error">
+                <span class="error-field">{{error}}</span>
+            </div>
+        }
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <div class="form-group">
+                <label for="username">{{
+                    GLOBAL.LOGIN.USERNAME
+                    }}</label>
+                <input type="email" id="username" formControlName="email" class="form-control" />
+            </div>
+            @if(loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+                <span class="error-field ">{{GLOBAL.MESSAGES.EMAIL}}</span>
+            }
+            <div class="form-group">
+                <label for="password">{{
+                    GLOBAL.LOGIN.PASSWORD
+                    }}</label>
+                <input id="password" type="password" formControlName="password" class="form-control" />
+            </div>
+            @if(loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+                <span class="error-field">{{GLOBAL.MESSAGES.PASSWORD}}</span>
+            }
+            <button type="submit" class="btn btn-login" [disabled]="loginForm.invalid">{{
+                GLOBAL.LOGIN.SUBMIT
+                }}</button>
+        </form>
+        <div class="forgot-password">
+            <a (click)="forgotPassword()">{{
+                GLOBAL.LOGIN.FORGOTPASSWORD
+                }}</a>
+        </div>
+        <div class="footer">
+            &copy; {{YEAR()}} {{GLOBAL.LOGIN.RIHTGS}}
+        </div>
+    </div>
+</div>

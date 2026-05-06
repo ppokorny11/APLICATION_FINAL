@@ -1,0 +1,196 @@
+<?php
+
+namespace App\Modules\Auth;
+
+use App\Services\Mail\MailService;
+use App\Modules\RBAC\RBACService;
+
+class AuthService
+{
+    private AuthRepository $repo;
+
+    public function __construct()
+    {
+        $this->repo = new AuthRepository();
+    }
+
+    public function login(string $email, string $password): array
+    {
+        $user = $this->repo->findByEmail($email);
+
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            throw new \Exception('Invalid credentials');
+        }
+
+        if (!$user['is_active']) {
+            throw new \Exception('User inactive');
+        }
+
+        $token = bin2hex(random_bytes(32));
+        $tokenHash = hash('sha256', $token);
+
+        // SESSIONS
+        $controlSessions = $this->repo->controlSession($user['id']);
+
+        if($controlSessions === 0) {
+            $this->repo->storeSession($user['id'], $tokenHash);
+        } else {
+            $this->repo->deleteUserSessions($user['id']);
+            $this->repo->storeSession($user['id'], $tokenHash);
+        } 
+
+        // auth logs
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            $this->repo->logAuth(null, $email, 'login_failed', 'Login Failed');
+            throw new \Exception('Invalid credentials');
+        }
+
+        // auth logs
+        $this->repo->logAuth($user['id'], $user['email'], 'login_success', 'Loged user');
+
+        // login change password
+        if ($user['must_change_password']) {
+            return [
+                'forcePasswordChange' => true,
+                'token' => $token
+            ];
+        }
+
+        // paermissions
+        $permissions = (new RBACService())->getUserPermissions($user['id']);
+
+        return [
+            'token' => $token,
+            'user' => [
+                'id' => $user['id'],
+                'email' => $user['email'],
+                'first_name' => $user['first_name'],
+                'surname' => $user['surname']
+            ],
+            'permissions' => $permissions
+        ];
+    }
+
+    public function me(): array
+    {
+        $headers = getallheaders();
+        $authHeader = $headers['Authorization'] ?? '';
+
+        if (!str_starts_with($authHeader, 'Bearer ')) {
+            throw new \Exception('Unauthorized');
+        }
+
+        $token = substr($authHeader, 7);
+        $tokenHash = hash('sha256', $token);
+
+        $user = $this->repo->findUserBySession($tokenHash);
+
+        // online user activity
+        $this->repo->updateLastActivity($tokenHash);
+
+        if (!$user) {
+            throw new \Exception('Unauthorized');
+        }
+
+        $permissions = (new RBACService())->getUserPermissions($user['id']);
+
+        return [
+            'user' => [
+                'id' => $user['id'],
+                'email' => $user['email'],
+                'first_name' => $user['first_name'],
+                'surname' => $user['surname']
+            ],
+            'permissions' => $permissions
+        ];
+    }
+
+    public function requestPassword(string $email): void
+    {
+        $user = $this->repo->findByEmail($email);
+
+        if (!$user) return;
+
+        $token = bin2hex(random_bytes(32));
+        $tokenHash = hash('sha256', $token);
+        $expiresAt = date('Y-m-d H:i:s', strtotime('+1 hour'));
+
+        $this->repo->storeResetToken($user['id'], $tokenHash, $expiresAt);
+
+        $appUrl = $_ENV['APP_URL'] ?? 'http://localhost:4200';
+        $link = $appUrl . "/reset-password?token=$token";
+
+        // auth logs
+        $this->repo->logAuth($user['id'], $email, 'password_requested', 'Password requested');
+
+        (new MailService())->send(
+            $user['email'],
+            'Reset hesla',
+            'reset_password',
+            ['link' => $link]
+        );
+    }
+
+    public function resetPassword(string $token, string $password): void
+    {
+        $tokenHash = hash('sha256', $token);
+
+        $reset = $this->repo->findValidResetToken($tokenHash);
+
+        if (!$reset) {
+            throw new \Exception('Invalid or expired token');
+        }
+
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/', $password)) {
+            throw new \Exception('Weak password');
+        }
+
+        $password = password_hash($password, PASSWORD_DEFAULT);
+
+        // auth logs
+        //$this->repo->logAuth($reset['user_id'], null, 'password_reset', 'Password rested');
+
+        $this->repo->updatePassword($reset['user_id'], $password);
+        $this->repo->deleteResetToken($tokenHash);
+    }
+
+    public function logout(): void
+    {
+        $headers = getallheaders();
+        $authHeader = $headers['Authorization'] ?? '';
+
+        if (!str_starts_with($authHeader, 'Bearer ')) {
+            return;
+        }
+
+        $token = substr($authHeader, 7);
+        $tokenHash = hash('sha256', $token);
+
+        // 🔍 NAJDI USERA
+        $user = $this->repo->findUserBySession($tokenHash);
+
+        if ($user) {
+            $this->repo->logAuth(
+                $user['id'],
+                $user['email'],
+                'logout',
+                ''
+            );
+        }
+
+        // 🔥 SMAŽ SESSION
+        $this->repo->deleteSession($tokenHash);
+    }
+
+    // online users
+    public function getOnlineUsers(): array
+    {
+        return $this->repo->getOnlineUsers();
+    }
+
+    // auth logs
+    public function getAuthLogs(): array
+    {
+        return $this->repo->getAuthLogs();
+    }
+}

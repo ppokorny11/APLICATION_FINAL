@@ -1,0 +1,292 @@
+.app-shell {
+  display: flex;
+  height: 100vh;
+  background: #f4f6f9;
+}
+
+/* ================= HEADER ================= */
+
+.topbar {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid #e5e9f2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo {
+  height: 44px;
+  cursor: pointer;
+}
+
+.mini-logo {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  object-fit: contain;
+  margin: 0 auto;
+  background: white;
+  border-radius: 8px;
+  padding: 2px 2px;
+}
+
+.mini-logo img {
+  width: 43px;
+  height: 42px;
+}
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 270px;
+  background: linear-gradient(180deg,#253a7a,#2f6fa3);
+  color: white;
+  transition: .25s;
+  position: relative;
+}
+
+.sidebar.mini {
+  width: 78px;
+}
+
+/* parent anchor pro floating submenu */
+.menu > li {
+  position: relative;
+}
+
+.menu {
+  list-style: none;
+  padding: 15px;
+  margin: 0;
+}
+
+.menu li a {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu li.active > a {
+  background: #e23b2e;
+}
+
+.menu li a:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.menu i {
+  width: 26px;
+  font-size: 18px;
+}
+
+/* ================= SUBMENU NORMAL ================= */
+
+.submenu {
+  list-style: none;
+  padding-left: 36px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+}
+
+.submenu.open {
+  max-height: 400px;
+}
+
+.submenu li a {
+  font-size: 14px;
+  padding: 9px;
+  opacity: .95;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ================= MINI SIDEBAR ================= */
+
+.sidebar.mini > .menu > li > a span {
+  display: none;
+}
+
+.sidebar.mini .menu > li > a {
+  justify-content: center;
+}
+
+.sidebar.mini .menu > li > a i:first-child {
+  margin-right: 0;
+}
+
+.sidebar.mini .mini-logo {
+  display: none;
+}
+
+/* FLOAT DROPDOWN pouze když OPEN */
+.sidebar.mini .submenu {
+  position: absolute;
+  left: 78px;
+  top: 0;
+  background: linear-gradient(180deg,#2f6fa3,#3172a8);
+  padding: 10px;
+  border-radius: 10px;
+  min-width: 220px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  z-index: 3000;
+
+  max-height: none;
+  overflow: visible;
+  display: none;
+}
+
+.sidebar.mini .submenu.open {
+  display: block;
+}
+
+/* tooltip mini */
+.sidebar.mini .menu > li > a:hover::after {
+  content: attr(title);
+  position: absolute;
+  left: 70px;
+  background: #2f6fa3;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* ================= MINI ARROW ================= */
+
+.mini-arrow {
+  justify-content: flex-end;
+  padding: 10px;
+  display: flex;
+}
+
+.mini-arrow button {
+  background: #253a7a;
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+/* ================= MAIN ================= */
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  flex: 1;
+  padding: 25px;
+  overflow: auto;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  background: transparent;
+  color: #2f6fa3;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ================= USER BUTTON ================= */
+
+.user-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.thermo-user {
+  background: #2f6fa3;
+  color: white;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  transition: .2s;
+}
+
+.thermo-user:hover {
+  background: #3f80b6;
+}
+
+/* ================= TOGGLE ================= */
+
+.btn-toggle {
+  background: #2f6fa3;
+  color: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:991px) {
+
+  .sidebar {
+    position: fixed;
+    left: -270px;
+    top: 64px;
+    height: calc(100vh - 64px);
+    z-index: 2000;
+  }
+
+  .sidebar.show {
+    left: 0;
+  }
+
+  .mini-logo {
+    display: none;
+  }
+
+}
+
+/* ================= MOBILE USER ================= */
+
+.mobile-user {
+  padding: 15px;
+}
+
+.mobile-user-name {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.mobile-user-btn {
+  width: 100%;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+/* ================= OVERLAY ================= */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 1500;
+}
+
+.logout-link {
+    cursor: pointer;
+}

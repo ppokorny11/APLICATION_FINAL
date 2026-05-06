@@ -1,0 +1,295 @@
+<?php
+namespace App\Modules\Exchangers;
+
+use App\Core\Database;
+use PDO;
+
+class ExchangerRepository
+{
+    private PDO $db;
+
+    public function __construct()
+    {
+        $this->db = Database::get();
+    }
+
+   public function getAll(string $search, int $page, int $limit, string $sort, string $dir): array
+    {
+        try {
+            $offset = ($page - 1) * $limit;
+
+
+            // whitelist proti SQL injection
+            $allowedSort = ['id','rok','id_stanice','obec','oblast', 'oznaceni_stanice', 'ulice'];
+            if (!in_array($sort, $allowedSort)) {
+                $sort = 'id';
+            }
+
+            $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
+
+            $sql = "
+                SELECT SQL_CALC_FOUND_ROWS *
+                FROM exchanger_data_table
+                WHERE 
+                    rok LIKE :search OR
+                    id_stanice LIKE :search OR
+                    obec LIKE :search OR
+                    oblast LIKE :search OR
+                    oznaceni_stanice LIKE :search OR
+                    ulice LIKE :search
+                ORDER BY $sort $dir
+                LIMIT :limit OFFSET :offset
+            ";
+
+            $stmt = $this->db->prepare($sql);
+
+            if (!$stmt) {
+                throw new \Exception('Prepare failed: ' . implode(' | ', $this->db->errorInfo()));
+            }
+
+            $stmt->bindValue(':search', "%$search%");
+            $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+            $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+
+            if (!$stmt->execute()) {
+                throw new \Exception('Execute failed: ' . implode(' | ', $stmt->errorInfo()));
+            }
+
+            $contacts = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            // total count
+            $totalStmt = $this->db->query("SELECT FOUND_ROWS()");
+            if (!$totalStmt) {
+                throw new \Exception('FOUND_ROWS failed: ' . implode(' | ', $this->db->errorInfo()));
+            }
+
+            $total = $totalStmt->fetchColumn();
+
+            return [
+                'data' => $contacts,
+                'total' => (int)$total,
+                'page' => $page,
+                'limit' => $limit
+            ];
+
+        } catch (\Throwable $e) {
+            // 👇 klíčové pro Angular –  vrátí JSON místo 500 HTML
+            return [
+                'error' => true,
+                'message' => $e->getMessage()
+            ];
+        }
+    }
+
+    public function getById($id)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM exchanger_data_table WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /* ========= GET OF HEADER DETAILS ======== */
+    public function getHeaderDetails($id)
+    {
+        $stmt = $this->db->prepare("SELECT rok, id_stanice, oznaceni_stanice, provoz, obec, oblast, ulice, cislo_popisne FROM exchanger_data_table WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /* ========= CREATE & UPDATE ======== */
+
+    public function createBasic($data)
+    {
+        $stmt = $this->db->prepare("INSERT INTO exchanger_data_table (
+        rok, id_stanice, oznaceni_stanice, obec, oblast, 
+        ulice, cislo_popisne, provoz, vchod_do_objektu_gps, umisteni_kps_gps, 
+        poznamka_basic) 
+        VALUES (
+        ?, ?, ?, ?, ?, 
+        ?, ?, ?, ?, ?, 
+        ?)");
+
+        $stmt->execute([
+            $data['rok'],
+            $data['id_stanice'],
+            $data['obec'],
+            $data['oblast'],
+            $data['oznaceni_stanice'],
+            $data['ulice'],
+            $data['cislo_popisne'],
+            $data['provoz'],
+            $data['vchod_do_objektu_gps'],
+            $data['umisteni_kps_gps'],
+            $data['poznamka_basic']
+        ]);
+        return $this->getById($this->db->lastInsertId());
+    }
+
+    public function updateBasic($id, $data)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE exchanger_data_table SET
+                rok = ?,
+                id_stanice = ?,
+                oznaceni_stanice = ?,
+                obec = ?,
+                oblast = ?,
+                ulice = ?,
+                cislo_popisne = ?,
+                provoz = ?,
+                vchod_do_objektu_gps = ?,
+                umisteni_kps_gps = ?,
+                poznamka_basic = ?
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $data['rok'],
+            $data['id_stanice'],
+            $data['obec'],
+            $data['oblast'],
+            $data['oznaceni_stanice'],
+            $data['ulice'],
+            $data['cislo_popisne'],
+            $data['provoz'],
+            $data['vchod_do_objektu_gps'],
+            $data['umisteni_kps_gps'],
+            $data['poznamka_basic'],
+            $id
+        ]);
+    }
+
+    public function updateSite($id, $data)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE exchanger_data_table SET
+                adresa_modbus = ?,
+                adresa_profibus = ?,
+                typ_stanice = ?,
+                prevodnik_modbus = ?,
+                sim_ip = ?,
+                nastaveni_ip = ?,
+                signal_item = ?,
+                poznamka_site = ?
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $data['adresa_modbus'],
+            $data['adresa_profibus'],
+            $data['typ_stanice'],
+            $data['prevodnik_modbus'],
+            $data['sim_ip'],
+            $data['nastaveni_ip'],
+            $data['signal_item'],
+            $data['poznamka_site'],
+            $id
+        ]);  
+    }
+
+    public function updateSoftware($id, $data)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE exchanger_data_table SET
+                `nazev_projektu` = ?,
+                `stav_vs` = ?,
+                `scope_web` = ?,
+                `bud_uprv` = ?,
+                `retizek` = ?,
+                `os` = ?,
+                `datum_zprovozneni` = ?,
+                `verze_sw` = ?,
+                `uuid` = ?,
+                `software_hotovy` = ?,
+                `software_autor` = ?,
+                `aplikace` = ?,
+                `hmi` = ?,
+                `map` = ?,
+                `web` = ?,
+                `poznamka_software` = ? 
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $data['nazev_projektu'],
+            $data['stav_vs'],
+            $data['scope_web'],
+            $data['bud_uprv'],
+            $data['retizek'],
+            $data['os'],
+            $data['datum_zprovozneni'],
+            $data['verze_sw'],
+            $data['uuid'],
+            $data['software_hotovy'],
+            $data['software_autor'],
+            $data['aplikace'],
+            $data['hmi'],
+            $data['map'],
+            $data['web'],
+            $data['poznamka_software'],
+            $id
+        ]);  
+    }
+
+    public function updateDocumentation($id, $data)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE exchanger_data_table SET
+                `archivni_cislo` = ?,
+                `konto_zakazky` = ?,
+                `investor` = ?,
+                `datum_zahajeni` = ?,
+                `schvaleni_projektove` = ?,
+                `zadavatel_jmeno` = ?,
+                `schvaleni_skutecne` = ?,
+                `dsp_komu` = ?,
+                `dsp_datum` = ?,
+                `dsp_revize` = ?,
+                `dsp_poznamka` = ?,
+                `dsp_par` = ?,
+                `dsp_revize_1` = ?,
+                `dsp_revize_1_poznamka` = ?,
+                `dsp_revize_2` = ?,
+                `dsp_revize_2_poznamka` = ?,
+                `dsp_revize_3` = ?,
+                `dsp_revize_3_poznamka` = ?,	
+                `dsp_revize_4` = ?,
+                `dsp_revize_4_poznamka` = ?,
+                `dsp_revize_5` = ?,
+                `dsp_revize_5_poznamka` = ? 
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $data['archivni_cislo'],
+            $data['konto_zakazky'],
+            $data['investor'],
+            $data['datum_zahajeni'],
+            $data['schvaleni_projektove'],
+            $data['zadavatel_jmeno'],
+            $data['schvaleni_skutecne'],
+            $data['dsp_komu'],
+            $data['dsp_datum'],
+            $data['dsp_revize'],
+            $data['dsp_poznamka'],
+            $data['dsp_par'],
+            $data['dsp_revize_1'],
+            $data['dsp_revize_1_poznamka'],
+            $data['dsp_revize_2'],
+            $data['dsp_revize_2_poznamka'],
+            $data['dsp_revize_3'],
+            $data['dsp_revize_3_poznamka'],
+            $data['dsp_revize_4'],
+            $data['dsp_revize_4_poznamka'],
+            $data['dsp_revize_5'],
+            $data['dsp_revize_5_poznamka'],
+            $id
+        ]);  
+    }
+
+    public function delete($id)
+    {
+        $stmt = $this->db->prepare("DELETE FROM exchanger_data_table WHERE id = ?");
+        return $stmt->execute([$id]);   
+    }
+}

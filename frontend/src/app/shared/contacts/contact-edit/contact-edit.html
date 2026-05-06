@@ -1,0 +1,98 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.CONTACT_ADD"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <form class="row g-3 needs-validation" [formGroup]="form" (ngSubmit)="save()">
+        <div class="col-md-5">
+            <label class="form-label">{{CONTACT.CONTACTS.NAME}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="first_name">
+            @if (fc['first_name'].touched && fc['first_name'].errors?.['required']) {
+            <span class="error-message">{{CONTACT.MESSAGE.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">{{CONTACT.CONTACTS.SURNAME}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="surname">
+            @if (fc['surname'].touched && fc['surname'].errors?.['required']) {
+            <span class="error-message">{{CONTACT.MESSAGE.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">{{CONTACT.CONTACTS.EMAIL}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="email">
+            @if (fc['email'].touched) {
+            @if(fc['email'].errors?.['required']) {
+            <span class="error-message">{{CONTACT.MESSAGE.REQUIRED}}</span>
+            }
+            @if (fc['email'].errors?.['email']) {
+            <span class="error-message">{{CONTACT.MESSAGE.EMAIL}}</span>
+            }
+            }
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.MOB_PHONE}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="mob_phone" minlength="9" maxlength="9">
+             @if (fc['mob_phone'].touched) {
+            @if(fc['mob_phone'].errors?.['required']) {
+            <span class="error-message">{{CONTACT.MESSAGE.REQUIRED}}</span>
+            }
+            @if (fc['mob_phone'].errors?.['pattern']) {
+            <span class="error-message">{{CONTACT.MESSAGE.MOB_PHONE}}</span>
+            }
+            }
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.PHONE}}</label>
+            <input type="text" class="form-control" formControlName="phone">
+             @if (fc['phone'].touched) {
+            @if (fc['phone'].errors?.['pattern']) {
+            <span class="error-message">{{CONTACT.MESSAGE.CLAS_PHONE}}</span>
+            }
+            }
+        </div>
+        <div class="col-md-12">
+            <h5 class="company-title-form">
+                <i class="bi nadpis-item" [ngClass]="ICON.COMPANY.COMPANY_ADD"></i>
+                <span class="nadpis-text">{{companyTitle()}}</span>
+            </h5>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">{{CONTACT.CONTACTS.COMPANY_NAME}}</label>
+            <input type="text" class="form-control" formControlName="comp_name">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.COMPANY_ICO}}</label>
+            <input type="text" class="form-control" formControlName="ico">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.COMPANY_DIC}}</label>
+            <input type="text" class="form-control" formControlName="dic">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">{{CONTACT.CONTACTS.STREET}}</label>
+            <input type="text" class="form-control" formControlName="street">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.CITY}}</label>
+            <input type="text" class="form-control" formControlName="city">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{CONTACT.CONTACTS.ZIP_CODE}}</label>
+            <input type="text" class="form-control" formControlName="zip_code">
+        </div>
+        <div class="col-md-12">
+            <button type="submit" class="btn btn-add-private" [disabled]="form.invalid" >{{buttunSave()}}</button>
+            &nbsp;&nbsp;
+            <button type="button" class="btn btn-delete-private">{{CONTACT.CONTACTS.BUTTON_DELETE}}</button>
+            &nbsp;&nbsp;
+            <button class="btn btn-back-private" type="button" (click)="contactList()">{{CONTACT.CONTACTS.BUTTON_BACK}}</button>
+        </div>
+    </form>
+</div>

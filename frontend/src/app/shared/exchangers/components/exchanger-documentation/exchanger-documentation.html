@@ -1,0 +1,251 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+                <span class="nadpis-text">{{title()}} - {{EXCHANGER.TITLE.EXCHANGER_DEFAULT}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row form-space">
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <button type="button" (click)="stationBasic()"
+                class="btn menu-button">{{EXCHANGER.TITLE.EXCHANGER_BASIC}}</button>
+            <button type="button" (click)="stationSite()" class="btn menu-button"
+                [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
+            <button type="button" (click)="stationSoftware()" class="btn menu-button"
+                [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SOFTWARE}}</button>
+            <button type="button" (click)="stationDocumentation()" class="btn menu-button-active"
+                [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_DOCUMENTATION}}</button>
+            <button type="button" (click)="stationVizualization()" class="btn menu-button"
+                [disabled]="hasId">{{EXCHANGER.TITLE.EXCHANGER_VISUALIZATION}}</button>
+        </div>
+    </div>
+</div>
+<div class="container">
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+        <div class="row">
+            <div class="col-md-4">
+                <button type="button" class="button-documentation" (click)="toggle('projekt')">
+                    <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.INVESTOR"></i>
+                    {{EXCHANGER.DOCUMENTATION.PROJECT_DOCUMENTATION}}
+                    <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+            </div>
+        </div>
+        <div class="row documentation-labels" *ngIf="activeSection === 'projekt'">
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.ARCHIVE_NUMBER}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="archivni_cislo" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.ORDER_ACCOUNT}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="konto_zakazky" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.INVESTOR}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="investor" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <button type="button" class="button-documentation" (click)="toggle('zadavatel')">
+                    <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.PROJECT_DOCUMENTATION"></i>
+                    {{EXCHANGER.DOCUMENTATION.PROJECT_SPONSOR}}
+                    <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+            </div>
+        </div>
+        <div class="row documentation-labels" *ngIf="activeSection === 'zadavatel'">
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DATE_OF_START}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" formControlName="datum_zahajeni" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.APPROVAL_OF_PROJECT_DOCUMENTATION}}</label>
+            </div>
+            <div class="col-md-3">
+                <input type="date" class="form-control" formControlName="schvaleni_projektove" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NAME}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="zadavatel_jmeno" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.APPROVAL_OF_REAL}}</label>
+            </div>
+            <div class="col-md-3">
+                <input type="date" class="form-control" formControlName="schvaleni_skutecne" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <button type="button" class="button-documentation" (click)="toggle('dsp')">
+                    <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.TECHNOLOGY"></i>
+                    {{EXCHANGER.DOCUMENTATION.DSP}}
+                    <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+            </div>
+        </div>
+        <div class="row documentation-labels" *ngIf="activeSection === 'dsp'">
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_WHERE}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="dsp_komu" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" formControlName="dsp_datum" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_REVISION}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" formControlName="dsp_revize" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_PAR}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="date" class="form-control" formControlName="dsp_par" />
+            </div>
+            <div class="col-md-12">
+                <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                <textarea class="form-control documentation-textarea" formControlName="dsp_poznamka" rows="3">
+
+            </textarea>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" class="button-documentation" (click)="toggleRevision(1)">
+                        <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.REVISION"></i>
+                        {{EXCHANGER.DOCUMENTATION.DSP_REVISION_1}}
+                        <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+                </div>
+            </div>
+            <div class="row documentation-labels" *ngIf="activeRevision === 1">
+                <div class="col-md-2">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" formControlName="dsp_revize_1" />
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-12">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                    <textarea class="form-control" formControlName="dsp_revize_1_poznamka" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" class="button-documentation" (click)="toggleRevision(2)">
+                        <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.REVISION"></i>
+                        {{EXCHANGER.DOCUMENTATION.DSP_REVISION_2}}
+                        <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+                </div>
+            </div>
+            <div class="row documentation-labels" *ngIf="activeRevision === 2">
+                <div class="col-md-2">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" formControlName="dsp_revize_2" />
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-12">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                    <textarea class="form-control" formControlName="dsp_revize_2_poznamka" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" class="button-documentation" (click)="toggleRevision(3)">
+                        <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.REVISION"></i>
+                        {{EXCHANGER.DOCUMENTATION.DSP_REVISION_3}}
+                        <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+                </div>
+            </div>
+            <div class="row documentation-labels" *ngIf="activeRevision === 3">
+                <div class="col-md-2">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" formControlName="dsp_revize_3" />
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-12">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                    <textarea class="form-control" formControlName="dsp_revize_3_poznamka" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" class="button-documentation" (click)="toggleRevision(4)">
+                        <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.REVISION"></i>
+                        {{EXCHANGER.DOCUMENTATION.DSP_REVISION_4}}
+                        <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+                </div>
+            </div>
+            <div class="row documentation-labels" *ngIf="activeRevision === 4">
+                <div class="col-md-2">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" formControlName="dsp_revize_4" />
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-12">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                    <textarea class="form-control" formControlName="dsp_revize_4_poznamka" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <button type="button" class="button-documentation" (click)="toggleRevision(5)">
+                        <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.REVISION"></i>
+                        {{EXCHANGER.DOCUMENTATION.DSP_REVISION_5}}
+                        <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+                </div>
+            </div>
+            <div class="row documentation-labels" *ngIf="activeRevision === 5">
+                <div class="col-md-2">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_DATE}}</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="date" class="form-control" formControlName="dsp_revize_5" />
+                </div>
+                <div class="col-md-6"></div>
+                <div class="col-md-12">
+                    <label class="form-label">{{EXCHANGER.DOCUMENTATION.DSP_NOTE}}</label>
+                    <textarea class="form-control" formControlName="dsp_revize_5_poznamka" rows="3"></textarea>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-add-private">
+                {{EXCHANGER.BUTTONS.EDIT}}
+            </button>
+            <button type="button" class="btn btn-delete-private">
+                {{EXCHANGER.BUTTONS.DELETE}}
+            </button>
+            <button type="button" class="btn btn-back-private" (click)="stationList()">
+                {{EXCHANGER.BUTTONS.BACK}}
+            </button>
+        </div>
+        
+    </form>
+</div>

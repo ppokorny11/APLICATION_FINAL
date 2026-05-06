@@ -1,0 +1,241 @@
+<div class="app-shell">
+
+  <!-- MOBILE OVERLAY -->
+  <div class="menu-overlay"
+       *ngIf="mobileMenu"
+       (click)="closeMobileMenu()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar"
+         [class.show]="mobileMenu"
+         [class.mini]="menuMini">
+
+    <!-- MINI ARROW -->
+    <div class="mini-arrow d-none d-lg-flex">
+      <div class="mini-logo" routerLink="/"> 
+        <img src="/assets/logo/termonta_ico.png" alt="Termonta Logo">
+      </div>
+      <button (click)="toggleMenuMini()">
+        <i class="bi"
+           [ngClass]="menuMini ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
+      </button>
+    </div>
+
+    <ul class="menu">
+
+      <!-- USERS -->
+      <li [class.active]="isActive('/user')">
+
+        <a (click)="toggleDropdown('user')" title="{{ITEM.MENU.USER}}">
+          <i class="bi" [ngClass]="ICON.MENU.USERS"></i>
+          <span>{{ITEM.MENU.USER}}</span>
+          <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+
+        <ul class="submenu" [class.open]="isOpen('user')">
+          <li>
+            <a routerLink="/user/create">
+              <i class="bi" [ngClass]="ICON.MENU.USER_ADD"></i>
+              {{ITEM.MENU.USER_ADD}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/user/list">
+              <i class="bi" [ngClass]="ICON.MENU.USER_LIST"></i>
+              {{ITEM.MENU.USER_LIST}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/permissions">
+              <i class="bi" [ngClass]="ICON.MENU.PERMISSION"></i>
+              {{ITEM.MENU.PERMISSION}}
+            </a>
+          </li>
+        </ul>
+
+      </li>
+
+      <!-- CONTACT -->
+      <li [class.active]="isActive('/contact')">
+
+        <a (click)="toggleDropdown('contact')" title="{{ITEM.MENU.CONTACT}}">
+          <i class="bi" [ngClass]="ICON.MENU.CONTACT"></i>
+          <span>{{ITEM.MENU.CONTACT}}</span>
+          <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
+        </a>
+
+        <ul class="submenu" [class.open]="isOpen('contact')">
+          <li>
+            <a routerLink="/contact/create">
+              <i class="bi" [ngClass]="ICON.MENU.CONTACT_ADD"></i>
+              {{ITEM.MENU.CONTACT_ADD}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/contact/list">
+              <i class="bi" [ngClass]="ICON.MENU.CONTACT"></i>
+              {{ITEM.MENU.CONTACT_LIST}}
+            </a>
+          </li>
+        </ul>
+
+      </li>
+
+      <!-- STATIONS -->
+      <li [class.active]="isActive('/station')">
+        <a (click)="toggleDropdown('station')" title="{{ITEM.MENU.STATION_OLD_TITLE}}">
+          <i class="bi" [ngClass]="ICON.MENU.STATIONS"></i>
+          <span>{{ITEM.MENU.STATION_OLD}}</span>
+          <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
+        </a>
+        <ul class="submenu" [class.open]="isOpen('station')">
+          <!--           
+          <li>
+            <a routerLink="/station/basic">
+              <i class="bi" [ngClass]="ICON.MENU.STATION_ADD"></i>
+              {{ITEM.MENU.STATION_OLD_ADD}}
+            </a>
+          </li>
+          -->
+          <li>
+            <a routerLink="/station/list">
+              <i class="bi" [ngClass]="ICON.MENU.STATION_LIST"></i>
+              {{ITEM.MENU.STATION_OLD_LIST}}
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <!-- EXCHANGERS -->
+       <!-- STATIONS -->
+      <li [class.active]="isActive('/exchanger')">
+        <a (click)="toggleDropdown('exchanger')" title="{{ITEM.MENU.EXCHANGER_TITLE}}">
+          <i class="bi" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+          <span>{{ITEM.MENU.EXCHANGER_TITLE}}</span>
+          <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
+        </a>
+        <ul class="submenu" [class.open]="isOpen('exchanger')">
+          <li>
+            <a routerLink="/exchanger/basic">
+              <i class="bi" [ngClass]="ICON.MENU.EXCHANGER_ADD"></i>
+              {{ITEM.MENU.EXCHANGER_ADD}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/exchanger/list">
+              <i class="bi" [ngClass]="ICON.MENU.STATION_LIST"></i>
+              {{ITEM.MENU.EXCHANGER_LIST}}
+            </a>
+          </li>
+        </ul>
+      </li>
+
+    </ul>
+
+    <!-- MOBILE USER -->
+    <div class="mobile-user d-lg-none">
+
+      <hr>
+
+      <div class="mobile-user-name">
+        <i class="bi" [ngClass]="ICON.MENU.USER_LOGIN_ICON"></i>
+        Jan Novák
+      </div>
+
+      <button class="mobile-user-btn" routerLink="/user/edit">
+        <i class="bi" [ngClass]="ICON.MENU.USER_EDIT"></i> {{ITEM.USER.EDIT}}
+      </button>
+
+      <button class="mobile-user-btn" routerLink="/user/password">
+        <i class="bi" [ngClass]="ICON.MENU.USER_PASSWORD"></i> {{ITEM.USER.PASSWORD}}
+      </button>
+
+      <button class="mobile-user-btn text-danger" (click)="logout()">
+        <i class="bi" [ngClass]="ICON.MENU.USER_LOGOUT"></i> {{ITEM.USER.LOGOUT}}
+      </button>
+
+      <button class="mobile-user-btn" (click)="openOnlineUsers()">
+        <i class="bi" [ngClass]="ICON.MENU.USERS_ONLINE"></i> {{ITEM.USER.ONLINE_USERS}}
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <header class="topbar">
+
+      <img src="/assets/logo/termonta_logo.png" class="logo" routerLink="/">
+
+      <div class="right d-flex align-items-center gap-3">
+
+        <!-- USER -->
+        <div class="dropdown d-none d-lg-block">
+
+          <button class="user-btn thermo-user"
+                  data-bs-toggle="dropdown">
+            <i class="bi" [ngClass]="ICON.MENU.USER_LOGIN_ICON"></i>
+            Jan Novák
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow">
+
+            <li>
+              <a class="dropdown-item" routerLink="/user/edit">
+                <i class="bi" [ngClass]="ICON.MENU.USER_EDIT"></i> {{ITEM.USER.EDIT}}
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item" routerLink="/user/password">
+                <i class="bi" [ngClass]="ICON.MENU.USER_PASSWORD"></i> {{ITEM.USER.PASSWORD}}
+              </a>
+            </li>
+
+            <li>
+              <a class="dropdown-item text-danger logout-link" (click)="logout()">
+                <i class="bi" [ngClass]="ICON.MENU.USER_LOGOUT"></i> {{ITEM.USER.LOGOUT}}
+              </a>
+            </li>
+
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+              <a class="dropdown-item" (click)="openOnlineUsers()">
+                <i class="bi" [ngClass]="ICON.MENU.USERS_ONLINE"></i> {{ITEM.USER.ONLINE_USERS}}
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- MOBILE TOGGLE -->
+        <button class="btn-toggle d-lg-none"
+                (click)="toggleMobileMenu()">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- MINI -->
+        <button class="btn-toggle d-none d-lg-block"
+                (click)="toggleMenuMini()">
+          <i class="bi bi-layout-sidebar"></i>
+        </button>
+
+      </div>
+
+    </header>
+
+    <main class="page">
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+      {{ITEM.FOOTER.COMPANY}} - {{ITEM.FOOTER.CREATED}}
+    </footer>
+
+  </div>
+
+</div>

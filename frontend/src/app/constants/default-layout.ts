@@ -1,0 +1,39 @@
+export const DEFAULT = {
+    MENU: {
+        // USER
+        USER_ADD: 'Přidat',
+        USER_LIST: 'Seznam',
+        USER: 'Uživatelé',
+
+        // PERMISSION
+        PERMISSION: 'Nastavení práv',
+
+        // CONTACT
+        CONTACT_ADD: 'Přidat',
+        CONTACT_LIST: 'Seznam',
+        CONTACT: 'Kontakty',
+
+        // STATIONS
+        STATION_OLD: 'Stanice staré',
+        STATION_OLD_LIST: 'Seznam',
+        STATION_OLD_TITLE: 'Stanice',
+        STATION_OLD_ADD: 'Přidat',
+
+        // EXCHANGERS
+        EXCHANGER_TITLE: 'Výměníkové stanice',
+        EXCHANGER_ADD: 'Přidat',
+        EXCHANGER_LIST: 'Seznam'
+    },
+
+    USER: {
+        EDIT: 'Editace',
+        PASSWORD: 'Změna hesla',
+        LOGOUT: 'Odhlášení',
+        ONLINE_USERS: 'Online uživatelé'
+    },
+
+    FOOTER: {
+        COMPANY: '© 2026 TERMONTA Praha a.s.',
+        CREATED: 'Copyright & All rights reserved'
+    }
+}

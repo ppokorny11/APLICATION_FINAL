@@ -1,0 +1,150 @@
+/* -- DEFAULT SET ITEMS - START -- */
+.nadpis-item {
+    color: #f10a0aee;
+    font-size: 32px;
+    padding: 0.453rem;
+}
+
+.nadpis-text {
+    color: #f10a0aee;
+    font-size: 24px;
+}
+
+.menu-button {
+    background: #2f6fa3;
+    color: #fff;
+    font-weight: 500;
+    border: solid 1px #fff;
+}
+
+.menu-button:hover, .menu-button-active {
+    background: #253a7a;
+    color: #fff;
+    font-weight: 500;
+    border: solid 1px #fff;
+}
+
+.form-space {
+    margin-bottom: 25px;
+}
+
+.field_required {
+    color: #ff0000;
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #ff0000;
+    font-weight: 400;
+}
+
+.station-fieldset-text {
+    color: #ff0000;
+    font-weight: 500;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-decoration: underline;
+}
+
+.search-div {
+    margin-bottom: 15px;
+    background: #e6e6e6;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.search-div label {
+    font-weight: bold;
+}
+
+/* --- BUTTONS -- */
+.btn-add-private {
+    font-size: 16px;
+    color: white;
+    background-color: green;
+    position: relative;
+    top: 3px;
+}
+
+
+.btn-update-private {
+    color: black;
+    background: #fefe29d7;
+    border: 1px solid #dcdc0549;
+}
+
+.btn-update-private:hover {
+    color: black;
+    background: #dcdc0549;
+    border: 1px solid #dcdc0549;
+}
+
+.btn-delete-private {
+    background: #e80707f4;
+    color: white;
+
+}
+
+.btn-delete-private:hover {
+    background: #e807077d;
+    color: white;
+
+}
+
+.btn-nonactive {
+    background: #e6e6e6;
+    color: black;
+    font-size: 16px;
+}
+
+.btn-active-green {
+    background: #0f7911;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-red {
+    background: #dd0a0aed;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-file {
+    background: #9da718;
+    color: white;
+    position: relative;
+    top: 3px;
+}
+
+.btn-file i {
+    padding-right: 5px;
+}
+
+/* ------------------------ */
+
+.text-page-prev {
+    color: #2f6fa3;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+.text-page-prev-top {
+    color: #2f6fa3;
+    margin-left: 8px;
+    margin-right: 8px;
+    position: relative;
+    top: 8px;
+}
+
+.text-page-prev-top strong {
+    position: relative;
+    top: 1px;
+    padding-left: 5px;
+}
+
+.btn-page-prev {
+    background: #2f6fa3;
+    color: white;
+}
+

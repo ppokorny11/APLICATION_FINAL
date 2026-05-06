@@ -1,0 +1,31 @@
+@if (visible) {
+
+<div class="modal-backdrop-custom"></div>
+
+<div class="modal-custom">
+
+  <div class="modal-box">
+
+    <div class="modal-header">
+      {{ title }}
+    </div>
+
+    <div class="modal-body">
+      <p [innerHTML]="message"></p>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+
+      <button class="btn btn-danger" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+}

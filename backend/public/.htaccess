@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# pokud existuje soubor nebo složka → nech být
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# jinak pošli na index.php
+RewriteRule ^ index.php [QSA,L]

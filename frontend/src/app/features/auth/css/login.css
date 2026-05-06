@@ -1,0 +1,142 @@
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-main {
+    width: 400px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-main .logo {
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.login-main .logo img {
+    width: 70%;
+    margin-left: 15%;
+}
+
+.welcome-message {
+    text-align: center;
+    margin-bottom: 20px;
+    width: 95%;
+    margin-left: 2.5%;
+}
+
+.welcome-message h2 {
+    color: #2f6fa3;
+    font-weight: 700;
+}
+
+.welcome-message p {
+    color: #555;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.btn-login {
+    background-color: #2f6fa3;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.btn-login:hover {
+    background-color: #253a7a;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.forgot-password a {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #2f6fa3;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #253a7a;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 11px;
+    color: #2f6fa3;
+}
+
+/* logout */
+.logout-message {
+    width: 95%;
+    margin: 0 auto;
+    color: #253a7a;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.logout-message h3 {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* errors */
+.error-field {
+    color: red;
+    text-align: center;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.pass-message {
+    width: 95%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pass-message strong {
+    width: 100%;
+    text-align: center;
+}
+
+.forgot-password-error {
+    width: 95%;
+    margin: 0 auto;
+}

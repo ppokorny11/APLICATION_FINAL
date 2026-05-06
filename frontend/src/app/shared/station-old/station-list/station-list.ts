@@ -1,0 +1,136 @@
+import { CommonModule } from '@angular/common';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TRAFOSTATION } from '../../../constants/trafostation';
+import { GLOBAL } from '../../../constants/global';
+import { ICONS } from '../../../constants/icons';
+import { ApiService } from '../../../core/services/api.service';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-station-list',
+  standalone: true,
+  imports: [ReactiveFormsModule, CommonModule, FormsModule],
+  templateUrl: './station-list.html',
+  styleUrls: ['../css/station.css','../../css/forms.css'],
+})
+export class StationList {
+
+  readonly STATION = TRAFOSTATION;
+  readonly GLOBAL = GLOBAL;
+  readonly ICON = ICONS;
+  title = signal(this.STATION.PAGE_TITLE.LIST);
+
+  private api = inject(ApiService);
+  private router = inject(Router);
+
+  displayedColumns = [
+    'id',
+    'rok',
+    'id_stanice',
+    'obec',
+    'oblast',
+    'provoz',
+    'oznaceni_stanice',
+    'ulice',
+    'cislo_popisne',
+    'sim_ip',
+    'konec_zaruky'
+  ];
+
+  stations = signal<any[]>([]);
+
+  constructor() {
+    /*
+    effect(() => {
+      this.api.load(
+        this.page(),
+        this.limit(),
+        this.search()
+      );
+    });
+    */
+  }
+
+  ngOnInit() {
+    this.load();
+  }
+
+  /* SEARCH AND SORTING */
+  search = signal('');
+  total = signal(0);
+  page = signal(1);
+  limit = signal(10);
+
+  sort = signal('id');
+  dir = signal<'asc' | 'desc'>('desc');
+
+  load() {
+    this.api.get('/api/stations-old', {
+      params: {
+        search: this.search(),
+        page: this.page(),
+        limit: this.limit(),
+        sort: this.sort(),
+        dir: this.dir()
+      }
+    }).subscribe((res: any) => {
+      this.stations.set(res.data);
+      this.total.set(res.total);
+    });
+  }
+
+  changeLimit(value: number) {
+    this.limit.set(value);
+    this.page.set(1);
+    this.load();
+  }
+
+  // SEARCH
+  private searchTimeout: any;
+
+  onSearch(value: string) {
+    this.search.set(value);
+
+    clearTimeout(this.searchTimeout);
+    this.searchTimeout = setTimeout(() => {
+      this.load();
+    }, 300);
+  }
+
+  /* SORTING */
+  changeSort(field: string) {
+    if (this.sort() === field) {
+      this.dir.set(this.dir() === 'asc' ? 'desc' : 'asc');
+    } else {
+      this.sort.set(field);
+      this.dir.set('asc');
+    }
+
+    this.load();
+  }
+
+  /* PAGGINATOR */
+  totalPages = computed(() => Math.ceil(this.total() / this.limit()));
+
+  next() {
+    if (this.page() < this.totalPages()) {
+      this.page.set(this.page() + 1);
+      this.load();
+    }
+  }
+
+  prev() {
+    if (this.page() > 1) {
+      this.page.set(this.page() - 1);
+      this.load();
+    }
+  }
+
+  editStation(row: any) {
+    return this.router.navigate(['station/basic', row.id]);
+  }
+
+
+
+}

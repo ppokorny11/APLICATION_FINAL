@@ -1,0 +1,143 @@
+<div class="container add-container">
+    <div class="row">
+        <div class="col-md-9"></div>
+        <div class="col-md-3 add-button-container">
+            <button class="btn btn-add-private" (click)="addExchanger()">
+                {{GLOBAL.CONFIRM.TITLE_CREATE_EXCHANGER}}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+        <div class="col-md-2">
+            <h6 class="search-text">{{GLOBAL.SEARCH.SEARCH_STATION_TEXT}}</h6>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" placeholder="{{GLOBAL.SEARCH.SEARCH_PLACEHOLDER}}"
+                (input)="onSearch($any($event.target).value)" />
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th class="sort-table-item" (click)="changeSort('rok')">{{EXCHANGER.BASIC.YEAR}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('id_stanice')">{{EXCHANGER.BASIC.STATION_ID}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('obec')">{{EXCHANGER.BASIC.CITY}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('oblast')">{{EXCHANGER.BASIC.AREA}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('provoz')">{{EXCHANGER.BASIC.ENTRANCE_TO_AREA}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('oznaceni_stanice')">{{EXCHANGER.BASIC.STATION_DESIGNATION}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th class="sort-table-item" (click)="changeSort('ulice')">{{EXCHANGER.BASIC.STREET}}
+                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    </th>
+                    <th>{{EXCHANGER.BASIC.DESCRIPTIVE_NUMBER}}</th>
+                    <th>{{EXCHANGER.SITE.SIP_IP}}</th>
+                    <th>{{EXCHANGER.ADDED_INFORMATION.GUARANTEE_END}}</th>
+                    <th class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
+                    <th class="text-center">{{EXCHANGER.BUTTONS.DELETE}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (r of exchangers(); track r.id) {
+                <tr>
+                    <td>{{ r.rok }}</td>
+                    <td>{{ r.id_stanice }}</td>
+                    <td>{{ r.obec }}</td>
+                    <td>{{ r.oblast }}</td>
+                    <td>{{ r.provoz }}</td>
+                    <td>{{ r.oznaceni_stanice }}</td>
+                    <td>{{ r.ulice }}</td>
+                    <td>{{ r.cislo_popisne }}</td>
+                    <td>{{ r.sim_ip }}</td>
+                    <td>{{ r.konec_zaruky }}</td>
+                    <td class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
+                        </button>
+                    </td>
+                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(r)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="5"></td>
+                    <td colspan="3">
+                        <div class="count-page-text">
+                            <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>
+                        </div>
+                    </td>
+                    <td colspan="1">
+                        <select class="form-select w-auto input-search" [ngModel]="limit()"
+                            (ngModelChange)="changeLimit($event)">
+                            <option [ngValue]="10">10</option>
+                            @if (totalPages() > 3) { 
+                            <option [ngValue]="25">25</option>
+                            } @else if (totalPages() > 5) {
+                            <option [ngValue]="50">50</option>
+                            } @else if (totalPages() > 10) {
+                            <option [ngValue]="100">100</option>
+                            }
+                        </select>
+                    </td>
+                    <td colspan="3">
+                        <div class="d-flex justify-content-between mt-3">
+
+                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
+                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
+                            </button>
+
+                            <span class="page-text">
+                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
+                            </span>
+
+                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
+                                {{GLOBAL.PAGINATOG.NEXT}} →
+                            </button>
+
+                        </div>
+
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<app-confirm-modal [visible]="confirmVisible()" title={{GLOBAL.CONFIRM.TITLE_DELETE_EXCHANGER}} [message]="
+    deleteTitle() + '<br><br><b>' + 
+    selectedExchanger()?.rok + ' ' + 
+    selectedExchanger()?.id_stanice + ' ' +
+    selectedExchanger()?.oznaceni_stanice + ' ' +
+    '</b><br>' +
+    selectedExchanger()?.obec + ' ' + 
+    selectedExchanger()?.oblast + ' ' +
+    selectedExchanger()?.ulice + ' ' + 
+    selectedExchanger()?.cislo_popisne +' '+ 
+    '</b><br>' + 
+    selectedExchanger()?.email
+  " confirmText={{GLOBAL.CONFIRM.CONFIRM_DELETE}} cancelText={{GLOBAL.CONFIRM.CONFIRM_CANCEL}}
+    (confirmed)="confirmDelete()" (cancelled)="cancelDelete()" />

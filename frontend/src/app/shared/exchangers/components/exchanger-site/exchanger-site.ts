@@ -1,0 +1,103 @@
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, inject, Output, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { ApiService } from '../../../../core/services/api.service';
+import { ExchangerStation } from '../../../../constants/exchangerStation';
+import { ICONS } from '../../../../constants/icons';
+import { ActivatedRoute, Router } from '@angular/router';
+
+@Component({
+  selector: 'app-exchanger-site',
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: './exchanger-site.html',
+  styleUrls: ['../../css/exchanger.css', '../../../css/forms.css'],
+})
+
+export class ExchangerSite {
+  @Output() saved = new EventEmitter<void>();
+
+  readonly EXCHANGER = ExchangerStation;
+  readonly ICON = ICONS;
+  title = signal(this.EXCHANGER.TITLE.EXCHANGER_EDIT);
+  button_add = signal(this.EXCHANGER.BUTTONS.EDIT);
+
+  private fb = inject(FormBuilder);
+  private api = inject(ApiService);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  id!: number;
+
+  form = this.fb.group({
+    adresa_modbus: [''],
+    adresa_profibus: [''],
+    typ_stanice: [''],
+    prevodnik_modbus: [''],
+    sim_ip: [''],
+    nastaveni_ip: [''],
+    signal_item: [''],
+    poznamka_site: ['']
+  });
+
+  get fc() {
+    return this.form.controls;
+  }
+
+  ngOnInit() {
+    this.id = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.api.get(`/api/exchangers/${this.id}`).subscribe((res: any) => {
+      this.form.patchValue(res);
+    });
+  }
+
+  save() {
+    if (this.form.invalid) return;
+
+    this.api.put(`/api/exchangers/site/${this.id}`, this.form.value).subscribe(() => {
+      alert(this.EXCHANGER.MESSAGES.SITE_EDIT);
+      this.router.navigate(['/exchanger/site', this.id]);
+    });
+  }
+
+
+  // segment set
+  stationBasic() {
+    const id = this.route.snapshot.paramMap.get('id')
+    if (id === '') {
+      this.router.navigate(['exchanger/basic']);
+    } else {
+      this.router.navigate(['exchanger/basic', id]);
+    }
+  }
+
+  stationSite() {
+    const id = this.route.snapshot.paramMap.get('id')
+    this.router.navigate(['exchanger/site', id]);
+  }
+
+  stationSoftware() {
+    const id = this.route.snapshot.paramMap.get('id')
+    this.router.navigate(['exchanger/software', id]);
+  }
+
+  stationDocumentation() {
+    const id = this.route.snapshot.paramMap.get('id')
+    this.router.navigate(['exchanger/documentation', id]);
+  }
+
+  stationVizualization() {
+    const id = this.route.snapshot.paramMap.get('id')
+    this.router.navigate(['exchanger/vizualization', id]);
+  }
+
+  stationList() {
+    return this.router.navigate(['exchanger/list']);
+  }
+
+  get hasId(): boolean {
+    return !!this.route.snapshot.paramMap.get('id');
+  }
+
+}

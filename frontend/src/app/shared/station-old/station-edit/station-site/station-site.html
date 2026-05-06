@@ -1,0 +1,110 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.STATIONS"></i>
+                <span class="nadpis-text">{{EXCHANGER.TITLE.EXCHANGER_EDIT}} - {{EXCHANGER.TITLE.EXCHANGER_SITE}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row form-space">
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <button type="button" (click)="stationBasic()" class="btn menu-button">{{STATION.MENU_1}}</button>
+            <button type="button" (click)="stationSite()" class="btn menu-button-active" [disabled]="!hasId">{{STATION.MENU_2}}</button>
+            <button type="button" (click)="stationSoftware()" class="btn menu-button" [disabled]="!hasId">{{STATION.MENU_3}}</button>
+            <button type="button" (click)="stationDocumentation()" class="btn menu-button" [disabled]="hasId">{{STATION.MENU_4}}</button>
+        </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+
+        <fieldset class="fieldset">
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_I}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="adresa_modbus" class="form-control" />
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_J}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="adresa_profibus" class="form-control" />
+                </div>
+            </div>
+
+            <br>
+
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_L}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="sitovy_prvek" class="form-control" />
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_O}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="stav_vs" class="form-control" />
+                </div>
+            </div>
+        </fieldset>
+
+        <br>
+
+        <fieldset class="fieldset">
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_M}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="sim_ip" class="form-control" />
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_N}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="nastaveni_ip" class="form-control" />
+                </div>
+            </div>
+
+            <br>
+
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_P}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="scope_web" class="form-control" />
+                </div>
+
+                <div class="col-sm-2">
+                    <label class="label">{{STATION.STATION_Q}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <input type="text" formControlName="signal_item" class="form-control" />
+                </div>
+            </div>
+        </fieldset>
+        <br />
+        <div class="row" style="margin-top: 25px;">
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-add-private">
+                    {{STATION.BUTTON_SUBMIT_SITE}}
+                </button>
+            </div>
+            <div class="col-md-3">
+                <button type="button" (click)="stationList()" class="btn btn-back-private">
+                    {{EXCHANGER.BUTTONS.BACK_ALL}}
+                </button>
+            </div>
+        </div>
+
+    </form>

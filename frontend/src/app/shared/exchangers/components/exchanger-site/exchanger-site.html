@@ -1,0 +1,94 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+                <span class="nadpis-text">{{title()}} - {{EXCHANGER.TITLE.EXCHANGER_DEFAULT}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row form-space">
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <button type="button" (click)="stationBasic()"
+                class="btn menu-button">{{EXCHANGER.TITLE.EXCHANGER_BASIC}}</button>
+            <button type="button" (click)="stationSite()"
+                class="btn menu-button-active" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
+            <button type="button" (click)="stationSoftware()"
+                class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SOFTWARE}}</button>
+            <button type="button" (click)="stationDocumentation()"
+                class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_DOCUMENTATION}}</button>
+            <button type="button" (click)="stationVizualization()"
+                class="btn menu-button" [disabled]="hasId">{{EXCHANGER.TITLE.EXCHANGER_VISUALIZATION}}</button>
+        </div>
+    </div>
+</div>
+<div class="container">
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.MODBUS_ADDRESS}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="adresa_modbus" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.PROFIBUS_ADDRESS}}</label>
+        </div>
+        <div class="col-md-4"> 
+            <input type="text" class="form-control" formControlName="adresa_profibus" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.STATION_TYPE}}</label>
+            </div>
+            <div class="col-md-4"> 
+            <input type="text" class="form-control" formControlName="typ_stanice" />
+        </div>
+        
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.MODBUS_TRANSFER}}</label>
+            </div>
+            <div class="col-md-4"> 
+            <input type="text" class="form-control" formControlName="prevodnik_modbus" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.SIP_IP}}</label>
+            </div>
+            <div class="col-md-4"> 
+            <input type="text" class="form-control" formControlName="sim_ip" />
+        </div>
+        
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.IP_SET}}</label>
+            </div>
+            <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="nastaveni_ip" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SITE.SIGNAL}}</label>
+            </div>
+            <div class="col-md-4"> 
+            <input type="text" class="form-control" formControlName="signal_item" />
+        </div>
+        <div class="col-md-12">
+            <label class="form-label">{{EXCHANGER.SITE.NOTE_SITE}}</label>
+            <textarea class="form-control" formControlName="poznamka_site">
+
+            </textarea>
+        </div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-add-private">
+                {{EXCHANGER.BUTTONS.EDIT}}
+            </button>
+            <button type="button" class="btn btn-delete-private">
+                {{EXCHANGER.BUTTONS.DELETE}}
+            </button>
+            <button type="button" class="btn btn-back-private" (click)="stationList()">
+                {{EXCHANGER.BUTTONS.BACK}}
+            </button>
+        </div>
+
+    </form>
+
+</div>

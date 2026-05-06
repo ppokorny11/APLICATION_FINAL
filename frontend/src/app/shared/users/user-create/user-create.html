@@ -1,0 +1,99 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.USER_ADD"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <form class="row g-3 needs-validation" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="col-md-5">
+            <label class="form-label">{{USER.NAME}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="first_name">
+            @if (fc['first_name'].touched && fc['first_name'].errors?.['required']) {
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">{{USER.SURNAME}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="surname">
+            @if (fc['surname'].touched && fc['surname'].errors?.['required']) {
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">{{USER.EMAIL}}<em class="field_required">*</em></label>
+            <div class="input-group">
+                <span class="input-group-text" id="inputGroupPrepend">@</span>
+                <input type="email" class="form-control" formControlName="email">
+            </div>
+            @if (fc['email'].touched) {
+            @if(fc['email'].errors?.['required']) {
+                <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+            @if (fc['email'].errors?.['email']) {
+                <span class="error-message">{{USER.ERRORS.EMAIL}}</span>
+            }
+            <!-- 
+            @if (fc['email'].hasError('emailTaken')) {
+                <span class="error-message">{{USER.ERRORS.EMAIL_EXISTS}}</span>
+            }
+            -->
+            }
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{USER.PHONE}}<em class="field_required">*</em></label>
+            <div class="input-group">
+                <span class="input-group-text" id="inputGroupPrepend">(+420)</span>
+                <input type="tel" class="form-control" formControlName="phone">
+            </div>
+            @if (fc['phone'].touched) {
+            @if(fc['phone'].errors?.['required']) {
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+            @if (fc['phone'].errors?.['pattern']) {
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+            }
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{USER.ROLE}}<em class="field_required">*</em></label>
+            <div class="input-group">
+                <select class="form-select" formControlName="role_id">
+                    @for (r of roles(); track r.id) {
+                    <option [value]="r.id">
+                        {{ r.name }}
+                    </option>
+                    }
+                </select>
+            </div>
+            @if (fc['role_id'].touched && fc['role_id'].errors?.['required']) {
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">{{USER.STREET}}</label>
+            <input type="text" class="form-control" formControlName="street">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{USER.CITY}}</label>
+            <input type="text" class="form-control" formControlName="city">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">{{USER.ZIP}}</label>
+            <input type="text" class="form-control" formControlName="zip_code">
+        </div>
+        <div class="col-12">
+            <button class="btn btn-add-private" type="submit" style="margin-right: 25px;" [disabled]="form.invalid">
+                {{button()}}
+            </button>
+            <button class="btn btn-delete-private" style="margin-right: 25px;" name="reset" type="button"
+                (click)="formReset()">{{GLOBAL.BUTTONS.DELETE}}</button>
+            <button type="button" class="btn btn-back-private" (click)="back()">{{GLOBAL.BUTTONS.BACK}}</button>
+        </div>
+    </form>
+</div>

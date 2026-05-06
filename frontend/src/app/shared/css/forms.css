@@ -1,0 +1,232 @@
+/* --- BUTTONS -- */
+.btn-add-private {
+    font-size: 16px;
+    color: white;
+    background-color: green;
+    position: relative;
+    top: 3px;
+}
+
+/* -- DEFAULT SET ITEMS - START -- */
+.nadpis-container {
+    border-bottom: 2px solid #cfd1d2;
+    margin-bottom: 15px;
+}
+
+.title-position {
+    position: relative;
+    top: 8px;
+}
+
+.nadpis-item {
+    color: #2f6fa3;
+    font-size: 24px;
+    padding: 0.453rem;
+}
+
+.nadpis-text {
+    color: #2f6fa3;
+    font-size: 24px;
+}
+
+.field_required {
+    color: #e23b2e;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.error-message {
+    color: #f10a0aee;
+}
+
+.form-row  {
+    margin-bottom: 10px;
+}
+
+.form-label {
+    color: black;
+    font-weight: 400;
+}
+
+.company-name {
+    color: #f10a0aee;
+}
+
+.company-name i {
+    margin-right: 8px;
+}
+
+.company-title-form {
+    margin-top: 8px;
+}
+
+/* --- BUTTONS --- */
+.icon-size {
+    font-size: 16px;
+}
+
+.btn-add-private {
+    color: white;
+    background-color: green;
+    margin-right: 8px;
+}
+
+.btn-add-private:hover {
+    color: white;
+    background-color: #0c600c;
+}
+
+
+.btn-update-private {
+    color: black;
+    background: #e7e74bd7;
+    border: 1px solid #dcdc0549;
+}
+
+.btn-update-private:hover {
+    color: white;
+    background: #848401e8;
+    border: 1px solid #dcdc0549;
+}
+
+.btn-delete-private {
+    background: #e23b2e;
+    color: white;
+    margin-right: 8px;
+    position: relative;
+    top: 3px;
+
+}
+
+.btn-delete-private:hover {
+    background: #7b0707f4;
+    color: white;
+
+}
+
+.btn-back-private {
+    background: #2f6fa3;
+    color: white;
+    margin-right: 8px;
+    position: relative;
+    top: 3px;
+}
+
+.btn-back-private:hover {
+    background: #253a7a;
+    color: white;
+}
+
+.btn-nonactive {
+    background: #e6e6e6;
+    color: black;
+    font-size: 16px;
+}
+
+.btn-active-green {
+    background: #0f7911;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-green i {
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-red {
+    background: #dd0a0aed;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-red i {
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-deactive {
+    background: transparent;
+    border: 1px solid black;
+    margin-left: 10px;
+}
+
+.input-search {
+    color: black;
+    position: relative;
+    top: 8px;
+}
+
+.input-add {
+    position: relative;
+    top: 8px;
+}
+
+.add-button-container {
+    float: right;
+}
+
+@media (min-width: 992px) { 
+    .act-deact-mezera {
+        margin-left: 5px;
+        margin-right: 5px;
+    }
+}
+
+/* ========= PAGES BUTTONS ========== */
+.btn-page-number {
+    background: #2f6fa3;
+    color: white;
+}
+
+.btn-page-button {
+    background: #253a7a;
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+.page-text {
+    margin-left: 10px;
+    margin-right: 10px;
+    font-weight: 700;
+    padding-top: 6px;
+}
+
+.count-page-text{
+    width: 100%;
+    text-align: right;
+    padding-top: 15px;
+}
+
+.count-page-text span {
+    font-weight: 500;
+}
+
+/* ========== INPUTS ============ */
+.checkbox-input {
+    border: 1px solid rgb(152, 152, 152);
+}
+
+/* ========= SORTING ========== */
+.sort-table-item {
+    cursor: pointer;
+}
+
+.sort-item {
+    float: right;
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+/* ======= search ====== */
+.search-text {
+    padding-top: 8px;
+    text-align: right;
+}
+
+/* ====== =========*/
+.add-container{
+    margin-bottom: 15px;
+    float: right;
+}

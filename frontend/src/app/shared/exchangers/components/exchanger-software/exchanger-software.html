@@ -1,0 +1,151 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+                <span class="nadpis-text">{{title()}} - {{EXCHANGER.TITLE.EXCHANGER_DEFAULT}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row form-space">
+        <div class="btn-group" role="group" aria-label="Basic example">
+            <button type="button" (click)="stationBasic()"
+                class="btn menu-button">{{EXCHANGER.TITLE.EXCHANGER_BASIC}}</button>
+            <button type="button" (click)="stationSite()"
+                class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
+            <button type="button" (click)="stationSoftware()"
+                class="btn menu-button-active" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SOFTWARE}}</button>
+            <button type="button" (click)="stationDocumentation()"
+                class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_DOCUMENTATION}}</button>
+            <button type="button" (click)="stationVizualization()"
+                class="btn menu-button" [disabled]="hasId">{{EXCHANGER.TITLE.EXCHANGER_VISUALIZATION}}</button>
+        </div>
+    </div>
+</div>
+<div class="container">
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.PROJECT_NAME}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="nazev_projektu" />
+        </div>
+        <div class="col-md-6"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.STATUE_VS}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="stav_vs" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.SCOPE_WEB}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="scope_web" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.CHAIN}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="retizek" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.DATE_OF_GO}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="date" id="date" class="form-control" formControlName="datum_zprovozneni" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.SOFTWARE_VERSION}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="verze_sw" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.OPERATION_SYSTEM}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="os" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.FUTURE_REPAIR}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="bud_uprv" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.UUID}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="uuid" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.SOFTWARE_DONE}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="software_hotovy" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.SOFTWARE_AUTHOR}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="software_autor" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.APLICATION}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="aplikace" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1" formControlName="aplikace" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.HMI}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="hmi" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="hmi" formControlName="hmi" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.MAP}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="map" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="map" formControlName="map" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.WEB}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="web" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="web" formControlName="web" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.VISUALIZATION}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="vizualizace" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="vizualizace" formControlName="vizualizace" />
+        </div>
+        <div class="col-md-9"></div>
+        <div class="col-md-12">
+            <label class="form-label">{{EXCHANGER.SOFTWARE.NOTE_SOFTWARE}}</label>
+            <textarea class="form-control" formControlName="poznamka_software">
+
+            </textarea>
+        </div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-add-private">
+                {{EXCHANGER.BUTTONS.EDIT}}
+            </button>
+            <button type="button" class="btn btn-delete-private">
+                {{EXCHANGER.BUTTONS.DELETE}}
+            </button>
+            <button type="button" class="btn btn-back-private" (click)="stationList()">
+                {{EXCHANGER.BUTTONS.BACK}}
+            </button>
+        </div>
+    </form>
+</div>
