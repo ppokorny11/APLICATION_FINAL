@@ -1,0 +1,59 @@
+/* backdrop (ztmavení) */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* 👈 síla ztmavení */
+  z-index: 9998;
+}
+
+/* modal wrapper */
+.modal-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* samotný box */
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+/* header */
+.modal-header {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  font-weight: bold;
+}
+
+/* body */
+.modal-body {
+  padding: 20px;
+}
+
+/* footer */
+.modal-footer {
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* zablokování scrollu */
+body.modal-open {
+  overflow: hidden;
+}

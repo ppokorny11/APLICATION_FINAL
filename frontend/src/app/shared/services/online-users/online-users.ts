@@ -35,7 +35,6 @@ export class OnlineUsers implements OnInit {
 
   load() {
     this.api.get('/api/online-users').subscribe((res: any) => {
-      //console.log(res); // 🔥 přidej
       this.users.set(res);
     });
   }

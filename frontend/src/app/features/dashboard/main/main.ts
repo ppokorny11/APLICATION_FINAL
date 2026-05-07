@@ -9,6 +9,9 @@ import { ICONS } from '../../../constants/icons';
 import { DEFAULT } from '../../../constants/default-layout';
 import { ApiService } from '../../../core/services/api.service';
 
+// MODALS
+import { ConfirmOnline } from '../../../shared/confirm-modals/confirm-online/confirm-online';
+
 
 @Component({
   selector: 'app-main',
@@ -29,6 +32,7 @@ export class Main implements OnInit {
   menuMini = false;
   mobileMenu = false;
   openedMenu: string | null = null;
+  dialog: any;
 
   constructor(public router: Router) {
 
@@ -51,9 +55,9 @@ export class Main implements OnInit {
       this.api.get('/api/ping').subscribe();
     });
   }
-  
+
   detectActiveMenu() {
-    
+
     const url = this.router.url;
 
     if (url.includes('/user')) this.openedMenu = 'user';
@@ -88,15 +92,25 @@ export class Main implements OnInit {
     return this.router.url.includes(prefix);
   }
 
-  openOnlineUsers() {
-    const modal = new (window as any).bootstrap.Modal(
-      document.getElementById('onlineUsersModal')
-    );
-    modal.show();
+  
+  openOnlineUsers(): void {
+
+    this.dialog.open(ConfirmOnline, {
+
+      width: '900px',
+
+      disableClose: true,
+      
+      data: {
+        //users: this.onlineUsers
+      }
+      
+    });
   }
+  
 
   logout() {
     return this.router.navigate(['/logout']);
-   }
+  }
 
 }
