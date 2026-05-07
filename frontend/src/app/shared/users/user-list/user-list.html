@@ -56,12 +56,14 @@
                     <td>{{u.phone}}</td>
                     <td>{{u.street}}</td>
                     <td>{{u.city}} {{u.zip_code}}</td>
-
+                    <td>{{u.role_name}}</td>
+                    <!--
                     <td>
                         @for (p of u.permissions; track p) {
                         <div>{{ label(p) }}</div>
                         }
                     </td>
+                    -->
                     <td>
                         <button class="btn btn-update-private" (click)="editUser(u.id)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>

@@ -101,6 +101,15 @@ export const routes: Routes = [
           data: { permission: 'admin.users.view' }
         },
 
+        {
+          path: 'user/self/:id',
+          loadComponent: () =>
+            import('./shared/users/user-self/user-self')
+              .then(m => m.UserSelf),
+          canActivate: [permissionGuard],
+          data: { permission: 'admin.users.view' }
+        },
+
         // ROLES & PERMISSIONS
         {
           path: 'role/list',

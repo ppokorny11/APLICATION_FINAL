@@ -33,10 +33,10 @@
             </div>
             @if (fc['email'].touched) {
             @if(fc['email'].errors?.['required']) {
-                <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
+            <span class="error-message">{{USER.ERRORS.REQUIRED}}</span>
             }
             @if (fc['email'].errors?.['email']) {
-                <span class="error-message">{{USER.ERRORS.EMAIL}}</span>
+            <span class="error-message">{{USER.ERRORS.EMAIL}}</span>
             }
             <!-- 
             @if (fc['email'].hasError('emailTaken')) {
@@ -65,9 +65,11 @@
             <div class="input-group">
                 <select class="form-select" formControlName="role_id">
                     @for (r of roles(); track r.id) {
-                    <option [value]="r.id">
-                        {{ r.name }}
-                    </option>
+                    @if (r.id > 1) {
+                        <option [value]="r.id">
+                            {{ r.name }}
+                        </option>
+                    }
                     }
                 </select>
             </div>

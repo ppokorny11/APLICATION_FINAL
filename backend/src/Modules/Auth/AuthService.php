@@ -2,6 +2,7 @@
 
 namespace App\Modules\Auth;
 
+use App\Middleware\AuthMiddleware;
 use App\Services\Mail\MailService;
 use App\Modules\RBAC\RBACService;
 
@@ -71,9 +72,12 @@ class AuthService
         ];
     }
 
+
+
     public function me(): array
     {
         $headers = getallheaders();
+        var_dump($headers);
         $authHeader = $headers['Authorization'] ?? '';
 
         if (!str_starts_with($authHeader, 'Bearer ')) {
@@ -82,7 +86,7 @@ class AuthService
 
         $token = substr($authHeader, 7);
         $tokenHash = hash('sha256', $token);
-
+        var_dump($token);
         $user = $this->repo->findUserBySession($tokenHash);
 
         // online user activity

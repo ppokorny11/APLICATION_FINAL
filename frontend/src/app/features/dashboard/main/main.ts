@@ -11,6 +11,7 @@ import { ApiService } from '../../../core/services/api.service';
 
 // MODALS
 import { ConfirmOnline } from '../../../shared/confirm-modals/confirm-online/confirm-online';
+import { AuthService } from '../../../core/services/auth.service';
 
 
 @Component({
@@ -46,10 +47,15 @@ export class Main implements OnInit {
   }
 
   private api = inject(ApiService);
+  private user = inject(AuthService);
+
+  // authethentisation user
+  auth = inject(AuthService);
+  
 
   ngOnInit() {
     //this.api.get('/api/ping').subscribe(); // hned po loadu
-
+    console.log(this.auth);
     // 🔥 každých 30s update session
     interval(30000).subscribe(() => {
       this.api.get('/api/ping').subscribe();

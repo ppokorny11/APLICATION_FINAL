@@ -31,6 +31,7 @@ $router->put('/api/users/toggle/deactivate/{id}', [UserController::class, 'toggl
 $router->put('/api/users/toggle/activate/{id}', [UserController::class, 'toggleActivate']);
 $router->get('/api/users/{id}', [UserController::class, 'show']);
 $router->put('/api/users/{id}', [UserController::class, 'update']);
+$router->put('/api/users/self/{id}', [UserController::class, 'updateSelf']);
 $router->delete('/api/users/{id}', [UserController::class, 'delete']);
 $router->get('/api/users/check-email', [UserController::class, 'checkEmail']);
 

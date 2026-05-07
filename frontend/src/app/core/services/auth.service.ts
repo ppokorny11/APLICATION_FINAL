@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { ApiService } from './api.service';
 
 @Injectable({
@@ -13,8 +13,25 @@ export class AuthService {
 
   private lastActivityKey = 'last_activity';
 
+  // set items
+  user = signal<any>(null);
+  permissions = signal<string[]>([]);
+
   constructor(private api: ApiService) {
     this.startInactivityWatcher();
+
+    // user and permission
+    const user = localStorage.getItem(this.userKey);
+    const permission = localStorage.getItem(this.permissionsKey);
+
+    if (user) {
+      this.user.set(JSON.parse(user));
+    }
+
+    if (permission) {
+      this.permissions.set(JSON.parse(permission));
+    }
+
   }
 
   login(email: string, password: string) {
