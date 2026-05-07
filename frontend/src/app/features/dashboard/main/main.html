@@ -23,6 +23,32 @@
 
     <ul class="menu">
 
+      <!-- REPOSRTS -->
+      <li [class.active]="isActive('/report')">
+
+        <a (click)="toggleDropdown('report')" title="{{ITEM.MENU.REPORT_TITLE}}">
+          <i class="bi" [ngClass]="ICON.MENU.REPORTS"></i>
+          <span>{{ITEM.MENU.REPORT_TITLE}}</span>
+          <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+
+        <ul class="submenu" [class.open]="isOpen('report')">
+          <li>
+            <a routerLink="/online-users">
+              <i class="bi" [ngClass]="ICON.MENU.REPORT_ONLINE"></i>
+              {{ITEM.MENU.REPORT_ONLINE}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/auth-logs">
+              <i class="bi" [ngClass]="ICON.MENU.REPORT_AUTHLOGS"></i>
+              {{ITEM.MENU.REPORT_AUTHLOGS}}
+            </a>
+          </li>
+        </ul>
+
+      </li>
+
       <!-- USERS -->
       <li [class.active]="isActive('/user')">
 
@@ -154,7 +180,7 @@
         <i class="bi" [ngClass]="ICON.MENU.USER_LOGOUT"></i> {{ITEM.USER.LOGOUT}}
       </button>
 
-      <button class="mobile-user-btn" (click)="openOnlineUsers()">
+      <button class="mobile-user-btn" routerLink="online-users">
         <i class="bi" [ngClass]="ICON.MENU.USERS_ONLINE"></i> {{ITEM.USER.ONLINE_USERS}}
       </button>
 
@@ -203,8 +229,8 @@
             <li><hr class="dropdown-divider"></li>
 
             <li>
-              <a class="dropdown-item" (click)="openOnlineUsers()">
-                <i class="bi" [ngClass]="ICON.MENU.USERS_ONLINE"></i> {{ITEM.USER.ONLINE_USERS}}
+              <a class="dropdown-item" routerLink="/online-users">
+                <i class="bi" [ngClass]="ICON.MENU.REPORT_ONLINE"></i> {{ITEM.USER.ONLINE_USERS}}
               </a>
             </li>
 

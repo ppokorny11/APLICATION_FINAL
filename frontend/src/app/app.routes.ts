@@ -64,6 +64,15 @@ export const routes: Routes = [
           data: { permission: 'admin.logs.view' }
         },
 
+        {
+        path: 'online-modal',
+        loadComponent: () =>
+          import('./shared/confirm-modals/confirm-online/confirm-online')
+            .then(m => m.ConfirmOnline),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.online' }
+        },
+
         // USERS
         {
           path: 'user/create',

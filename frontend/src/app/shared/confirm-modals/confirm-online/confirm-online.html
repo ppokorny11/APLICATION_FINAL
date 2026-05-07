@@ -1,0 +1,50 @@
+@if (visible) {
+
+<div class="modal-backdrop-custom"></div>
+
+<div class="modal-custom">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            {{ title }}
+        </div>
+
+        <div class="modal-body">
+            <table class="table table-striped ">
+                <thead>
+                    <tr>
+                        <th>{{ONLINE.ONLINE_USERS.FIRST_NAME}}</th>
+                        <th>{{ONLINE.ONLINE_USERS.SURNAME}}</th>
+                        <th>{{ONLINE.ONLINE_USERS.EMAIL}}</th>
+                        <th>{{ONLINE.ONLINE_USERS.PHONE}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (u of users(); track u.id) {
+                    <tr>
+                        <td>{{u.first_name}}</td>
+                        <td>{{u.surname}}</td>
+                        <td>{{u.email}}</td>
+                        <td>{{u.phone}}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary" (click)="onCancel()">
+                {{ cancelText }}
+            </button>
+
+            <button class="btn btn-danger" (click)="onConfirm()">
+                {{ confirmText }}
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+}

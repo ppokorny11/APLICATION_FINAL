@@ -15,10 +15,12 @@ $router->post('/api/logout', [AuthController::class, 'logout']);
 $router->post('/api/request-password', [AuthController::class, 'requestPassword']);
 $router->post('/api/reset-password', [AuthController::class, 'resetPassword']);
 
-/* LOGS and ONLINE USERS */
+/* ONLINE USERS */
 $router->get('/api/online-users', [AuthController::class, 'onlineUsers']);
-$router->get('/api/auth-logs', [AuditController::class, 'getLogs']);
 $router->get('/api/ping', [Ping::class, 'index']);
+
+/* AUDIT LOGS */
+$router->get('/api/auth-logs', [AuditController::class, 'getAllLogs']);
 
 /* USERS */
 use App\Modules\Users\UserController;
@@ -72,3 +74,8 @@ $router->put('/api/exchangers/site/{id}', [ExchangerController::class, 'updateSi
 $router->put('/api/exchangers/software/{id}', [ExchangerController::class, 'updateSoftware']);
 $router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 'updateDocumentation']);
 $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
+
+/* EXPORTS */
+use App\Services\Exports\Excel\StationOld\StationExportController;
+
+$router->get('/api/export/stations-old', [StationExportController::class, 'getAllStations']);

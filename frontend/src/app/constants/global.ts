@@ -70,6 +70,7 @@ export const GLOBAL = {
         SEARCH_USER_TEXT: 'Vyhledat uživatele: ',
         SEARCH_CONTACT_TEXT: 'Vyhledat kontakt: ',
         SEARCH_STATION_TEXT: 'Vyhledat stanici: ',
+        SEARCH_LOGS_TEXT: 'Vyhledat záznam: ',
         SEARCH_PLACEHOLDER: 'hledat...'        
     },
 

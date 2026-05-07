@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API } from '../../constants/api';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,8 @@ export class ApiService {
   private http = inject(HttpClient);
 
   // 🔥 nastav podle backendu
-  private baseUrl = 'http://localhost/APLIKACE_TERMONTA/backend/public';
+  private baseUrl = API.BACKEND_URL.LOCAL;
+  //private baseUrl = API.BACKEND_URL.PUBLIC;
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('auth_token');
