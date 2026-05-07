@@ -26,14 +26,16 @@ class UserRepository
         $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
 
         $sql = "
-            SELECT SQL_CALC_FOUND_ROWS *
-            FROM users
+            SELECT SQL_CALC_FOUND_ROWS u.*, r.name as role_name
+            FROM users as u
+            JOIN roles r ON r.id = u.role_id
             WHERE 
                 email LIKE :search OR
                 first_name LIKE :search OR
                 surname LIKE :search OR
                 phone LIKE :search OR
-                city LIKE :search
+                city LIKE :search OR
+                r.name LIKE :search
             ORDER BY $sort $dir
             LIMIT :limit OFFSET :offset
         ";
@@ -100,8 +102,8 @@ class UserRepository
         $stmt = $this->db->prepare("
             INSERT INTO users (
             email, first_name, surname, phone, street, city, zip_code, 
-            password_hash, is_active, is_verified, must_change_password)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            password_hash, role_id, is_active, is_verified, must_change_password)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
 
         $stmt->execute([
@@ -113,6 +115,7 @@ class UserRepository
             $data['city'],
             $data['zip_code'],
             $data['password_hash'],
+            $data['role_id'],
             $data['is_active'],
             $data['is_verified'],
             $data['must_change_password']
@@ -145,6 +148,27 @@ class UserRepository
     }
 
     public function update($id, $data)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE users SET 
+            email = ?, first_name = ?, surname = ?, phone = ?, street = ?, 
+            city = ?, zip_code = ?
+            WHERE id = ?
+        ");
+
+        $stmt->execute([
+            $data['email'],
+            $data['first_name'],
+            $data['surname'],
+            $data['phone'],
+            $data['street'],
+            $data['city'],
+            $data['zip_code'],
+            $id
+        ]);
+    }
+
+    public function updateSelf($id, $data)
     {
         $stmt = $this->db->prepare("
             UPDATE users SET 

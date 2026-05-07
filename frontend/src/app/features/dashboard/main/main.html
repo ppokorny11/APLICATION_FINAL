@@ -165,14 +165,14 @@
 
       <div class="mobile-user-name">
         <i class="bi" [ngClass]="ICON.MENU.USER_LOGIN_ICON"></i>
-        Jan Novák
+        {{auth.user()?.first_name}} {{auth.user()?.first_name}}
       </div>
 
-      <button class="mobile-user-btn" routerLink="/user/edit">
+      <button class="mobile-user-btn" routerLink="/user/self/{{auth.user()?.id}}">
         <i class="bi" [ngClass]="ICON.MENU.USER_EDIT"></i> {{ITEM.USER.EDIT}}
       </button>
 
-      <button class="mobile-user-btn" routerLink="/user/password">
+      <button class="mobile-user-btn" routerLink="/user/password/{{auth.user()?.id}}">
         <i class="bi" [ngClass]="ICON.MENU.USER_PASSWORD"></i> {{ITEM.USER.PASSWORD}}
       </button>
 
@@ -203,19 +203,19 @@
           <button class="user-btn thermo-user"
                   data-bs-toggle="dropdown">
             <i class="bi" [ngClass]="ICON.MENU.USER_LOGIN_ICON"></i>
-            Jan Novák
+            {{auth.user()?.first_name}} {{auth.user()?.first_name}}
           </button>
 
           <ul class="dropdown-menu dropdown-menu-end shadow">
 
             <li>
-              <a class="dropdown-item" routerLink="/user/edit">
+              <a class="dropdown-item" routerLink="/user/self/{{auth.user()?.id}}">
                 <i class="bi" [ngClass]="ICON.MENU.USER_EDIT"></i> {{ITEM.USER.EDIT}}
               </a>
             </li>
 
             <li>
-              <a class="dropdown-item" routerLink="/user/password">
+              <a class="dropdown-item" routerLink="/user/password/{{auth.user()?.id}}">
                 <i class="bi" [ngClass]="ICON.MENU.USER_PASSWORD"></i> {{ITEM.USER.PASSWORD}}
               </a>
             </li>

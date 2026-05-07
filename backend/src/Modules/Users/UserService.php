@@ -92,7 +92,15 @@ class UserService
     {
         $this->repo->update($id, $data);
         $logsData = $this->logs->getUserDetails($id);   
-        $this->logs->insertLog('user_created', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
+        $this->logs->insertLog('user_updated', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
+        return ['message' => 'Updated'];
+    }
+
+    public function updateSelf($id, $data)
+    {
+        $this->repo->update($id, $data);
+        $logsData = $this->logs->getUserDetails($id);   
+        $this->logs->insertLog('user_updated_self', 'Self updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
         return ['message' => 'Updated'];
     }
 

@@ -37,12 +37,29 @@ class UserController
     // POST /api/users
     public function create()
     {
-        $data = Request::json();
+        try {
+            $data = Request::json();
 
-        Response::json(
-            $this->service->createUser($data),
-            201
-        );
+            $email = $data['email'] ?? null;
+            $first_name = $data['first_name'] ?? null;
+            $surname = $data['surname'] ?? null;
+            $phone = $data['phone'] ?? null;
+            $street = $data['street'] ?? null;
+            $city = $data['city'] ?? null;
+            $zip_code = $data['zip_code'] ?? null;
+            $role_id = $data['role_id'] ?? null;
+
+            if (!$email) {
+                return Response::json(['error' => 'Email required'], 400);
+            }
+
+            $user = $this->service->createUser($email, $first_name, $surname, $phone, $street, $city, $zip_code, $role_id);
+
+            echo json_encode($user);
+        } catch (\Exception $e) {
+            return Response::json(['error' => $e->getMessage()]);
+        }
+        
     }
 
     // PUT /api/users/{id}
@@ -53,6 +70,20 @@ class UserController
         $data = json_decode(file_get_contents('php://input'), true);
 
             $user = $this->service->update($id, $data);
+
+        echo json_encode([
+            'status' => 'ok',
+            'data' => $user
+        ]);
+    }
+
+    public function updateSelf($id)
+    {
+        header('Content-Type: application/json');
+
+        $data = json_decode(file_get_contents('php://input'), true);
+
+            $user = $this->service->updateSelf($id, $data);
 
         echo json_encode([
             'status' => 'ok',

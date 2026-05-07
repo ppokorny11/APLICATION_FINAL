@@ -52,24 +52,25 @@ export class Login {
         }
 
         this.auth.handleLogin(res);
+        
         this.router.navigate(['']);
       },
       error: (err) => {
-  this.loading = false;
+        this.loading = false;
 
-  console.log(err); // 🔥 debug
+        console.log(err); // 🔥 debug
 
-  if (err.status === 500) {
-    this.error = 'Chyba serveru (špatné přihlašovací údaje)';
-  } else if (err.status === 400) {
-    this.error = this.GLOBAL.ERRORS.ERROR_CREDITALS;
-  } else {
-    this.error =
-      err.error?.error ||
-      err.message ||
-      this.GLOBAL.ERRORS.ERROR_WRONG;
-  }
-}
+        if (err.status === 500) {
+          this.error = 'Chyba serveru (špatné přihlašovací údaje)';
+        } else if (err.status === 400) {
+          this.error = this.GLOBAL.ERRORS.ERROR_CREDITALS;
+        } else {
+          this.error =
+            err.error?.error ||
+            err.message ||
+            this.GLOBAL.ERRORS.ERROR_WRONG;
+        }
+      }
     });
   }
 
