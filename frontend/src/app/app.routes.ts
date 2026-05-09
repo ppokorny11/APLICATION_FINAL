@@ -102,10 +102,19 @@ export const routes: Routes = [
         },
 
         {
-          path: 'user/self/:id',
+          path: 'edit/self/:id',
           loadComponent: () =>
             import('./shared/users/user-self/user-self')
               .then(m => m.UserSelf),
+          canActivate: [permissionGuard],
+          data: { permission: 'admin.users.view' }
+        },
+
+        {
+          path: 'edit/password/:id',
+          loadComponent: () =>
+            import('./shared/users/user-password/user-password')
+              .then(m => m.UserPassword),
           canActivate: [permissionGuard],
           data: { permission: 'admin.users.view' }
         },

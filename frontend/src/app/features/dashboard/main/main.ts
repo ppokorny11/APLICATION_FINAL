@@ -47,15 +47,13 @@ export class Main implements OnInit {
   }
 
   private api = inject(ApiService);
-  private user = inject(AuthService);
-
-  // authethentisation user
+  
   auth = inject(AuthService);
+    
   
 
   ngOnInit() {
-    //this.api.get('/api/ping').subscribe(); // hned po loadu
-    console.log(this.auth);
+    this.api.get('/api/ping').subscribe(); // hned po loadu
     // 🔥 každých 30s update session
     interval(30000).subscribe(() => {
       this.api.get('/api/ping').subscribe();

@@ -81,10 +81,10 @@ export class UserSelf {
 
   submit() {
     if (this.form.invalid) return;
-    this.api.put(`/api/users/self/${this.id}`, this.form.value)
+    this.api.put(`/api/users/${this.id}`, this.form.value)
       .subscribe({
         next: (res) => {
-          alert(this.USER.FORM_MESSAGE.USER_UPDATED);
+          alert(this.USER.FORM_MESSAGE.USER_OWN_DATA_UPDATED);
           //this.router.navigate(['/user/list']);
         },
         error: (err) => {

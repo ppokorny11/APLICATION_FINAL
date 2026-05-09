@@ -76,20 +76,6 @@ class UserController
             'data' => $user
         ]);
     }
-
-    public function updateSelf($id)
-    {
-        header('Content-Type: application/json');
-
-        $data = json_decode(file_get_contents('php://input'), true);
-
-            $user = $this->service->updateSelf($id, $data);
-
-        echo json_encode([
-            'status' => 'ok',
-            'data' => $user
-        ]);
-    }
     
     // DELETE /api/users/{id}
     public function delete($id)
@@ -149,5 +135,15 @@ class UserController
         echo json_encode([
             'exists' => $exists
         ]);
+    }
+
+    // Reset password
+    public function resetPassword()
+    {
+        $data = json_decode(file_get_contents('php://input'), true);
+
+        $this->service->resetPassword($data['password'], $data['id']);
+
+        echo json_encode(['message' => 'Password changed']);
     }
 }
