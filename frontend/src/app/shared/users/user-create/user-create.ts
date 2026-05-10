@@ -67,7 +67,7 @@ export class UserCreate {
     if (this.form.invalid) return;
 
     this.service.create(this.form.value).subscribe(() => {
-      console.log(this.form.value);
+      //console.log(this.form.value);
       if(confirm(USER.FORM_MESSAGE.USER_CREATED)) {
         this.router.navigate(['user/list']);
       }

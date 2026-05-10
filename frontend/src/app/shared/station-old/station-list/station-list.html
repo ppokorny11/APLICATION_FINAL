@@ -15,34 +15,6 @@
         </div>
     </div>
 </div>
-<!-- 
-<div class="container">
-    <div class="row">
-        <div class="col-md-5">
-            <h3 class="">
-                <span class="material-symbols-outlined nadpis-item">add_home_work</span>
-                <span class="nadpis-text">{{title()}}</span>
-            </h3>
-        </div>
-        <div class="col-md-4">
-            <input type="text" class="form-control input-search" placeholder="{{STATION.SEARCH.SEARCH_STATION_LIST}}"
-                (input)="search.set($any($event.target).value); page.set(1)">
-        </div>
-        <div class="col-md-1">
-            <select class="form-select w-auto input-search" [ngModel]="limit()" (ngModelChange)="changeLimit($event)">
-                <option [ngValue]="10">10</option>
-                <option [ngValue]="25">25</option>
-                <option [ngValue]="50">50</option>
-                <option [ngValue]="100">100</option>
-            </select>
-        </div>
-        <div class="col-md-2" style="padding: 7px;">
-            <span class="align-center text-page-prev-top"> {{STATION.PAGE.TOTAL}}  <strong>{{ api.total() }}</strong></span>
-        </div>
-        
-    </div>
-</div>
--->
 <div class="container">
     <div class="table-responsive">
         <table class="table table-striped">
@@ -97,7 +69,7 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="4"></td>
                     <td colspan="2">
                         <div class="count-page-text">
                             <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>
@@ -112,7 +84,7 @@
                             <option [ngValue]="100">100</option>
                         </select>
                     </td>
-                    <td colspan="2">
+                    <td colspan="4">
                         <div class="d-flex justify-content-between mt-3">
 
                             <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">

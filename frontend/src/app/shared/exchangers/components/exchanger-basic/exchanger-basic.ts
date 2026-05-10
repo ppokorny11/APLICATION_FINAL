@@ -5,11 +5,12 @@ import { ApiService } from '../../../../core/services/api.service';
 import { ExchangerStation } from '../../../../constants/exchangerStation';
 import { ICONS } from '../../../../constants/icons';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StationHeader } from '../../../components/station-header/station-header';
 
 @Component({
   selector: 'app-exchanger-basic',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, StationHeader],
   templateUrl: './exchanger-basic.html',
   styleUrls: ['../../css/exchanger.css', '../../../css/forms.css'],
 })
@@ -51,11 +52,15 @@ export class ExchangerBasic {
     return this.form.controls;
   }
 
+  // set header
+  station = signal<any>(null);
+
   ngOnInit() {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.api.get(`/api/exchangers/${this.id}`).subscribe((res: any) => {
       this.form.patchValue(res);
+      this.station.set(res);
     });
   }
 
