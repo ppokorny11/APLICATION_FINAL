@@ -15,27 +15,27 @@ class UserRepository
 
     public function getAll(string $search, int $page, int $limit, string $sort, string $dir): array
     {
+        try { 
         $offset = ($page - 1) * $limit;
 
         // whitelist proti SQL injection
-        $allowedSort = ['id','email','first_name','surname','city', 'phone'];
+        $allowedSort = ['email','first_name','surname','city', 'phone'];
         if (!in_array($sort, $allowedSort)) {
-            $sort = 'id';
+            $sort = 'email';
         }
 
         $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
 
         $sql = "
-            SELECT SQL_CALC_FOUND_ROWS u.*, r.name as role_name
-            FROM users as u
-            JOIN roles r ON r.id = u.role_id
+            SELECT SQL_CALC_FOUND_ROWS u.*, r.name AS role_name
+            FROM users AS u JOIN roles as r
+            ON r.id = u.role_id 
             WHERE 
                 email LIKE :search OR
                 first_name LIKE :search OR
                 surname LIKE :search OR
                 phone LIKE :search OR
-                city LIKE :search OR
-                r.name LIKE :search
+                city LIKE :search
             ORDER BY $sort $dir
             LIMIT :limit OFFSET :offset
         ";
@@ -64,6 +64,10 @@ class UserRepository
             'page' => $page,
             'limit' => $limit
         ];
+        } catch (\PDOException $e) {
+
+            die($e->getMessage());
+        }
     }
 
     private function getPermissions(int $userId): array
@@ -168,27 +172,6 @@ class UserRepository
         ]);
     }
 
-    public function updateSelf($id, $data)
-    {
-        $stmt = $this->db->prepare("
-            UPDATE users SET 
-            email = ?, first_name = ?, surname = ?, phone = ?, street = ?, 
-            city = ?, zip_code = ?
-            WHERE id = ?
-        ");
-
-        $stmt->execute([
-            $data['email'],
-            $data['first_name'],
-            $data['surname'],
-            $data['phone'],
-            $data['street'],
-            $data['city'],
-            $data['zip_code'],
-            $id
-        ]);
-    }
-
     public function delete($id)
     {
         $stmt = $this->db->prepare("DELETE FROM users WHERE id = ?");
@@ -223,5 +206,14 @@ class UserRepository
         $stmt->execute([$email]);
 
         return (bool)$stmt->fetchColumn();
+    }
+
+    // Reset password
+    public function resetPassword(int $userId, string $passwordHash): void {
+        $stmt = $this->db->prepare("
+            UPDATE users SET password_hash = ?, updated_at = NOW()
+            WHERE id = ?
+        ");
+        $stmt->execute([$passwordHash, $userId]);
     }
 }

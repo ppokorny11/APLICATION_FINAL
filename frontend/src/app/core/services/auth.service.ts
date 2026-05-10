@@ -19,21 +19,32 @@ export class AuthService {
 
   constructor(private api: ApiService) {
     this.startInactivityWatcher();
-
-    // user and permission
-    const user = localStorage.getItem(this.userKey);
-    const permission = localStorage.getItem(this.permissionsKey);
-
-    if (user) {
-      this.user.set(JSON.parse(user));
-    }
-
-    if (permission) {
-      this.permissions.set(JSON.parse(permission));
-    }
+    this.loadStoredAuth();
 
   }
 
+  // -----------------------------------------
+  // LOAD AUTH FROM STORAGE
+  // -----------------------------------------
+
+  private loadStoredAuth(): void {
+
+    const storedUser = localStorage.getItem(this.userKey);
+
+    const storedPermissions = localStorage.getItem(this.permissionsKey);
+
+    if (storedUser) {
+
+      this.user.set(JSON.parse(storedUser));
+    }
+
+    if (storedPermissions) {
+
+      this.permissions.set(JSON.parse(storedPermissions));
+    }
+  }
+
+  // LOGIN
   login(email: string, password: string) {
     return this.api.post('/api/login', { email, password });
   }
@@ -43,11 +54,20 @@ export class AuthService {
     localStorage.setItem(this.userKey, JSON.stringify(response.user));
     localStorage.setItem(this.permissionsKey, JSON.stringify(response.permissions));
 
+    // user and permission sets
+    this.user.set(response.user);
+    this.permissions.set(response.permissions);
+
     this.updateActivity();
   }
 
+  // LOGOUT
   logout() {
     localStorage.clear();
+    // RESET SIGNALS
+    this.user.set(null);
+    this.permissions.set([]);
+
     window.location.href = '/login';
   }
 

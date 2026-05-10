@@ -36,7 +36,16 @@ export const GLOBAL = {
         RESET_PASSWORD: 'Obnovit heslo',
         RESET_SENDING: 'Odesílám ...',
         FORGOTPASSWORD_MESSAGE: 'Zadejte svůj e-mail a my Vám zašleme instrukce pro obnovení hesla.',
-        RESET_ERROR: 'Hesla se neshodují!!!'
+        RESET_ERROR: 'Hesla se neshodují!!!',
+        RESET_EMAIL: 'Zadejte email pro ověření',
+        RESET_EMAIL_REQUIRED: 'Pole email je povinné pro ověření!!!',
+        RESET_EMAIL_EMAIL: 'Pole nemá formát emailu!!!',
+        RESET_PASSWORD_WELCOME_1: 'Měníte si své přístupové heslo!!!',
+        RESET_PASSWORD_WELCOME_2: 'Heslo musí mít ',
+        RESET_PASSWORD_WELCOME_3: '8 - 16 znaků ',
+        RESET_PASSWORD_WELCOME_4: '!!!',
+        RESET_PASSWORD_MESSAGE_1: 'Změnili jste si své přihlašovací heslo.\n',
+        RESET_PASSWORD_MESSAGE_2: 'Změna se projeví při novém přihlášení!!!'
     },
 
     FORGOT_PASSWORD: {

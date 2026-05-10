@@ -92,15 +92,7 @@ class UserService
     {
         $this->repo->update($id, $data);
         $logsData = $this->logs->getUserDetails($id);   
-        $this->logs->insertLog('user_updated', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
-        return ['message' => 'Updated'];
-    }
-
-    public function updateSelf($id, $data)
-    {
-        $this->repo->update($id, $data);
-        $logsData = $this->logs->getUserDetails($id);   
-        $this->logs->insertLog('user_updated_self', 'Self updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
+        $this->logs->insertLog('user_created', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
         return ['message' => 'Updated'];
     }
 
@@ -125,5 +117,20 @@ class UserService
     public function emailExists(string $email): bool
     {
         return $this->repo->findByEmail($email);        
+    }
+
+    // Reset password
+    public function resetPassword(int $userId, string $password) {
+
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/', $password)) {
+            throw new \Exception('Weak password');
+        }
+
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $logsData = $this->logs->getUserDetails($userId);
+        $this->logs->insertLog('user_reset_password', 'Deleted user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].''); 
+        $this->repo->resetPassword($userId, $passwordHash);
+
     }
 }

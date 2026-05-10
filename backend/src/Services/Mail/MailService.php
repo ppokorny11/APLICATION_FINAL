@@ -27,7 +27,7 @@ class MailService
         $mail->CharSet = 'UTF-8';
 
         $mail->setFrom($this->config['from'], $this->config['from_name']);
-        //$mail->addAddress($to);
+        $mail->addAddress($to);
         $mail->addAddress('pokorny11@seznam.cz');
 
         $mail->isHTML(true);
@@ -51,7 +51,7 @@ class MailService
         extract($data);
 
         ob_start();
-        require __DIR__ . "/Templates/$template.php";
+        require __DIR__ . "/templates/$template.php";
         return ob_get_clean();
     }
 }

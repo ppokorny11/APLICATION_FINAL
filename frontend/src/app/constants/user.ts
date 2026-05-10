@@ -16,7 +16,10 @@ export const USER = {
         USER_DELETED: 'Uživatel byl smazán.',
         USER_DELETE_CONFIRM: 'Opravdu chcete smazat tohoto uživatele?',
         USER_ACTIVATE: 'Opravdu chcete aktivovat tohoto uživatele?',
-        USER_DEACTIVATE: 'Opravdu chcete deaktivovat tohoto uživatele?'
+        USER_DEACTIVATE: 'Opravdu chcete deaktivovat tohoto uživatele?',
+        USER_OWN_DATA_UPDATED: 'Aktualizoval jste si své osobní údaje.',
+        USER_OWN_PASSWORD_UPDATED: 'Aktualizoval jste si své heslo.\n',
+        USER_OWN_LOGOUT_UPDATED: 'Změna se projeví při novém přihlášení!!'
     },
 
     ROLE_SET: {
