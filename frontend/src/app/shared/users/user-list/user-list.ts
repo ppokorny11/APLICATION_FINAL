@@ -72,7 +72,7 @@ export class UserList {
     if (user.is_active  == 1) {
       this.api.patch(`/api/users/toggle/deactivate/${user.id}`)
         .subscribe(() => { 
-          console.log(user.id);
+          //console.log(user.id);
           this.load(); 
         });
     } else {

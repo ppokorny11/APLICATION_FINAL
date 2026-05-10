@@ -50,6 +50,7 @@
       </li>
 
       <!-- USERS -->
+
       <li [class.active]="isActive('/user')">
 
         <a (click)="toggleDropdown('user')" title="{{ITEM.MENU.USER}}">
@@ -71,12 +72,14 @@
               {{ITEM.MENU.USER_LIST}}
             </a>
           </li>
+          <!-- 
           <li>
             <a routerLink="/permissions">
               <i class="bi" [ngClass]="ICON.MENU.PERMISSION"></i>
               {{ITEM.MENU.PERMISSION}}
             </a>
           </li>
+          -->
         </ul>
 
       </li>

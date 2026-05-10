@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="station-summary" *ngIf="station">
+
+        <div class="summary-row">
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.YEAR}}</span>
+                <span>{{ station.rok }}</span>
+            </div>
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.STATION_ID}}</span>
+                <span>{{ station.id_stanice }}</span>
+            </div>
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.STATION_DESIGNATION}}</span>
+                <span>{{ station.oznaceni_stanice }}</span>
+            </div>
+
+        </div>
+
+        <div class="summary-row">
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.CITY}}</span>
+                <span>{{ station.obec }}</span>
+            </div>
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.AREA}}</span>
+                <span>{{ station.oblast }}</span>
+            </div>
+
+            <div class="item">
+                <span class="label">{{HEADER.BASIC.STREET}}</span>
+                <span>
+                    {{ station.ulice }}
+                    {{ station.cislo_popisne }}
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+</div>

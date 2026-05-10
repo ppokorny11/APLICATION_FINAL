@@ -7,11 +7,12 @@ import { TRAFOSTATION } from '../../../../constants/trafostation';
 import { GLOBAL } from '../../../../constants/global';
 import { ICONS } from '../../../../constants/icons';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StationHeader } from '../../../components/station-header/station-header';
 
 @Component({
   selector: 'app-station-site',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, StationHeader],
   templateUrl: './station-site.html',
   styleUrls: ['../../css/station.css','../../../css/forms.css'],
 })
@@ -47,11 +48,15 @@ export class StationSite {
     return this.form.controls;
   }
 
+  // header
+  station =signal<any>(null);
+
   ngOnInit() {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.api.get(`/api/stations-old/${this.id}`).subscribe((res: any) => {
       this.form.patchValue(res);
+      this.station.set(res);
     });
   }
 
