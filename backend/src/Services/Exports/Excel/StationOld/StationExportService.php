@@ -1,6 +1,8 @@
 <?php
 namespace App\Services\Exports\Excel\StationOld;
 
+use App\Services\Exports\Excel\StationOld\ExportStationService;
+
 class StationExportServices
 {
     private StationExportRepository $repo;
@@ -10,8 +12,10 @@ class StationExportServices
         $this->repo = new StationExportRepository();
     }
 
-    public function getAllStations(): array
+    public function exportExcel() 
     {
-        return $this->repo->getAllStations();
+        $data = $this->repo->getAllStations();
+        (new ExportStationService())->exportToExcel($data);  
     }
+
 }

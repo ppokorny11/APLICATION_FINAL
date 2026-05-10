@@ -55,9 +55,22 @@ class UserController
 
             $user = $this->service->createUser($email, $first_name, $surname, $phone, $street, $city, $zip_code, $role_id);
 
-            echo json_encode($user);
-        } catch (\Exception $e) {
-            return Response::json(['error' => $e->getMessage()]);
+            echo json_encode([
+                'status' => 'ok',
+                'data' => $user
+            ]);
+        } catch (\Throwable $e) {
+
+            http_response_code(500);
+
+            echo json_encode([
+                'error' => true,
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
+            ]);
+
+            exit;
         }
         
     }
@@ -84,7 +97,7 @@ class UserController
 
         Response::json(['message' => 'Deleted']);
     }
-
+/*
     public function store()
     {
         $data = json_decode(file_get_contents('php://input'), true);
@@ -108,9 +121,12 @@ class UserController
         $user = $this->service->createUser($email, $first_name, $surname, $phone, $street, $city, $zip_code, $role_id);
         //$user = $this->service->createUser($data);
 
-        echo json_encode($user);
+        echo json_encode([
+            'status' => 'ok',
+            'data' => $user
+        ]);
     }
-
+*/
     public function toggleDeactivate($id)
     {
         $this->service->toggleUserDeactivate((int)$id);

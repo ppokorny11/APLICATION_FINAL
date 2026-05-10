@@ -15,7 +15,7 @@
                 <!-- HEADER -->
                 <tr>
                     <td style="background:#1e3a8a;color:#fff;padding:20px;">
-                        <h2 style="margin:0;">TERMONTA PRAHA</h2>
+                        <h2 style="margin:0;">TERMONTA PRAHA a.s.</h2>
                     </td>
                 </tr>
 

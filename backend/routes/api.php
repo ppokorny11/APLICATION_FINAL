@@ -26,7 +26,7 @@ $router->get('/api/auth-logs', [AuditController::class, 'getAllLogs']);
 use App\Modules\Users\UserController;
 
 $router->get('/api/users', [UserController::class, 'index']);
-$router->post('/api/users', [UserController::class, 'store']);
+$router->post('/api/users', [UserController::class, 'create']);
 $router->put('/api/users/toggle/deactivate/{id}', [UserController::class, 'toggleDeactivate']);
 $router->put('/api/users/toggle/activate/{id}', [UserController::class, 'toggleActivate']);
 $router->get('/api/users/{id}', [UserController::class, 'show']);
@@ -79,4 +79,4 @@ $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
 /* EXPORTS */
 use App\Services\Exports\Excel\StationOld\StationExportController;
 
-$router->get('/api/export/stations-old', [StationExportController::class, 'getAllStations']);
+$router->get('/api/export/stations-old', [StationExportController::class, 'exportExcel']);

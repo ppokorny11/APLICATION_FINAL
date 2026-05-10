@@ -38,6 +38,8 @@ class StationExportRepository
             throw new \Exception('Prepare failed: ' . implode(' | ', $this->db->errorInfo()));
         }
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $data;
     }
 }

@@ -80,17 +80,36 @@ class AuditRespository
 
 
             // whitelist proti SQL injection
-            $allowedSort = ['email','first_name','surname','action', 'description', 'created_at'];
+            $allowedSort = [
+                'email' => 'au.email',
+                'first_name' => 'u.first_name',
+                'surname' => 'u.surname',
+                'action' => 'au.action', 
+                'description' => 'au.description', 
+                'created_at' => 'au.created_at'
+                ];
+
+            /*    
             if (!in_array($sort, $allowedSort)) {
                 $sort = 'au.created_at';
             }
+            */
+
+            $sort = $allowedSort[$sort] ?? 'au.created_at';    
 
             $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
 
             $sql = "
-                SELECT SQL_CALC_FOUND_ROWS *
-                FROM auth_logs as au
-                JOIN users as u ON au.user_id = u.id
+                SELECT SQL_CALC_FOUND_ROWS 
+                au.id,
+                au.email,
+                au.action,
+                au.description,
+                au.created_at,
+                u.first_name,
+                u.surname
+                FROM auth_logs AS au
+                JOIN users AS u ON au.user_id = u.id
                 WHERE 
                     au.email LIKE :search OR
                     u.first_name LIKE :search OR
