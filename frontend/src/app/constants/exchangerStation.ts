@@ -3,6 +3,8 @@ export const ExchangerStation = {
         EXCHNAGER_LIST: 'Seznam výměníkových stanic',
         EXCHANGER_ADD: 'Přidat',
         EXCHANGER_EDIT: 'Upravit',
+        EXCHANGER_COPY: 'Kopírovat',
+        EXCHANGER_DUPLICATE: 'Duplikovat',
         EXACHANGER_PART: 'část',
         EXCHANGER_BASIC: 'Obecné',
         EXCHANGER_SITE: 'Sítě',
@@ -24,6 +26,7 @@ export const ExchangerStation = {
         DELETE: 'Smazat',
         BACK: 'Zpět',
         BACK_ALL: 'Zpět na seznam stanic',
+        ADD_DUPLICATE_STATION: 'Kopírovat data do nové stanice'
     },
 
     BASIC: {

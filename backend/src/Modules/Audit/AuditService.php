@@ -21,11 +21,8 @@ class AuditService {
 
     public function insertLog(string $action, string $description):array
     {
-
-        // from token,
         $userId = $this->midle->handle();
         $userEmail = $this->repo->logEmail($userId);
-
         $this->repo->logAudit([
                 'user_id' => $userId,
                 'email' => $userEmail,

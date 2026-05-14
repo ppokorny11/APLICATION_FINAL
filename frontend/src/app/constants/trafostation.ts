@@ -23,6 +23,8 @@ export const TRAFOSTATION = {
     BUTTON_EDIT: 'Upravit',
     BUTTON_DELETE: 'Smazat',
     BUTTON_DETAIL: 'Detail',
+    BUTTON_COPY: 'Duplikovat stanici',
+    BUTTON_COPY_TITLE: 'Zkopírujete data stanice jako novou stanici',
     BUTTON_ADD_FILE_STANICE: 'Nahrát soubor',
 
     USER_NAME: 'Jméno uživatele',

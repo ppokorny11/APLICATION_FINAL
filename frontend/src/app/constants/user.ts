@@ -11,7 +11,8 @@ export const USER = {
     ZIP: 'PSČ',
 
     FORM_MESSAGE: {
-        USER_CREATED: 'Uživatel byl úspěšně vytvořen.',
+        USER_CREATED: 'Uživatel byl úspěšně vytvořen.\n',
+        USER_CREATED_2: 'Byl mu odeslán email na aktivaci s platností 1 hodina.',
         USER_UPDATED: 'Uživatel byl aktualizován.',
         USER_DELETED: 'Uživatel byl smazán.',
         USER_DELETE_CONFIRM: 'Opravdu chcete smazat tohoto uživatele?',
@@ -46,6 +47,7 @@ export const USER = {
     ERRORS: {
         REQUIRED: 'Toto pole je povinné',
         EMAIL: 'Email není ve správném formátu',
-        EMAIL_EXISTS: 'Zadávaný email už existuje!!!'
+        EMAIL_EXISTS: 'Uživatel s touto emailovou adresou už existuje!!!',
+        EMAIL_EXISTS_2: '\n\nTOHOTO UŽIVATELE NENÍ MOŽNÉ VYTVOŘIT!!!\n'
     }
 }

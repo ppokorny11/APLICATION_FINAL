@@ -13,21 +13,23 @@ class UserRepository
         $this->db = Database::get();
     }
 
+    // all users
     public function getAll(string $search, int $page, int $limit, string $sort, string $dir): array
     {
         try { 
         $offset = ($page - 1) * $limit;
 
         // whitelist proti SQL injection
-        $allowedSort = ['email','first_name','surname','city', 'phone'];
+        $allowedSort = ['email','first_name','surname','city', 'phone', 'created_at'];
         if (!in_array($sort, $allowedSort)) {
-            $sort = 'email';
+            $sort = 'created_at';
         }
 
         $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
 
         $sql = "
-            SELECT SQL_CALC_FOUND_ROWS u.*, r.name AS role_name
+            SELECT SQL_CALC_FOUND_ROWS u.*,
+            r.name AS role_name, r.cz AS role_cz, r.en AS role_en
             FROM users AS u JOIN roles as r
             ON r.id = u.role_id 
             WHERE 
@@ -70,6 +72,7 @@ class UserRepository
         }
     }
 
+    // user permissions
     private function getPermissions(int $userId): array
     {
         $stmt = $this->db->prepare("
@@ -86,6 +89,7 @@ class UserRepository
         return array_column($stmt->fetchAll(\PDO::FETCH_ASSOC), 'name');
     }
 
+    // user by ID
     public function getById($id)
     {
         $stmt = $this->db->prepare("
@@ -101,13 +105,14 @@ class UserRepository
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
 
+    // create user
     public function create(array $data): int
     {
         $stmt = $this->db->prepare("
             INSERT INTO users (
             email, first_name, surname, phone, street, city, zip_code, 
-            password_hash, role_id, is_active, is_verified, must_change_password)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            password_hash, role_id)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
 
         $stmt->execute([
@@ -119,10 +124,7 @@ class UserRepository
             $data['city'],
             $data['zip_code'],
             $data['password_hash'],
-            $data['role_id'],
-            $data['is_active'],
-            $data['is_verified'],
-            $data['must_change_password']
+            $data['role_id']
         ]);
 
         $user_id = $this->db->lastInsertId();
@@ -131,6 +133,7 @@ class UserRepository
         return $user_id;
     }
 
+    // insert user roles
     public function assignRole(int $userId, int $roleId): void
     {
         $stmt = $this->db->prepare("
@@ -141,6 +144,7 @@ class UserRepository
         $stmt->execute([$userId, $roleId]);
     }
 
+    // set userId and reset token when is user created
     public function storeResetToken(int $userId, string $tokenHash): void
     {
         $stmt = $this->db->prepare("
@@ -151,6 +155,7 @@ class UserRepository
         $stmt->execute([$userId, $tokenHash]);
     }
 
+    // update user data
     public function update($id, $data)
     {
         $stmt = $this->db->prepare("
@@ -172,12 +177,14 @@ class UserRepository
         ]);
     }
 
+    // delete user
     public function delete($id)
     {
         $stmt = $this->db->prepare("DELETE FROM users WHERE id = ?");
         $stmt->execute([$id]);
     }
 
+    // set if user is active or deactive
     public function toggleUserDeactivate(int $id): void
     {
         $stmt = $this->db->prepare("
@@ -201,11 +208,12 @@ class UserRepository
     }
 
     // Controls email exists
-    public function findByEmail(string $email): bool {
-        $stmt = $this->db->prepare("SELECT 1 FROM users WHERE email = ? LIMIT 1");
+    public function findByEmail(string $email): int 
+    {
+        $stmt = $this->db->prepare("SELECT COUNT(id) FROM users WHERE email = ? LIMIT 1");
         $stmt->execute([$email]);
 
-        return (bool)$stmt->fetchColumn();
+        return (int)$stmt->fetchColumn();
     }
 
     // Reset password

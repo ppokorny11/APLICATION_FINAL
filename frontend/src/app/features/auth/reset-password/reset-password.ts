@@ -79,10 +79,9 @@ export class ResetPassword implements OnInit {
       next: () => {
         this.loading = false;
         this.message = this.GLOBAL.FORGOT_PASSWORD.PASSWORD_CHANGED;
-
         setTimeout(() => {
-          this.router.navigate(['/login']);
-        }, 2000);
+          this.router.navigate(['/password-reseted']);
+        }, 500);
       },
       error: () => {
         this.loading = false;

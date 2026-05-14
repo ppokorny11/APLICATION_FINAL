@@ -230,3 +230,10 @@
     margin-bottom: 15px;
     float: right;
 }
+
+/* ====== */
+.not-activated {
+    background: #eeaaa6;
+    color: black;
+    font-weight: 600;
+}

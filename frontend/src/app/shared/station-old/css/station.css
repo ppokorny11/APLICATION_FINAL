@@ -92,6 +92,16 @@
 
 }
 
+.btn-duplicate-private {
+    background: #2f6fa3;
+    color: white;
+}
+
+.btn-duplicate-private:hover {
+    background: #253a7a;
+    color: white;
+}
+
 .btn-nonactive {
     background: #e6e6e6;
     color: black;

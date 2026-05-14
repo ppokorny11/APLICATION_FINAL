@@ -50,13 +50,52 @@
             <tbody>
                 @for (u of users(); track u.id) {
                 @if (u.id !== 1) {
+                @if (u.must_change_password === 1) {
+                <tr>
+                    <td class="not-activated">{{u.surname}} {{u.first_name}}</td>
+                    <td class="not-activated">{{u.email }}</td>
+                    <td class="not-activated">{{u.phone}}</td>
+                    <td class="not-activated">{{u.street}}</td>
+                    <td class="not-activated">{{u.city}} {{u.zip_code}}</td>
+                    <td class="not-activated">{{u.role_cz}}</td>
+                    <!--
+                    <td>
+                        @for (p of u.permissions; track p) {
+                        <div>{{ label(p) }}</div>
+                        }
+                    </td>
+                    -->
+                    <td class="not-activated">
+                        <button class="btn btn-update-private" (click)="editUser(u.id)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
+                        </button>
+                    </td>
+                    <td class="not-activated">
+                        <button type="button" class="btn btn-active-green" (click)="toggle(u)"
+                            [disabled]="u.is_active === 1">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.ACTIVE"></i>
+                        </button>
+                        &nbsp;/&nbsp;
+                        <button type="button" class="btn btn-active-red" (click)="toggle(u)"
+                            [disabled]="u.is_active === 0">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DEACTIVE"></i>
+                        </button>
+
+                    </td>
+                    <td class="not-activated">
+                        <button class="btn btn-delete-private" (click)="openDelete(u)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
+                        </button>
+                    </td>
+                </tr>
+                } @else {
                 <tr>
                     <td>{{u.surname}} {{u.first_name}}</td>
                     <td>{{u.email }}</td>
                     <td>{{u.phone}}</td>
                     <td>{{u.street}}</td>
                     <td>{{u.city}} {{u.zip_code}}</td>
-                    <td>{{u.role_name}}</td>
+                    <td>{{u.role_cz}}</td>
                     <!--
                     <td>
                         @for (p of u.permissions; track p) {
@@ -70,11 +109,13 @@
                         </button>
                     </td>
                     <td>
-                        <button type="button" class="btn btn-active-green" (click)="toggle(u)" [disabled]="u.is_active === 1">
+                        <button type="button" class="btn btn-active-green" (click)="toggle(u)"
+                            [disabled]="u.is_active === 1">
                             <i class="bi" [ngClass]="ICON.GLOBAL.ACTIVE"></i>
                         </button>
                         &nbsp;/&nbsp;
-                        <button type="button" class="btn btn-active-red" (click)="toggle(u)" [disabled]="u.is_active === 0">
+                        <button type="button" class="btn btn-active-red" (click)="toggle(u)"
+                            [disabled]="u.is_active === 0">
                             <i class="bi" [ngClass]="ICON.GLOBAL.DEACTIVE"></i>
                         </button>
 
@@ -85,6 +126,8 @@
                         </button>
                     </td>
                 </tr>
+
+                }
                 }
                 }
             </tbody>

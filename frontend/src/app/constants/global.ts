@@ -45,7 +45,11 @@ export const GLOBAL = {
         RESET_PASSWORD_WELCOME_3: '8 - 16 znaků ',
         RESET_PASSWORD_WELCOME_4: '!!!',
         RESET_PASSWORD_MESSAGE_1: 'Změnili jste si své přihlašovací heslo.\n',
-        RESET_PASSWORD_MESSAGE_2: 'Změna se projeví při novém přihlášení!!!'
+        RESET_PASSWORD_MESSAGE_2: 'Změna se projeví při novém přihlášení!!!',
+        RESETED_PASSWORD_TITLE: 'Uživatel byl aktivován',
+        RESETED_PASSWORD_WELCOME: 'Heslo bylo úspěšně nastaveno.',
+        RESETED_PASSWORD_MESSAGE: 'K dokončení aktivace se přihlaste ke svému účtu.',
+        RESETED_PASSWORD_BUTTON: 'Přejít na přihlášení' 
     },
 
     FORGOT_PASSWORD: {

@@ -41,15 +41,7 @@ export class StationList {
   stations = signal<any[]>([]);
 
   constructor() {
-    /*
-    effect(() => {
-      this.api.load(
-        this.page(),
-        this.limit(),
-        this.search()
-      );
-    });
-    */
+
   }
 
   ngOnInit() {
@@ -127,8 +119,14 @@ export class StationList {
     }
   }
 
+  // edit station
   editStation(row: any) {
     return this.router.navigate(['station/basic', row.id]);
+  }
+
+  // duplicate station
+  duplicateStation(row: any) {
+    return this.router.navigate(['station/duplicate', row.id]);
   }
 
 

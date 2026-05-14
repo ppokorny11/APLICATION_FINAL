@@ -33,7 +33,7 @@ class UserService
         string $street, string $city, string $zip_code, int $role_id): array
     {
         // 🔐 default password (random)
-        $password = bin2hex(random_bytes(8));
+        $password = bin2hex(random_bytes(32));
         $hash = password_hash($password, PASSWORD_BCRYPT);
 
         $userId = $this->repo->create([
@@ -45,16 +45,14 @@ class UserService
             'city' => $city,
             'zip_code' => $zip_code,
             'password_hash' => $hash,
-            'role_id' => $role_id,
-            'is_active' => 1,
-            'is_verified' => 1,
-            'must_change_password' => 1
+            'role_id' => $role_id
         ]);
         
         $this->repo->assignRole($userId, $role_id);
 
         // AUTH LOGS
-        $this->logs->insertLog('user_created', 'Created user: '.$email.' '.$first_name.' '.$surname.'');
+        //$emailLog = $email;
+        //$this->logs->insertLog('user_created', 'Created user: '.$emailLog.' '.$first_name.' '.$surname.'');
 
         // 🔥 RESET TOKEN
         $token = bin2hex(random_bytes(32));
@@ -63,7 +61,7 @@ class UserService
         $this->repo->storeResetToken($userId, $tokenHash);
 
         // 🔗 URL
-        $url = $_ENV['APP_URL'] . '/reset-password?token=' . $token;
+        $url = $_ENV['APP_URL'] . '/reset-password?token=' . $tokenHash;
 
         // 📧 EMAIL
             (new MailService())->send(
@@ -91,15 +89,15 @@ class UserService
     public function update($id, $data)
     {
         $this->repo->update($id, $data);
-        $logsData = $this->logs->getUserDetails($id);   
-        $this->logs->insertLog('user_created', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
+        //$logsData = $this->logs->getUserDetails($id);   
+        //$this->logs->insertLog('user_created', 'Updated user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
         return ['message' => 'Updated'];
     }
 
     public function delete($id)
     {
         $logsData = $this->logs->getUserDetails($id);
-        $this->logs->insertLog('user_deleted', 'Deleted user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');   
+        //$this->logs->insertLog('user_deleted', 'Deleted user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');   
         $this->repo->delete($id);
     }
 
@@ -129,7 +127,7 @@ class UserService
         $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
         $logsData = $this->logs->getUserDetails($userId);
-        $this->logs->insertLog('user_reset_password', 'Deleted user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].''); 
+        //$this->logs->insertLog('user_reset_password', 'Deleted user: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].''); 
         $this->repo->resetPassword($userId, $passwordHash);
 
     }

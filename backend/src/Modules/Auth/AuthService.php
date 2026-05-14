@@ -4,14 +4,17 @@ namespace App\Modules\Auth;
 
 use App\Services\Mail\MailService;
 use App\Modules\RBAC\RBACService;
+use App\Modules\Audit\AuditService;
 
 class AuthService
 {
     private AuthRepository $repo;
+    private AuditService $logs;
 
     public function __construct()
     {
         $this->repo = new AuthRepository();
+        $this->logs = new AuditService();
     }
 
     public function login(string $email, string $password): array
@@ -29,6 +32,12 @@ class AuthService
         $token = bin2hex(random_bytes(32));
         $tokenHash = hash('sha256', $token);
 
+        // auth logs
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            //$this->repo->logAuth(null, $email, 'login_failed', 'Login Failed');
+            throw new \Exception('Invalid credentials');
+        }
+
         // SESSIONS
         $controlSessions = $this->repo->controlSession($user['id']);
 
@@ -40,19 +49,13 @@ class AuthService
         } 
 
         // auth logs
-        if (!$user || !password_verify($password, $user['password_hash'])) {
-            $this->repo->logAuth(null, $email, 'login_failed', 'Login Failed');
-            throw new \Exception('Invalid credentials');
-        }
-
-        // auth logs
         $this->repo->logAuth($user['id'], $user['email'], 'login_success', 'Loged user');
 
         // login change password
-        if ($user['must_change_password']) {
+        if ($user['must_change_password'] === 1) {
             return [
                 'forcePasswordChange' => true,
-                'token' => $token
+                'token' => $tokenHash
             ];
         }
 
@@ -60,7 +63,7 @@ class AuthService
         $permissions = (new RBACService())->getUserPermissions($user['id']);
 
         return [
-            'token' => $token,
+            'token' => $tokenHash,
             'user' => [
                 'id' => $user['id'],
                 'email' => $user['email'],
@@ -71,6 +74,7 @@ class AuthService
         ];
     }
 
+    /*
     public function me(): array
     {
         $headers = getallheaders();
@@ -104,7 +108,8 @@ class AuthService
             'permissions' => $permissions
         ];
     }
-
+    */
+    // forgot password 
     public function requestPassword(string $email): void
     {
         $user = $this->repo->findByEmail($email);
@@ -121,7 +126,7 @@ class AuthService
         $link = $appUrl . "/reset-password?token=$token";
 
         // auth logs
-        $this->repo->logAuth($user['id'], $email, 'password_requested', 'Password requested');
+        $this->logs->insertLog($user['id'], $email, 'password_requested', 'Password requested');
 
         (new MailService())->send(
             $user['email'],
@@ -131,27 +136,24 @@ class AuthService
         );
     }
 
+    // authetization user and reset password
     public function resetPassword(string $token, string $password): void
     {
-        $tokenHash = hash('sha256', $token);
-
-        $reset = $this->repo->findValidResetToken($tokenHash);
-
+        //$tokenHash = hash('sha256', $token);
+        $reset = $this->repo->findValidResetToken($token);
         if (!$reset) {
             throw new \Exception('Invalid or expired token');
         }
-
         if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/', $password)) {
             throw new \Exception('Weak password');
         }
 
         $password = password_hash($password, PASSWORD_DEFAULT);
-
         // auth logs
-        //$this->repo->logAuth($reset['user_id'], null, 'password_reset', 'Password rested');
+        //$this->logs->insertLog('password_reset', 'Password resëted');
 
         $this->repo->updatePassword($reset['user_id'], $password);
-        $this->repo->deleteResetToken($tokenHash);
+        $this->repo->deleteResetToken($token);
     }
 
     public function logout(): void

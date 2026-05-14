@@ -66,10 +66,16 @@ export class UserCreate {
   submit() {
     if (this.form.invalid) return;
 
-    this.service.create(this.form.value).subscribe(() => {
-      //console.log(this.form.value);
-      if(confirm(USER.FORM_MESSAGE.USER_CREATED)) {
-        this.router.navigate(['user/list']);
+    this.service.create(this.form.value).subscribe({ 
+      next: (res) => { 
+        if(confirm(USER.FORM_MESSAGE.USER_CREATED + USER.FORM_MESSAGE.USER_CREATED_2)) {
+          this.router.navigate(['/user/list']);
+        }
+      },
+      error: (err) => {
+        if(confirm(this.USER.ERRORS.EMAIL_EXISTS + this.USER.ERRORS.EMAIL_EXISTS_2)) {
+          this.formReset();  
+        }
       }
     });
   }

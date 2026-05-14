@@ -4,7 +4,8 @@ export const ICONS = {
         DELETE: 'bi-trash',
         ACTIVE: 'bi-person-check',
         DEACTIVE: 'bi-person-lock',
-        ARROWS_UP_DOWN: 'bi-arrow-down-up'
+        ARROWS_UP_DOWN: 'bi-arrow-down-up',
+        DUPLICATE_STATION: 'bi-clipboard-data'
     },
 
     MENU: {

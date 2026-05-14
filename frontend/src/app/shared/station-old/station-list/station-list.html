@@ -44,6 +44,7 @@
                     <th>{{STATION.STATION_H}}</th>
                     <th>{{STATION.STATION_P}}</th>
                     <th>{{STATION.STATION_AV}}</th>
+                    <th class="text-center">{{STATION.BUTTON_COPY}}</th>
                     <th class="text-center">{{STATION.BUTTON_EDIT}}</th>
                 </tr>
             </thead>
@@ -60,6 +61,11 @@
                     <td>{{ r.cislo_popisne }}</td>
                     <td>{{ r.sim_ip }}</td>
                     <td>{{ r.konec_zaruky }}</td>
+                    <td class="text-center"><button class="btn btn-duplicate-private" 
+                        title="{{STATION.BUTTON_COPY_TITLE}}" (click)="duplicateStation(r)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DUPLICATE_STATION"></i>
+                        </button>
+                    </td>
                     <td class="text-center"><button class="btn btn-update-private" (click)="editStation(r)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>
