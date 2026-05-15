@@ -54,10 +54,10 @@ export class Main implements OnInit {
 
   ngOnInit() {
     this.api.get('/api/ping').subscribe(); // hned po loadu
-    console.log(this.auth.user());
-    console.log(this.auth.permissions());
-    // 🔥 každých 30s update session
-    interval(30000).subscribe(() => {
+    //console.log(this.auth.user());
+    //console.log(this.auth.permissions());
+    // 🔥 každých 60s update session
+    interval(60000).subscribe(() => {
       this.api.get('/api/ping').subscribe();
     });
   }

@@ -11,8 +11,8 @@ export class ApiService {
   private http = inject(HttpClient);
 
   // 🔥 nastav podle backendu
-  private baseUrl = API.BACKEND_URL.LOCAL;
-  //private baseUrl = API.BACKEND_URL.PUBLIC;
+  //private baseUrl = API.BACKEND_URL.LOCAL;
+  private baseUrl = API.BACKEND_URL.PUBLIC;
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('auth_token');

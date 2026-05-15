@@ -38,7 +38,9 @@ class UserController
     public function create()
     {
         try {
-            $data = Request::json();
+            header('Content-Type: application/json');
+
+            $data = json_decode(file_get_contents('php://input'), true);
 
             $email = $data['email'] ?? null;
             $first_name = $data['first_name'] ?? null;
@@ -49,10 +51,12 @@ class UserController
             $zip_code = $data['zip_code'] ?? null;
             $role_id = $data['role_id'] ?? null;
 
+            /*
             if (!$email) {
                 return Response::json(['error' => 'Email required'], 400);
             }
-
+            */
+            
             $user = $this->service->createUser($email, $first_name, $surname, $phone, $street, $city, $zip_code, $role_id);
 
             echo json_encode([

@@ -292,4 +292,123 @@ class ExchangerRepository
         $stmt = $this->db->prepare("DELETE FROM exchanger_data_table WHERE id = ?");
         return $stmt->execute([$id]);   
     }
+
+    // DUPLICATE STATION FROM OLD STATION
+    public function createDuplicateBasic($data)
+    {
+        $stmt = $this->db->prepare("INSERT INTO exchanger_data_table (
+        rok, id_stanice, oznaceni_stanice, obec, oblast, 
+        ulice, cislo_popisne, provoz, vchod_do_objektu_gps, umisteni_kps_gps, 
+        poznamka_basic) 
+        VALUES (
+        ?, ?, ?, ?, ?, 
+        ?, ?, ?, ?, ?, 
+        ?)");
+
+        $stmt->execute([
+            $data['rok'],
+            $data['id_stanice'],
+            $data['obec'],
+            $data['oblast'],
+            $data['oznaceni_stanice'],
+            $data['ulice'],
+            $data['cislo_popisne'],
+            $data['provoz'],
+            $data['vchod_do_objektu_gps'],
+            $data['umisteni_kps_gps'],
+            $data['poznamka_basic']
+        ]);
+        return $this->getById($this->db->lastInsertId());
+    }
+
+    public function updateDuplicateSite($id, $oldId)
+    {
+        /*
+        |--------------------------------------------------------------------------
+        | 1. Existují už SITE data pro novou stanici?
+        |--------------------------------------------------------------------------
+        */
+         
+        $check = $this->db->prepare("
+            SELECT COUNT(*)
+            FROM exchanger_data_table
+            WHERE station_id = ?
+        ");
+
+        $check->execute([$id]);
+
+        $exists = $check->fetchColumn();
+        
+
+        /*
+        |--------------------------------------------------------------------------
+        | 2. Pokud ne → zkopíruj stará data
+        |--------------------------------------------------------------------------
+        */
+        
+        if (!$exists) {
+
+            $copy = $this->db->prepare("
+                INSERT INTO exchanger_data_table (
+                    id,
+                    adresa_modbus,
+                    adresa_profibus,
+                    sitovy_prvek,
+                    stav_vs,
+                    sim_ip,
+                    nastaveni_ip,
+                    scope_web,
+                    signal_item
+
+                SELECT
+                    adresa_modbus,
+                    adresa_profibus,
+                    sitovy_prvek,
+                    stav_vs,
+                    sim_ip,
+                    nastaveni_ip,
+                    scope_web,
+                    signal_item
+
+                FROM station_old_table
+
+                WHERE id = ?
+            ");
+
+            $copy->execute([
+                $id,
+                $oldId
+            ]);
+        }
+    }
+
+    public function updateDuplicateSoftware($id, $oldId)
+    {
+        $copy = $this->db->prepare("
+            INSERT INTO exchanger_data_table
+                id,
+                nazev_projektu,
+                bud_uprv,
+                retizek,
+                os,
+                verze_sw
+            
+            SELECT
+                nazev_projektu,
+                bud_uprv,
+                retizek,
+                os,
+                verze_sw
+
+                FROM station_old_table
+
+                WHERE id = ?
+            
+        ");
+
+        $copy->execute([
+            $id,
+            $oldId
+        ]);
+    }
 }

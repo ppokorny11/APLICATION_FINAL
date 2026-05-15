@@ -45,28 +45,6 @@ class AuthRepository
         $stmt->execute([$userId]);
     }
 
-    /*
-    public function deleteSession(string $tokenHash): void
-    {
-        $stmt = $this->db->prepare("DELETE FROM user_sessions WHERE token_hash = ?");
-        $stmt->execute([$tokenHash]);
-    }
-
-    public function findUserBySession(string $tokenHash)
-    {
-        $stmt = $this->db->prepare("
-            SELECT u.*
-            FROM user_sessions s
-            JOIN users u ON u.id = s.user_id
-            WHERE s.token_hash = ?
-            LIMIT 1
-        ");
-        $stmt->execute([$tokenHash]);
-
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-        */
-
     public function storeResetToken(int $userId, string $tokenHash, string $expiresAt): void
     {
         $this->db->prepare("DELETE FROM password_resets WHERE user_id = ?")
@@ -102,12 +80,13 @@ class AuthRepository
     public function updatePassword(int $userId, string $passwordHash): void
     {
         $stmt = $this->db->prepare("
-            UPDATE users SET password_hash = ?, updated_at = NOW()
+            UPDATE users SET password_hash = ?, is_verified = 1, must_change_password = 0, updated_at = NOW()
             WHERE id = ?
         ");
         $stmt->execute([$passwordHash, $userId]);
     }
-
+    
+    // LOGY AND AUDIT OF ACTIVITY USERS IN PORTAL
     public function logAuth(?int $userId, ?string $email, string $action, string $description): void
     {
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
@@ -140,7 +119,8 @@ class AuthRepository
 
         $stmt->execute([$tokenHash]);
     }
-        */
+    */
+    /* --------------------------------------------------------------- */
 
     // online users
     public function getOnlineUsers()

@@ -16,19 +16,19 @@ class AuditRespository
     }
 
     // SELECT USER EMAIL
-    public function logEmail(int $userId): ?string
+    public function logEmail(int $userId)
     {
         $stmt = $this->db->prepare("
-            SELECT email 
+            SELECT * 
             FROM users 
             WHERE id = ?
         ");
 
         $stmt->execute([$userId]);
 
-        $data = $stmt->fetch(\PDO::FETCH_ASSOC);
+        $data = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
-        return $data['email'] ?? null;
+        return $data['email'];
     }
 
     // INSERT LOGS
@@ -48,7 +48,7 @@ class AuditRespository
             $description = json_encode($description, JSON_UNESCAPED_UNICODE);
         }
 
-        $stmt->execute([
+         return $stmt->execute([
             $data['user_id'],
             $data['email'],
             $data['action'],
@@ -56,8 +56,6 @@ class AuditRespository
             $ip,
             $agent
         ]);
-
-        return;
     }
 
     // SELECT ALL LOGS ACTIVITY

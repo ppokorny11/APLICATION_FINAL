@@ -70,4 +70,31 @@ class ExchangerController
         $this->service->delete($id);
         echo json_encode(['status' => 'ok']);
     }
+
+    public function createDuplicateBasic($data) {
+
+        try {
+
+            $data = json_decode(file_get_contents("php://input"), true);
+
+            $newId = $this->service->createDuplicateBasic(
+                $data
+            );
+
+            echo json_encode([
+                'status' => 'ok',
+                'new_id' => $newId
+            ]);
+
+        } catch (\Throwable $e) {
+
+            echo json_encode([
+                'error' => true,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+
+    }
+
+    
 }

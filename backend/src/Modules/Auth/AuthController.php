@@ -25,11 +25,13 @@ class AuthController
         }
     }
 
+    /*
     public function me()
     {
         echo json_encode($this->service->me());
     }
-
+    */
+    
     public function logout()
     {
         $this->service->logout();
@@ -37,6 +39,7 @@ class AuthController
         echo json_encode(['message' => 'Logged out']);
     }
 
+    // forgot password
     public function requestPassword()
     {
         $data = json_decode(file_get_contents('php://input'), true);
@@ -46,6 +49,7 @@ class AuthController
         echo json_encode(['message' => 'Email sent']);
     }
 
+    // authentization reset password
     public function resetPassword()
     {
         $data = json_decode(file_get_contents('php://input'), true);

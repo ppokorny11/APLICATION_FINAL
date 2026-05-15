@@ -1,0 +1,39 @@
+<!-- confirm-modal.component.html -->
+
+<div class="modal-backdrop" *ngIf="visible">
+
+    <div class="modal-window">
+
+        <div class="modal-header">
+            <h3>{{ title }}</h3>
+        </div>
+
+        <div class="modal-body">
+            <p [innerHTML]="message"></p>
+        </div>
+
+        <div class="modal-footer">
+
+            <button class="btn-cancel" (click)="onCancel()" [disabled]="loading">
+
+                {{ cancelText }}
+
+            </button>
+
+            <button class="btn-confirm" (click)="onConfirm()" [disabled]="loading">
+
+                <span *ngIf="!loading">
+                    {{ confirmText }}
+                </span>
+
+                <span *ngIf="loading">
+                    Ukládám...
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

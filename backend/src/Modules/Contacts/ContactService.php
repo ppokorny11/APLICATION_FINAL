@@ -33,7 +33,7 @@ class ContactService
     public function create(array $data): array
     {
         $id = $this->repo->create($data);
-        $this->logs->insertLog('contact_created', 'Created contact: '.$data['email'].' '.$data['first_name'].' '.$data['surname'].'');
+        //$this->logs->insertLog('contact_created', 'Created contact: '.$data['email'].' '.$data['first_name'].' '.$data['surname'].'');
 
         return [
             'status' => 'ok',
@@ -44,7 +44,7 @@ class ContactService
     public function update(int $id, array $data): array
     {
         $this->repo->update($id, $data);
-        $this->logs->insertLog('contact_updated', 'Updated contact: '.$data['email'].' '.$data['first_name'].' '.$data['surname'].'');
+        //$this->logs->insertLog('contact_updated', 'Updated contact: '.$data['email'].' '.$data['first_name'].' '.$data['surname'].'');
 
         return [
             'status' => 'ok',
@@ -55,7 +55,7 @@ class ContactService
     public function delete(int $id): array
     {
         $logsData = $this->logs->getContactDetails($id);
-        $this->logs->insertLog('contact_deleted', 'Deleted contact: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
+        //$this->logs->insertLog('contact_deleted', 'Deleted contact: '.$logsData['email'].' '.$logsData['first_name'].' '.$logsData['surname'].'');
         $this->repo->delete($id);
 
         return [

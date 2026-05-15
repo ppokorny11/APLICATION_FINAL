@@ -32,47 +32,56 @@ class ExchangerService
     /* ========= CREATE & UPDATE ======== */
     public function createBasic($data)
     {
-        $this->logs->insertLog('create_exchanger', 
-        'Created exchanger:'.' '.$data['rok'].' '.$data['id_stanice'].' '.$data['oznaceni_stanice'].''.$data['obec'].''.$data['oblast'].'');
+        //$this->logs->insertLog('create_exchanger', 
+        //'Created exchanger:'.' '.$data['rok'].' '.$data['id_stanice'].' '.$data['oznaceni_stanice'].''.$data['obec'].''.$data['oblast'].'');
         return $this->repo->createBasic($data);
     }
 
     public function updateBasic($id, $data)
     {
-        $this->logs->insertLog('updated_exchanger_basic', 
-        'Updated exchanger BASIC: '.'Database ID: '.$id.' - '.$data['rok'].' '.$data['id_stanice'].' '.$data['oznaceni_stanice'].''.$data['obec'].''.$data['oblast'].'');
+        //$this->logs->insertLog('updated_exchanger_basic', 
+        //'Updated exchanger BASIC: '.'Database ID: '.$id.' - '.$data['rok'].' '.$data['id_stanice'].' '.$data['oznaceni_stanice'].''.$data['obec'].''.$data['oblast'].'');
         return $this->repo->updateBasic($id, $data);
     }
 
     public function updateSite($id, $data)
     {
         $dataLogs = $this->repo->getById($id); // get current data for logging
-        $this->logs->insertLog('updated_exchanger_site',
-        'Updated exchanger SITE: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
+        //$this->logs->insertLog('updated_exchanger_site',
+        //'Updated exchanger SITE: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
         return $this->repo->updateSite($id, $data);
     }
 
     public function updateSoftware($id, $data)
     {
         $dataLogs = $this->repo->getById($id); // get current data for logging
-        $this->logs->insertLog('updated_exchanger_software',
-        'Updated exchanger SOFTWARE: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
+        //$this->logs->insertLog('updated_exchanger_software',
+        //'Updated exchanger SOFTWARE: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
         return $this->repo->updateSoftware($id, $data);
     }
 
     public function updateDocumentation($id, $data)
     {
         $dataLogs = $this->repo->getById($id); // get current data for logging
-        $this->logs->insertLog('updated_exchanger_documentation',
-        'Updated exchanger DOCUMENTATION: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
+        //$this->logs->insertLog('updated_exchanger_documentation',
+        //'Updated exchanger DOCUMENTATION: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
         return $this->repo->updateDocumentation($id, $data);
     }
 
     public function delete($id)
     {
         $dataLogs = $this->repo->getById($id); // get current data for logging
-        $this->logs->insertLog('deleted_exchanger',
-        'Deleted exchanger: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
+        //$this->logs->insertLog('deleted_exchanger',
+        //'Deleted exchanger: '.'Database ID: '.$id.' - '.$dataLogs['rok'].' '.$dataLogs['id_stanice'].' '.$dataLogs['oznaceni_stanice'].''.$dataLogs['obec'].''.$dataLogs['oblast'].'');
         return $this->repo->delete($id);
+    }
+
+    // DUPLICATE STATION
+    public function createDuplicateBasic($data) {
+        return $this->repo->createDuplicateBasic($data);
+    }
+
+    public function updateDuplicateSite($id, $oldId) {
+        return $this->repo->updateDuplicateSite($id, $oldId);    
     }
 }

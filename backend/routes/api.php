@@ -12,8 +12,10 @@ $router->post('/api/login', [AuthController::class, 'login']);
 $router->get('/api/me', [AuthController::class, 'me']);
 $router->post('/api/logout', [AuthController::class, 'logout']);
 
+// forgot password - reset password
 $router->post('/api/request-password', [AuthController::class, 'requestPassword']);
-$router->post('/api/reset-password', [AuthController::class, 'resetPassword']);
+// new user - authentization and reset password 
+$router->post('/api/reset-password', [AuthController::class, 'resetPassword']); 
 
 /* ONLINE USERS */
 $router->get('/api/online-users', [AuthController::class, 'onlineUsers']);
@@ -75,6 +77,9 @@ $router->put('/api/exchangers/site/{id}', [ExchangerController::class, 'updateSi
 $router->put('/api/exchangers/software/{id}', [ExchangerController::class, 'updateSoftware']);
 $router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 'updateDocumentation']);
 $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
+
+// DUPLICATE STATION
+$router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplicateBasic']);
 
 /* EXPORTS */
 use App\Services\Exports\Excel\StationOld\StationExportController;

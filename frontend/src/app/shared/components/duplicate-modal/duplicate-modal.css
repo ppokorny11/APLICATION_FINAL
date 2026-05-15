@@ -1,0 +1,70 @@
+/* confirm-modal.component.scss */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-window {
+    width: 500px;
+    max-width: 95%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #233876;
+}
+
+.modal-body {
+    padding: 25px 20px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.modal-footer {
+    padding: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid #eaeaea;
+}
+
+.btn-confirm {
+    background: #198754;
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-confirm:hover {
+    background: #157347;
+}
+
+.btn-cancel {
+    background: #dc3545;
+    color: white;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    background: #bb2d3b;
+}

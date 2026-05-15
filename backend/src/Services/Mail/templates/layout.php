@@ -28,8 +28,13 @@
 
                 <!-- FOOTER -->
                 <tr>
+                    <td>
+                        <p style="font-style: italic; color: #474747; text-align:center; font-size: 11px;"><b>Na tento email neodpovídejte!!!</b> <br /> Slouží pouze k rozesílání odkazů a zvýšení zabezpečení aplikace.</p>
+                    </td>
+                </tr>
+                <tr>
                     <td style="background:#f1f5f9;padding:20px;font-size:12px;color:#555;text-align:center;">
-                        © <?php date('Y') ?> Termonta Praha a.s.<br>
+                        © <?php echo date('Y') ?> Termonta Praha a.s.<br>
                         Tento email byl generován automaticky.
                     </td>
                 </tr>

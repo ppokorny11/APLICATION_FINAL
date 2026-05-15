@@ -57,7 +57,7 @@ export class Login {
       error: (err) => {
         this.loading = false;
 
-        console.log(err); // 🔥 debug
+        //console.log(err); // 🔥 debug
 
         if (err.status === 500) {
           this.error = 'Chyba serveru (špatné přihlašovací údaje)';
