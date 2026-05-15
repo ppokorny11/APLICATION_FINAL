@@ -11,6 +11,7 @@ use App\Core\Ping;
 $router->post('/api/login', [AuthController::class, 'login']);
 $router->get('/api/me', [AuthController::class, 'me']);
 $router->post('/api/logout', [AuthController::class, 'logout']);
+$router->put('/api/activity/{token}', [AuditController::class, 'updateLastActivity']);
 
 // forgot password - reset password
 $router->post('/api/request-password', [AuthController::class, 'requestPassword']);
@@ -29,8 +30,8 @@ use App\Modules\Users\UserController;
 
 $router->get('/api/users', [UserController::class, 'index']);
 $router->post('/api/users', [UserController::class, 'create']);
-$router->put('/api/users/toggle/deactivate/{id}', [UserController::class, 'toggleDeactivate']);
-$router->put('/api/users/toggle/activate/{id}', [UserController::class, 'toggleActivate']);
+$router->put('/api/users/deactiv/{id}', [UserController::class, 'userDeactivate']);
+$router->put('/api/users/activ/{id}', [UserController::class, 'userActivate']);
 $router->get('/api/users/{id}', [UserController::class, 'show']);
 $router->put('/api/users/{id}', [UserController::class, 'update']);
 $router->delete('/api/users/{id}', [UserController::class, 'delete']);

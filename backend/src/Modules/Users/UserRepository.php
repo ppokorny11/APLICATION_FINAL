@@ -185,7 +185,7 @@ class UserRepository
     }
 
     // set if user is active or deactive
-    public function toggleUserDeactivate(int $id): void
+    public function userDeactivate(int $id): void
     {
         $stmt = $this->db->prepare("
             UPDATE users
@@ -196,7 +196,7 @@ class UserRepository
         $stmt->execute([$id]);
     }
 
-    public function toggleUserActivate(int $id): void
+    public function userActivate(int $id): void
     {
         $stmt = $this->db->prepare("
             UPDATE users

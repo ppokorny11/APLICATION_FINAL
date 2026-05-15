@@ -31,16 +31,11 @@
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th class="sort-table-item" (click)="changeSort('surname')">{{USER.NAME_SURNAME}} <i
-                            class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
-                    <th class="sort-table-item" (click)="changeSort('email')">{{USER.EMAIL}} <i class="bi sort-item"
-                            [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
-                    <th class="sort-table-item" (click)="changeSort('phone')">{{USER.PHONE}} <i class="bi sort-item"
-                            [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
-                    <th class="sort-table-item" (click)="changeSort('street')">{{USER.STREET}} <i class="bi sort-item"
-                            [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
-                    <th class="sort-table-item" (click)="changeSort('city')">{{USER.CITY}} <i class="bi sort-item"
-                            [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i></th>
+                    <th class="sort-table-item" >{{USER.NAME_SURNAME}} </th>
+                    <th class="sort-table-item" >{{USER.EMAIL}} </th>
+                    <th class="sort-table-item" >{{USER.PHONE}} </th>
+                    <th class="sort-table-item" >{{USER.STREET}} </th>
+                    <th class="sort-table-item" >{{USER.CITY}} </th>
                     <th>{{USER.ROLE}}</th>
                     <th>{{USER.ATRIBUTES.EDIT}}</th>
                     <th>{{USER.ATRIBUTES.ACTIVE_DEACTIVE}}</th>
@@ -50,14 +45,38 @@
             <tbody>
                 @for (u of users(); track u.id) {
                 @if (u.id !== 1) {
-                @if (u.must_change_password === 1) {
                 <tr>
-                    <td class="not-activated">{{u.surname}} {{u.first_name}}</td>
-                    <td class="not-activated">{{u.email }}</td>
-                    <td class="not-activated">{{u.phone}}</td>
-                    <td class="not-activated">{{u.street}}</td>
-                    <td class="not-activated">{{u.city}} {{u.zip_code}}</td>
-                    <td class="not-activated">{{u.role_cz}}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">
+                    {{u.surname}} {{u.first_name}}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">{{u.email }}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">{{u.phone}}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">{{u.street}}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">{{u.city}} {{u.zip_code}}</td>
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">{{u.role_cz}}</td>
                     <!--
                     <td>
                         @for (p of u.permissions; track p) {
@@ -65,69 +84,47 @@
                         }
                     </td>
                     -->
-                    <td class="not-activated">
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">
                         <button class="btn btn-update-private" (click)="editUser(u.id)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>
                     </td>
-                    <td class="not-activated">
-                        <button type="button" class="btn btn-active-green" (click)="toggle(u)"
-                            [disabled]="u.is_active === 1">
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">
+                        
+                        <button type="button" [ngClass]="
+                            u.is_active === 0 ? 'btn btn-active-grey'
+                            : 'btn btn-active-green'
+                        "
+                            (click)="userActivate(u)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.ACTIVE"></i>
                         </button>
                         &nbsp;/&nbsp;
-                        <button type="button" class="btn btn-active-red" (click)="toggle(u)"
-                            [disabled]="u.is_active === 0">
+                        <button type="button" [ngClass]="
+                            u.is_active === 1 ? 'btn btn-active-grey'
+                            : 'btn btn-active-red'
+                        " (click)="userDeactivate(u)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.DEACTIVE"></i>
                         </button>
 
                     </td>
-                    <td class="not-activated">
+                    <td [ngClass]="
+                        u.must_change_password === 1 ? 'not-activated'
+                        : u.is_active === 0 ? 'not-active'
+                        : ''
+                    ">
                         <button class="btn btn-delete-private" (click)="openDelete(u)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
                         </button>
                     </td>
                 </tr>
-                } @else {
-                <tr>
-                    <td>{{u.surname}} {{u.first_name}}</td>
-                    <td>{{u.email }}</td>
-                    <td>{{u.phone}}</td>
-                    <td>{{u.street}}</td>
-                    <td>{{u.city}} {{u.zip_code}}</td>
-                    <td>{{u.role_cz}}</td>
-                    <!--
-                    <td>
-                        @for (p of u.permissions; track p) {
-                        <div>{{ label(p) }}</div>
-                        }
-                    </td>
-                    -->
-                    <td>
-                        <button class="btn btn-update-private" (click)="editUser(u.id)">
-                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
-                        </button>
-                    </td>
-                    <td>
-                        <button type="button" class="btn btn-active-green" (click)="toggle(u)"
-                            [disabled]="u.is_active === 1">
-                            <i class="bi" [ngClass]="ICON.GLOBAL.ACTIVE"></i>
-                        </button>
-                        &nbsp;/&nbsp;
-                        <button type="button" class="btn btn-active-red" (click)="toggle(u)"
-                            [disabled]="u.is_active === 0">
-                            <i class="bi" [ngClass]="ICON.GLOBAL.DEACTIVE"></i>
-                        </button>
-
-                    </td>
-                    <td>
-                        <button class="btn btn-delete-private" (click)="openDelete(u)">
-                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
-                        </button>
-                    </td>
-                </tr>
-
-                }
                 }
                 }
             </tbody>

@@ -131,16 +131,18 @@ class UserController
         ]);
     }
 */
-    public function toggleDeactivate($id)
+
+    // activate / a´deactivate user
+    public function userDeactivate($id)
     {
-        $this->service->toggleUserDeactivate((int)$id);
+        $this->service->userDeactivate($id);
 
         echo json_encode(['success' => true]);
     }
 
-    public function toggleActivate($id)
+    public function userActivate($id)
     {
-        $this->service->toggleUserActivate((int)$id);
+        $this->service->userActivate($id);
 
         echo json_encode(['success' => true]);
     }

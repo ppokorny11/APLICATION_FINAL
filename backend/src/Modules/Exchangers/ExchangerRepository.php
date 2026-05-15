@@ -112,9 +112,9 @@ class ExchangerRepository
         $stmt->execute([
             $data['rok'],
             $data['id_stanice'],
+            $data['oznaceni_stanice'],
             $data['obec'],
             $data['oblast'],
-            $data['oznaceni_stanice'],
             $data['ulice'],
             $data['cislo_popisne'],
             $data['provoz'],
@@ -146,9 +146,9 @@ class ExchangerRepository
         return $stmt->execute([
             $data['rok'],
             $data['id_stanice'],
+            $data['oznaceni_stanice'],
             $data['obec'],
             $data['oblast'],
-            $data['oznaceni_stanice'],
             $data['ulice'],
             $data['cislo_popisne'],
             $data['provoz'],
@@ -206,6 +206,7 @@ class ExchangerRepository
                 `hmi` = ?,
                 `map` = ?,
                 `web` = ?,
+                `vizualizace` = ?,
                 `poznamka_software` = ? 
             WHERE id = ?
         ");
@@ -226,6 +227,7 @@ class ExchangerRepository
             $data['hmi'],
             $data['map'],
             $data['web'],
+            $data['vizualizace'],
             $data['poznamka_software'],
             $id
         ]);  
@@ -308,9 +310,9 @@ class ExchangerRepository
         $stmt->execute([
             $data['rok'],
             $data['id_stanice'],
+            $data['oznaceni_stanice'],
             $data['obec'],
             $data['oblast'],
-            $data['oznaceni_stanice'],
             $data['ulice'],
             $data['cislo_popisne'],
             $data['provoz'],

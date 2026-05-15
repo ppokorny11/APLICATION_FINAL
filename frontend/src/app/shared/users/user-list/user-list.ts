@@ -68,18 +68,23 @@ export class UserList {
     });
   }
 
-  toggle(user: any) {
-    if (user.is_active  == 1) {
-      this.api.patch(`/api/users/toggle/deactivate/${user.id}`)
-        .subscribe(() => { 
-          //console.log(user.id);
-          this.load(); 
-        });
-    } else {
-      this.api.patch(`/api/users/toggle/activate/${user.id}`)
-        .subscribe(() => { this.load(); });
-    }
+  userDeactivate(user: any) {
+    this.api.put(`/api/users/deactiv/${user.id}`, {})
+      .subscribe(() => {
+        //console.log(user.id);
+        this.load();
+      });
   }
+
+  userActivate(user: any) {
+    this.api.put(`/api/users/activ/${user.id}`, {})
+      .subscribe(() => {
+        //console.log(user.id);
+        this.load();
+      });
+  }
+
+
 
   // SEARCH
   private searchTimeout: any;
@@ -140,7 +145,8 @@ export class UserList {
       });
   }
 
-  addUser(){
+  addUser() {
     return this.router.navigate(['/user/create']);
   }
+
 }

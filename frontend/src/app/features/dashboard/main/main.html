@@ -23,8 +23,8 @@
 
     <ul class="menu">
 
-      <!-- REPOSRTS -->
-      <li [class.active]="isActive('/report')">
+      <!-- REPORTS -->
+      <li [class.active]="isActive('/report')" *ngIf="auth.user().role_id === 2">
 
         <a (click)="toggleDropdown('report')" title="{{ITEM.MENU.REPORT_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.REPORTS"></i>
@@ -60,7 +60,7 @@
         </a>
 
         <ul class="submenu" [class.open]="isOpen('user')">
-          <li>
+          <li *ngIf="auth.user().role_id === 2">
             <a routerLink="/user/create">
               <i class="bi" [ngClass]="ICON.MENU.USER_ADD"></i>
               {{ITEM.MENU.USER_ADD}}
@@ -111,7 +111,7 @@
       </li>
 
       <!-- STATIONS -->
-      <li [class.active]="isActive('/station')">
+      <li [class.active]="isActive('/station')" *ngIf="auth.user().role_id === 2">
         <a (click)="toggleDropdown('station')" title="{{ITEM.MENU.STATION_OLD_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.STATIONS"></i>
           <span>{{ITEM.MENU.STATION_OLD}}</span>
@@ -137,7 +137,7 @@
 
       <!-- EXCHANGERS -->
        <!-- STATIONS -->
-      <li [class.active]="isActive('/exchanger')">
+      <li [class.active]="isActive('/exchanger')" *ngIf="auth.user().role_id === 2">
         <a (click)="toggleDropdown('exchanger')" title="{{ITEM.MENU.EXCHANGER_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.EXCHANGERS"></i>
           <span>{{ITEM.MENU.EXCHANGER_TITLE}}</span>

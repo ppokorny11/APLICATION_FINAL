@@ -30,26 +30,21 @@
         <table class="table table-striped">
             <thead>
                 <tr>
-                    <th class="sort-table-item" (click)="changeSort('rok')">{{EXCHANGER.BASIC.YEAR}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.YEAR}}
+
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('id_stanice')">{{EXCHANGER.BASIC.STATION_ID}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.STATION_ID}}
+
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('obec')">{{EXCHANGER.BASIC.CITY}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.CITY}}
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('oblast')">{{EXCHANGER.BASIC.AREA}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.AREA}}
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('provoz')">{{EXCHANGER.BASIC.ENTRANCE_TO_AREA}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.TRAFFIC}}
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('oznaceni_stanice')">{{EXCHANGER.BASIC.STATION_DESIGNATION}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.STATION_DESIGNATION}}
                     </th>
-                    <th class="sort-table-item" (click)="changeSort('ulice')">{{EXCHANGER.BASIC.STREET}}
-                        <i class="bi sort-item" [ngClass]="ICON.GLOBAL.ARROWS_UP_DOWN"></i>
+                    <th class="sort-table-item">{{EXCHANGER.BASIC.STREET}}
                     </th>
                     <th>{{EXCHANGER.BASIC.DESCRIPTIVE_NUMBER}}</th>
                     <th>{{EXCHANGER.SITE.SIP_IP}}</th>
@@ -94,7 +89,7 @@
                         <select class="form-select w-auto input-search" [ngModel]="limit()"
                             (ngModelChange)="changeLimit($event)">
                             <option [ngValue]="10">10</option>
-                            @if (totalPages() > 3) { 
+                            @if (totalPages() > 3) {
                             <option [ngValue]="25">25</option>
                             } @else if (totalPages() > 5) {
                             <option [ngValue]="50">50</option>
