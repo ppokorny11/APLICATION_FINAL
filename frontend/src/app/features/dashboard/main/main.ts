@@ -20,7 +20,7 @@ import { AuthService } from '../../../core/services/auth.service';
   imports: [
     RouterOutlet,
     CommonModule,
-    RouterModule
+    RouterModule,
   ],
   templateUrl: './main.html',
   styleUrl: './main.css',
@@ -49,16 +49,16 @@ export class Main implements OnInit {
   private api = inject(ApiService);
   
   auth = inject(AuthService);
-    
-  
 
   ngOnInit() {
     this.api.get('/api/ping').subscribe(); // hned po loadu
     //console.log(this.auth.user());
+    //console.log(this.auth.getToken());
     //console.log(this.auth.permissions());
-    // 🔥 každých 60s update session
-    interval(60000).subscribe(() => {
+    // 🔥 každých 30s update session
+    interval(30000).subscribe(() => {
       this.api.get('/api/ping').subscribe();
+      //this.api.put(`/api/lastActivity/${this.auth.getToken()}`, {}).subscribe();
     });
   }
 

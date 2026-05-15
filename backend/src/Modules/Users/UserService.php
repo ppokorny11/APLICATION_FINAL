@@ -101,14 +101,15 @@ class UserService
         $this->repo->delete($id);
     }
 
-    public function toggleUserDeactivate(int $id): void
+    // activate / deactivate usetr
+    public function userDeactivate(int $id): void
     {
-        $this->repo->toggleUserDeactivate($id);
+        $this->repo->userDeactivate($id);
     }
 
-    public function toggleUserActivate(int $id): void
+    public function userActivate(int $id): void
     {
-        $this->repo->toggleUserActivate($id);
+        $this->repo->userActivate($id);
     }
 
     // Control email exists

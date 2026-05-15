@@ -134,6 +134,17 @@
     font-size: 16px;
 }
 
+.btn-active-grey {
+    background: #979696;
+    color: white;
+    font-size: 16px;
+}
+
+.btn-active-grey i {
+    color: white;
+    font-size: 16px;
+}
+
 .btn-active-red {
     background: #dd0a0aed;
     color: white;
@@ -233,6 +244,12 @@
 
 /* ====== */
 .not-activated {
+    background: #e1b979;
+    color: black;
+    font-weight: 600;
+}
+
+.not-active {
     background: #eeaaa6;
     color: black;
     font-weight: 600;

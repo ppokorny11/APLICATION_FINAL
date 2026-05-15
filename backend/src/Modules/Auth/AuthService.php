@@ -68,13 +68,14 @@ class AuthService
                 'id' => $user['id'],
                 'email' => $user['email'],
                 'first_name' => $user['first_name'],
-                'surname' => $user['surname']
+                'surname' => $user['surname'],
+                'role_id' => $user['role_id']
             ],
             'permissions' => $permissions
         ];
     }
 
-    /*
+    
     public function me(): array
     {
         $headers = getallheaders();
@@ -108,7 +109,7 @@ class AuthService
             'permissions' => $permissions
         ];
     }
-    */
+    
     // forgot password 
     public function requestPassword(string $email): void
     {
@@ -194,5 +195,11 @@ class AuthService
     public function getAuthLogs(): array
     {
         return $this->repo->getAuthLogs();
+    }
+
+    // update last activity session
+    public function updateLastActivity($token)
+    {
+        return $this->repo->updateLastActivity($token);
     }
 }

@@ -106,33 +106,26 @@ class AuthRepository
             $agent
         ]);
     }
-
-    /*
-    // auth logs activity
-    public function updateLastActivity(string $tokenHash): void
-    {
-        $stmt = $this->db->prepare("
-            UPDATE user_sessions
-            SET last_activity = NOW()
-            WHERE token_hash = ?
-        ");
-
-        $stmt->execute([$tokenHash]);
-    }
-    */
     /* --------------------------------------------------------------- */
 
     // online users
     public function getOnlineUsers()
     {
-        
+     
+    /*
         $stmt = $this->db->query("
             SELECT DISTINCT u.id, u.email, u.first_name, u.surname, u.phone
             FROM user_sessions s
             JOIN users u ON u.id = s.user_id
             WHERE s.last_activity > NOW() - INTERVAL 30 MINUTE
         ");
-        
+    */    
+
+        $stmt = $this->db->query("
+            SELECT DISTINCT u.id, u.email, u.first_name, u.surname, u.phone, u.role_id
+            FROM user_sessions s
+            JOIN users u ON u.id = s.user_id
+        ");
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }

@@ -74,4 +74,15 @@ class AuthController
             $this->service->getAuthLogs()
         );
     }
+
+    // Update last activity
+    public function updateLastActivity() {
+        $token = json_decode(file_get_contents('php://input'), true);
+
+        $this->service->updateLastActivity($token);
+        
+        echo json_encode([
+            "message" => 'activity updated'
+        ]);
+    }
 }
