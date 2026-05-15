@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-10"></div>
         <div class="col-md-2 add-button-container">
-            <button class="btn btn-add-private" (click)="addUser()">
+            <button *ngIf="auth.user().role_id === 2" class="btn btn-add-private" (click)="addUser()">
                 {{GLOBAL.BUTTONS.ADD_USER}}
             </button>
         </div>
@@ -36,10 +36,10 @@
                     <th class="sort-table-item" >{{USER.PHONE}} </th>
                     <th class="sort-table-item" >{{USER.STREET}} </th>
                     <th class="sort-table-item" >{{USER.CITY}} </th>
-                    <th>{{USER.ROLE}}</th>
-                    <th>{{USER.ATRIBUTES.EDIT}}</th>
-                    <th>{{USER.ATRIBUTES.ACTIVE_DEACTIVE}}</th>
-                    <th>{{USER.ATRIBUTES.DELETE}}</th>
+                    <th *ngIf="auth.user().role_id === 2">{{USER.ROLE}}</th>
+                    <th *ngIf="auth.user().role_id === 2">{{USER.ATRIBUTES.EDIT}}</th>
+                    <th *ngIf="auth.user().role_id === 2">{{USER.ATRIBUTES.ACTIVE_DEACTIVE}}</th>
+                    <th *ngIf="auth.user().role_id === 2">{{USER.ATRIBUTES.DELETE}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -72,7 +72,7 @@
                         : u.is_active === 0 ? 'not-active'
                         : ''
                     ">{{u.city}} {{u.zip_code}}</td>
-                    <td [ngClass]="
+                    <td *ngIf="auth.user().role_id === 2" [ngClass]="
                         u.must_change_password === 1 ? 'not-activated'
                         : u.is_active === 0 ? 'not-active'
                         : ''
@@ -84,7 +84,7 @@
                         }
                     </td>
                     -->
-                    <td [ngClass]="
+                    <td *ngIf="auth.user().role_id === 2" [ngClass]="
                         u.must_change_password === 1 ? 'not-activated'
                         : u.is_active === 0 ? 'not-active'
                         : ''
@@ -93,7 +93,7 @@
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>
                     </td>
-                    <td [ngClass]="
+                    <td *ngIf="auth.user().role_id === 2" [ngClass]="
                         u.must_change_password === 1 ? 'not-activated'
                         : u.is_active === 0 ? 'not-active'
                         : ''
@@ -115,7 +115,7 @@
                         </button>
 
                     </td>
-                    <td [ngClass]="
+                    <td *ngIf="auth.user().role_id === 2" [ngClass]="
                         u.must_change_password === 1 ? 'not-activated'
                         : u.is_active === 0 ? 'not-active'
                         : ''
@@ -130,7 +130,8 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="7"></td>
+                    <td *ngIf="auth.user().role_id === 2" colspan="7"></td>
+                    <td *ngIf="auth.user().role_id === 3" colspan="3"></td>
                     <td colspan="2">
                         <div class="d-flex justify-content-between mt-3">
 

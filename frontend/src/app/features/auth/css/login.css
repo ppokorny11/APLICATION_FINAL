@@ -125,6 +125,30 @@
     margin: 0 auto;
 }
 
+.error-message {
+    width: 100%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.reset-pass-error {
+    width: 100%;
+    color: rgb(193, 23, 23);
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.reset-pass-error h4 {
+    text-align: center;
+    font-weight: 500;
+    padding-top: 10px;
+    font-size: 20px;
+}
+
+/* ----------------- */
+
 .pass-message {
     width: 95%;
     margin: 0 auto;

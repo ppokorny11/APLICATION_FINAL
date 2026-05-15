@@ -50,12 +50,6 @@ class UserController
             $city = $data['city'] ?? null;
             $zip_code = $data['zip_code'] ?? null;
             $role_id = $data['role_id'] ?? null;
-
-            /*
-            if (!$email) {
-                return Response::json(['error' => 'Email required'], 400);
-            }
-            */
             
             $user = $this->service->createUser($email, $first_name, $surname, $phone, $street, $city, $zip_code, $role_id);
 
@@ -86,7 +80,7 @@ class UserController
 
         $data = json_decode(file_get_contents('php://input'), true);
 
-            $user = $this->service->update($id, $data);
+        $user = $this->service->update($id, $data);
 
         echo json_encode([
             'status' => 'ok',

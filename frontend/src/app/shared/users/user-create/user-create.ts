@@ -29,6 +29,7 @@ export class UserCreate {
   private roleService = inject(RoleService);
   private router = inject(Router);
 
+
   form = this.fb.group({
     first_name: ['', Validators.required],
     surname: ['', Validators.required],
@@ -63,6 +64,8 @@ export class UserCreate {
     });
   }
 
+  error = signal('');
+
   submit() {
     if (this.form.invalid) return;
 
@@ -73,9 +76,11 @@ export class UserCreate {
         }
       },
       error: (err) => {
-        if(confirm(this.USER.ERRORS.EMAIL_EXISTS + this.USER.ERRORS.EMAIL_EXISTS_2)) {
-          this.formReset();  
+        
+        if(err.status === 500) {
+          this.error.set(USER.ERRORS.EMAIL_EXISTS);
         }
+        
       }
     });
   }

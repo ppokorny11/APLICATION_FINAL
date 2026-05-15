@@ -26,6 +26,7 @@ export class ResetPassword implements OnInit {
   loading = false;
   message = '';
   strangePassword = '';
+  error = signal('');
 
   form = this.fb.group({
     password: ['', [
@@ -64,6 +65,8 @@ export class ResetPassword implements OnInit {
     return 'silné';
   }
 
+
+
   submit() {
     if (this.form.invalid || !this.token) {
       this.form.markAllAsTouched();
@@ -83,9 +86,11 @@ export class ResetPassword implements OnInit {
           this.router.navigate(['/password-reseted']);
         }, 500);
       },
-      error: () => {
+      error: (err) => {
         this.loading = false;
-        this.message = this.GLOBAL.FORGOT_PASSWORD.PASSWORD_TOKEN;
+        if(err.status === 500) {
+          this.error.set(GLOBAL.ERRORS.ERROR_EXPIRED_TOKEN);
+        }
       }
     });
   }

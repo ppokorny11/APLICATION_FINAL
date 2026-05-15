@@ -7,6 +7,7 @@ import { GLOBAL } from '../../../constants/global';
 import { ApiService } from '../../../core/services/api.service';
 import { Router } from '@angular/router';
 import { ConfirmModal } from '../../confirm-modal/confirm-modal';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-exchanger-list',
@@ -25,6 +26,9 @@ export class ExchangerList {
 
   private api = inject(ApiService);
   private router = inject(Router);
+
+  // Permissions
+  auth = inject(AuthService);
 
   displayedColumns = [
     'id',

@@ -122,8 +122,10 @@ export const GLOBAL = {
 
     ERRORS: {
         ERROR_CREDITALS: 'Neplatné přihlašovací údaje!!!',
-        ERROR_INACTIVE: 'Uživatel není aktivní!!!',
-        ERROR_CONTACT: 'Kontaktujte adminitrátora',
-        ERROR_WRONG: 'Došlo k chybě zkuste to znovu!!!'
+        ERROR_INACTIVE: 'Uživatel byl deaktivaván!!!',
+        ERROR_CONTACT: 'Pro aktivaci kontaktujte administrátora aplikace.',
+        ERROR_WRONG: 'Došlo k chybě zkuste to znovu!!!',
+        ERROR_EXPIRED_TOKEN: 'Vypršel čas k aktivaci účtu!!!',
+        ERROR_EXPIRED_TOKEN_MESSAGE: 'Kontaktujte administrátora aplikace.'
     }
 }
