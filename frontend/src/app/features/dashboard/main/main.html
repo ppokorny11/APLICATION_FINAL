@@ -137,14 +137,14 @@
 
       <!-- EXCHANGERS -->
        <!-- STATIONS -->
-      <li [class.active]="isActive('/exchanger')" *ngIf="auth.user().role_id === 2">
+      <li [class.active]="isActive('/exchanger')">
         <a (click)="toggleDropdown('exchanger')" title="{{ITEM.MENU.EXCHANGER_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.EXCHANGERS"></i>
           <span>{{ITEM.MENU.EXCHANGER_TITLE}}</span>
           <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
         </a>
         <ul class="submenu" [class.open]="isOpen('exchanger')">
-          <li>
+          <li *ngIf="auth.user().role_id === 2">
             <a routerLink="/exchanger/basic">
               <i class="bi" [ngClass]="ICON.MENU.EXCHANGER_ADD"></i>
               {{ITEM.MENU.EXCHANGER_ADD}}

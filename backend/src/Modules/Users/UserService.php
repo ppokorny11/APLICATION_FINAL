@@ -32,6 +32,16 @@ class UserService
         string $email, string $first_name, string $surname, string $phone, 
         string $street, string $city, string $zip_code, int $role_id): array
     {
+        // conrol if exists email
+        $isEmail = $this->repo->findByEmail($email);
+        
+        if($isEmail > 0) {
+            echo json_encode([
+                'error' => true,
+                'message' => 'Email exists'
+            ], 500);
+        }
+
         // 🔐 default password (random)
         $password = bin2hex(random_bytes(32));
         $hash = password_hash($password, PASSWORD_BCRYPT);

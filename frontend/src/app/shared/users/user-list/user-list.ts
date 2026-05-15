@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { ApiService } from '../../../core/services/api.service';
 import { Router } from '@angular/router';
 import { ConfirmModal } from '../../confirm-modal/confirm-modal';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-user-list',
@@ -24,6 +25,9 @@ export class UserList {
 
   title = signal(USER.FORM.USER_LIST);
   deleteTitle = signal(GLOBAL.CONFIRM.MESSAGE_DELETE_USER);
+
+  // permissions no button
+  auth = inject(AuthService);
 
   constructor(private http: HttpClient, private api: ApiService, private router: Router) { }
 

@@ -23,7 +23,8 @@ export class Login {
   private router = inject(Router);
 
   loading = false;
-  error = '';
+  error = signal('');
+  error_2 = signal('');
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -31,7 +32,6 @@ export class Login {
   });
 
   onLogin() {
-    this.error = '';
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -57,18 +57,18 @@ export class Login {
       error: (err) => {
         this.loading = false;
 
-        //console.log(err); // 🔥 debug
-
-        if (err.status === 500) {
-          this.error = 'Chyba serveru (špatné přihlašovací údaje)';
-        } else if (err.status === 400) {
-          this.error = this.GLOBAL.ERRORS.ERROR_CREDITALS;
-        } else {
-          this.error =
-            err.error?.error ||
-            err.message ||
-            this.GLOBAL.ERRORS.ERROR_WRONG;
+        if(err.status === 401) {
+          this.error.set(GLOBAL.ERRORS.ERROR_CREDITALS);
+        } 
+        if(err.status === 402) {
+          this.error.set(GLOBAL.ERRORS.ERROR_INACTIVE);
+          this.error_2.set(GLOBAL.ERRORS.ERROR_CONTACT);
         }
+        if(err.status === 500) {
+          this.error.set(GLOBAL.ERRORS.ERROR_WRONG);
+        }
+        
+        
       }
     });
   }

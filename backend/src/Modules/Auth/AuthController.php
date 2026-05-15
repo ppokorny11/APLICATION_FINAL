@@ -13,16 +13,13 @@ class AuthController
 
     public function login()
     {
-        try { 
+
             $data = json_decode(file_get_contents('php://input'), true);
 
             echo json_encode(
                 $this->service->login($data['email'], $data['password'])
             );
-        } catch (\Throwable $e) {
-
-            die($e->getMessage());
-        }
+        
     }
 
     /*

@@ -4,6 +4,7 @@ namespace App\Modules\Auth;
 
 use App\Core\Database;
 use PDO;
+use Throwable;
 
 class AuthRepository
 {
@@ -59,6 +60,7 @@ class AuthRepository
 
     public function findValidResetToken(string $tokenHash)
     {
+        
         $stmt = $this->db->prepare("
             SELECT user_id
             FROM password_resets
@@ -69,6 +71,7 @@ class AuthRepository
         $stmt->execute([$tokenHash]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
+        
     }
 
     public function deleteResetToken(string $tokenHash): void

@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-9"></div>
         <div class="col-md-3 add-button-container">
-            <button class="btn btn-add-private" (click)="addExchanger()">
+            <button *ngIf="auth.user().role_id === 2" class="btn btn-add-private" (click)="addExchanger()">
                 {{GLOBAL.CONFIRM.TITLE_CREATE_EXCHANGER}}
             </button>
         </div>
@@ -49,8 +49,8 @@
                     <th>{{EXCHANGER.BASIC.DESCRIPTIVE_NUMBER}}</th>
                     <th>{{EXCHANGER.SITE.SIP_IP}}</th>
                     <th>{{EXCHANGER.ADDED_INFORMATION.GUARANTEE_END}}</th>
-                    <th class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
-                    <th class="text-center">{{EXCHANGER.BUTTONS.DELETE}}</th>
+                    <th *ngIf="auth.user().role_id === 2" class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
+                    <th *ngIf="auth.user().role_id === 2" class="text-center">{{EXCHANGER.BUTTONS.DELETE}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,11 +66,11 @@
                     <td>{{ r.cislo_popisne }}</td>
                     <td>{{ r.sim_ip }}</td>
                     <td>{{ r.konec_zaruky }}</td>
-                    <td class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
+                    <td *ngIf="auth.user().role_id === 2" class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>
                     </td>
-                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(r)">
+                    <td *ngIf="auth.user().role_id === 2" class="text-center"><button class="btn btn-delete-private" (click)="openDelete(r)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
                         </button>
                     </td>
@@ -79,7 +79,8 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="4"></td>
+                    <td *ngIf="auth.user().role_id === 2" colspan="4"></td>
+                    <td *ngIf="auth.user().role_id === 3" colspan="2"></td>
                     <td colspan="3">
                         <div class="count-page-text">
                             <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>

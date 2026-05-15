@@ -2,6 +2,7 @@
 
 namespace App\Modules\Auth;
 
+use App\Core\Response;
 use App\Services\Mail\MailService;
 use App\Modules\RBAC\RBACService;
 use App\Modules\Audit\AuditService;
@@ -17,26 +18,28 @@ class AuthService
         $this->logs = new AuditService();
     }
 
-    public function login(string $email, string $password): array
+    public function login(string $email, string $password)
     {
         $user = $this->repo->findByEmail($email);
 
+
         if (!$user || !password_verify($password, $user['password_hash'])) {
-            throw new \Exception('Invalid credentials');
+            return Response::json([
+                'error' => true,
+                'message' => 'Invalid credentials'
+            ], 401);
         }
 
-        if (!$user['is_active']) {
-            throw new \Exception('User inactive');
-        }
-
+        
+        if ($user['is_active'] === 0) {
+            return Response::json([
+                'error' => true,
+                'message' => 'User inactive'
+            ], 402);
+                    }
+        
         $token = bin2hex(random_bytes(32));
         $tokenHash = hash('sha256', $token);
-
-        // auth logs
-        if (!$user || !password_verify($password, $user['password_hash'])) {
-            //$this->repo->logAuth(null, $email, 'login_failed', 'Login Failed');
-            throw new \Exception('Invalid credentials');
-        }
 
         // SESSIONS
         $controlSessions = $this->repo->controlSession($user['id']);
@@ -123,7 +126,9 @@ class AuthService
 
         $this->repo->storeResetToken($user['id'], $tokenHash, $expiresAt);
 
-        $appUrl = $_ENV['APP_URL'] ?? 'http://localhost:4200';
+        //$appUrl = $_ENV['APP_URL'] ?? 'http://localhost:4200';
+        $appUrl = $_ENV['APP_URL'] ?? 'https://portal-vs-2026.cz';
+        
         $link = $appUrl . "/reset-password?token=$token";
 
         // auth logs
@@ -138,15 +143,21 @@ class AuthService
     }
 
     // authetization user and reset password
-    public function resetPassword(string $token, string $password): void
+    public function resetPassword(string $token, string $password)
     {
         //$tokenHash = hash('sha256', $token);
         $reset = $this->repo->findValidResetToken($token);
         if (!$reset) {
-            throw new \Exception('Invalid or expired token');
+            return Response::json([
+                'error' => true,
+                'message' => 'Invalid or response token'
+            ]);
         }
         if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/', $password)) {
-            throw new \Exception('Weak password');
+            return Response::json([
+                'error' => true,
+                'message' => 'Week password'
+            ]);
         }
 
         $password = password_hash($password, PASSWORD_DEFAULT);
