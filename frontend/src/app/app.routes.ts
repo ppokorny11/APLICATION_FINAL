@@ -280,6 +280,34 @@ export const routes: Routes = [
             .then(m => m.ExchangerDocumentation),
         canActivate: [permissionGuard],
         data: { permission: 'admin.users.view' }
+      },
+
+      // SETTINGS
+      {
+        path: 'settings/create',
+        loadComponent: () =>
+          import('./shared/settings/settings-create/settings-create')
+            .then(m => m.SettingsCreate),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
+      },
+
+      {
+        path: 'settings/list',
+        loadComponent: () =>
+          import('./shared/settings/settings-list/settings-list')
+            .then(m => m.SettingsList),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
+      },
+
+      {
+        path: 'settings/edit/:id',
+        loadComponent: () =>
+          import('./shared/settings/settings-edit/settings-edit')
+            .then(m => m.SettingsEdit),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
       }
     ]
 

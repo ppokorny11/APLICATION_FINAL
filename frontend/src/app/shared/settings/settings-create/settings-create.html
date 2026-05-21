@@ -1,0 +1,52 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.SETTINGS_ROLE_ADD"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <form class="row g-3 needs-validation" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="col-md-5">
+            <label class="form-label">{{SETTING.PERMISSION.ROLE_NAME}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="name">
+            @if (fc['name'].touched && fc['name'].errors?.['required']) {
+            <span class="error-message">{{SETTING.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-7"></div>
+        <div class="col-md-5">
+            <label class="form-label">{{SETTING.PERMISSION.ROLE_CZ}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="cz">
+            @if (fc['cz'].touched && fc['cz'].errors?.['required']) {
+            <span class="error-message">{{SETTING.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">{{SETTING.PERMISSION.ROLE_EN}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="en">
+            @if (fc['en'].touched && fc['en'].errors?.['required']) {
+            <span class="error-message">{{SETTING.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-10">
+            <label class="form-label">{{SETTING.PERMISSION.ROLE_DESCRIPTION}}<em class="field_required">*</em></label>
+            <input type="text" class="form-control" formControlName="description">
+            @if (fc['description'].touched && fc['description'].errors?.['required']) {
+            <span class="error-message">{{SETTING.ERRORS.REQUIRED}}</span>
+            }
+        </div>
+        <div class="col-12">
+            <button class="btn btn-add-private" type="submit" style="margin-right: 25px;" [disabled]="form.invalid">
+                {{button()}}
+            </button>
+            <button class="btn btn-delete-private" style="margin-right: 25px;" name="reset" type="button"
+                (click)="formReset()">{{GLOBAL.BUTTONS.DELETE}}</button>
+            <button type="button" class="btn btn-back-private" (click)="back()">{{GLOBAL.BUTTONS.BACK}}</button>
+        </div>
+    </form>
+</div>    

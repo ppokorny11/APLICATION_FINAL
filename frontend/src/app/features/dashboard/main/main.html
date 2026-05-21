@@ -23,8 +23,42 @@
 
     <ul class="menu">
 
+      <!-- SETTINGS -->
+      <li [class.active]="isActive('/setting')" *ngIf="auth.user().role_id === 1">
+
+        <a (click)="toggleDropdown('setting')" title="{{ITEM.MENU.SETTINGS_TITLE_MESSAGE}}">
+          <i class="bi" [ngClass]="ICON.MENU.SETTINGS"></i>
+          <span>{{ITEM.MENU.SETTINGS_TITLE}}</span>
+          <i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+
+        <ul class="submenu" [class.open]="isOpen('setting')">
+          <li>
+            <a routerLink="/settings/create">
+              <i class="bi" [ngClass]="ICON.MENU.SETTINGS_ROLE_ADD"></i>
+              {{ITEM.MENU.SETTINGS_ROLE_ADD}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/settings/list">
+              <i class="bi" [ngClass]="ICON.MENU.SETINGS_ROLE_LIST"></i>
+              {{ITEM.MENU.SETTINGS_ROLE_LIST}}
+            </a>
+          </li>
+          <!--  
+          <li>
+            <a routerLink="/auth-logs">
+              <i class="bi" [ngClass]="ICON.MENU.REPORT_AUTHLOGS"></i>
+              {{ITEM.MENU.REPORT_AUTHLOGS}}
+            </a>
+          </li>
+          -->
+        </ul>
+
+      </li>
+
       <!-- REPORTS -->
-      <li [class.active]="isActive('/report')" *ngIf="auth.user().role_id === 2">
+      <li [class.active]="isActive('/report')" *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1">
 
         <a (click)="toggleDropdown('report')" title="{{ITEM.MENU.REPORT_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.REPORTS"></i>
@@ -60,7 +94,7 @@
         </a>
 
         <ul class="submenu" [class.open]="isOpen('user')">
-          <li *ngIf="auth.user().role_id === 2">
+          <li *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1">
             <a routerLink="/user/create">
               <i class="bi" [ngClass]="ICON.MENU.USER_ADD"></i>
               {{ITEM.MENU.USER_ADD}}
@@ -111,7 +145,7 @@
       </li>
 
       <!-- STATIONS -->
-      <li [class.active]="isActive('/station')" *ngIf="auth.user().role_id === 2">
+      <li [class.active]="isActive('/station')" *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1">
         <a (click)="toggleDropdown('station')" title="{{ITEM.MENU.STATION_OLD_TITLE}}">
           <i class="bi" [ngClass]="ICON.MENU.STATIONS"></i>
           <span>{{ITEM.MENU.STATION_OLD}}</span>
@@ -144,7 +178,7 @@
           <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
         </a>
         <ul class="submenu" [class.open]="isOpen('exchanger')">
-          <li *ngIf="auth.user().role_id === 2">
+          <li *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1">
             <a routerLink="/exchanger/basic">
               <i class="bi" [ngClass]="ICON.MENU.EXCHANGER_ADD"></i>
               {{ITEM.MENU.EXCHANGER_ADD}}

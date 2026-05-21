@@ -86,3 +86,14 @@ $router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplic
 use App\Services\Exports\Excel\StationOld\StationExportController;
 
 $router->get('/api/export/stations-old', [StationExportController::class, 'exportExcel']);
+
+/* SETTINGS - ROLES */
+use App\Modules\Settings\SettingController;
+
+$router->get('/api/settings/roles', [SettingController::class, 'getAllRoles']);
+$router->get('/api/settings/roles/{id}', [SettingController::class, 'getRoleById']);
+$router->post('/api/settings/roles', [SettingController::class, 'insertRoles']);
+$router->put('/api/settings/roles/{id}', [SettingController::class, 'updateRoles']);
+$router->delete('/api/settings/roles/{id}', [SettingController::class, 'deleteRole']);
+$router->put('/api/settings/roles/active/{id}', [SettingController::class, 'activeRole']);
+$router->put('/api/settings/roles/deactive/{id}', [SettingController::class, 'deactiveRole']);

@@ -41,7 +41,17 @@ export const ICONS = {
         // REPORTS
         REPORTS: 'bi-graph-up',
         REPORT_ONLINE: 'bi-wifi',
-        REPORT_AUTHLOGS: 'bi-journal-text'
+        REPORT_AUTHLOGS: 'bi-journal-text',
+
+        // SETTINGS
+        SETTINGS: 'bi-gear-wide-connected',
+        SETTINGS_ROLE_ADD: 'bi-award',
+        SETINGS_ROLE_LIST: 'bi-sliders2'
+    },
+
+    ROLES: {
+        ACTIVE: 'bi-node-plus-fill',
+        DEACTIVE: 'bi-node-minus-fill'
     },
 
     COMPANY: {
