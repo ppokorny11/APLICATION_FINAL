@@ -78,6 +78,7 @@ $router->put('/api/exchangers/site/{id}', [ExchangerController::class, 'updateSi
 $router->put('/api/exchangers/software/{id}', [ExchangerController::class, 'updateSoftware']);
 $router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 'updateDocumentation']);
 $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
+$router->put('/api/exchangers/active/{id}', [ExchangerController::class, 'updateActive']);
 
 // DUPLICATE STATION
 $router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplicateBasic']);

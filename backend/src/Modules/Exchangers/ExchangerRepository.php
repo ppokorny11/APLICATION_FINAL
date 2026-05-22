@@ -103,11 +103,11 @@ class ExchangerRepository
         $stmt = $this->db->prepare("INSERT INTO exchanger_data_table (
         rok, id_stanice, oznaceni_stanice, obec, oblast, 
         ulice, cislo_popisne, provoz, vchod_do_objektu_gps, umisteni_kps_gps, 
-        poznamka_basic) 
+        technik_zakazek, spravce_oblasti, poznamka_basic) 
         VALUES (
         ?, ?, ?, ?, ?, 
         ?, ?, ?, ?, ?, 
-        ?)");
+        ?, ?, ?)");
 
         $stmt->execute([
             $data['rok'],
@@ -120,6 +120,8 @@ class ExchangerRepository
             $data['provoz'],
             $data['vchod_do_objektu_gps'],
             $data['umisteni_kps_gps'],
+            $data['technik_zakazek'],
+            $data['spravce_oblasti'],
             $data['poznamka_basic']
         ]);
         return $this->getById($this->db->lastInsertId());
@@ -139,6 +141,8 @@ class ExchangerRepository
                 provoz = ?,
                 vchod_do_objektu_gps = ?,
                 umisteni_kps_gps = ?,
+                technik_zakazek = ?,
+                spravce_oblasti = ?,
                 poznamka_basic = ?
             WHERE id = ?
         ");
@@ -154,6 +158,8 @@ class ExchangerRepository
             $data['provoz'],
             $data['vchod_do_objektu_gps'],
             $data['umisteni_kps_gps'],
+            $data['technik_zakazek'],
+            $data['spravce_oblasti'],
             $data['poznamka_basic'],
             $id
         ]);
@@ -170,6 +176,14 @@ class ExchangerRepository
                 sim_ip = ?,
                 nastaveni_ip = ?,
                 signal_item = ?,
+                mt_1 = ?,
+                mt_2 = ?,
+                mt_3 = ?,
+                mt_4 = ?,
+                mt_5 = ?,
+                mt_6 = ?,
+                mt_7 = ?,
+                mt_8 = ?,
                 poznamka_site = ?
             WHERE id = ?
         ");
@@ -182,6 +196,14 @@ class ExchangerRepository
             $data['sim_ip'],
             $data['nastaveni_ip'],
             $data['signal_item'],
+            $data['mt_1'],
+            $data['mt_2'],
+            $data['mt_3'],
+            $data['mt_4'],
+            $data['mt_5'],
+            $data['mt_6'],
+            $data['mt_7'],
+            $data['mt_8'],
             $data['poznamka_site'],
             $id
         ]);  
@@ -235,6 +257,7 @@ class ExchangerRepository
 
     public function updateDocumentation($id, $data)
     {
+        try { 
         $stmt = $this->db->prepare("
             UPDATE exchanger_data_table SET
                 `archivni_cislo` = ?,
@@ -258,7 +281,22 @@ class ExchangerRepository
                 `dsp_revize_4` = ?,
                 `dsp_revize_4_poznamka` = ?,
                 `dsp_revize_5` = ?,
-                `dsp_revize_5_poznamka` = ? 
+                `dsp_revize_5_poznamka` = ?,
+                `dsps_komu` = ?,
+                `dsps_datum` = ?,
+                `dsps_revize` = ?,
+                `dsps_poznamka` = ?,
+                `dsps_par` = ?,
+                `dsps_revize_1` = ?,
+                `dsps_revize_1_poznamka` = ?,
+                `dsps_revize_2` = ?,
+                `dsps_revize_2_poznamka` = ?,
+                `dsps_revize_3` = ?,
+                `dsps_revize_3_poznamka` = ?,	
+                `dsps_revize_4` = ?,
+                `dsps_revize_4_poznamka` = ?,
+                `dsps_revize_5` = ?,
+                `dsps_revize_5_poznamka` = ?  
             WHERE id = ?
         ");
 
@@ -285,8 +323,29 @@ class ExchangerRepository
             $data['dsp_revize_4_poznamka'],
             $data['dsp_revize_5'],
             $data['dsp_revize_5_poznamka'],
+            $data['dsps_komu'],
+            $data['dsps_datum'],
+            $data['dsps_revize'],
+            $data['dsps_poznamka'],
+            $data['dsps_par'],
+            $data['dsps_revize_1'],
+            $data['dsps_revize_1_poznamka'],
+            $data['dsps_revize_2'],
+            $data['dsps_revize_2_poznamka'],
+            $data['dsps_revize_3'],
+            $data['dsps_revize_3_poznamka'],
+            $data['dsps_revize_4'],
+            $data['dsps_revize_4_poznamka'],
+            $data['dsps_revize_5'],
+            $data['dsps_revize_5_poznamka'],
             $id
-        ]);  
+        ]);
+        } catch (\Throwable $e) {
+            return [
+                'error' => true,
+                'message' => $e->getMessage()
+            ];
+        }  
     }
 
     public function delete($id)
@@ -411,6 +470,21 @@ class ExchangerRepository
         $copy->execute([
             $id,
             $oldId
+        ]);
+    }
+
+    // toggle active / deactive exchangers
+    public function updateActive($id, $is_active)
+    {
+        $stmt = $this->db->prepare("
+            UPDATE exchanger_data_table
+            SET is_active = ?
+            WHERE id = ?
+        ");
+
+        return $stmt->execute([
+            $is_active,
+            $id
         ]);
     }
 }

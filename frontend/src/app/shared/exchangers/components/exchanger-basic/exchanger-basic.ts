@@ -45,6 +45,8 @@ export class ExchangerBasic {
     provoz: [''],
     vchod_do_objektu_gps: [''],
     umisteni_kps_gps: [''],
+    technik_zakazek: [''],
+    spravce_oblasti: [''],
     poznamka_basic: ['']
   });
 

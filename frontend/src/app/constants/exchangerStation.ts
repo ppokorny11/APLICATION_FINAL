@@ -9,7 +9,7 @@ export const ExchangerStation = {
         EXCHANGER_BASIC: 'Obecné',
         EXCHANGER_SITE: 'Sítě',
         EXCHANGER_SOFTWARE: 'Software',
-        EXCHANGER_DOCUMENTATION: 'Dokumentace',
+        EXCHANGER_DOCUMENTATION: 'Dokumentace - Projekt',
         EXCHANGER_VISUALIZATION: 'Vizualizace',
         EXCHANGER_DEFAULT: 'výměníkovou stanici',
         SEARCH: 'Vyhledávání ...',
@@ -40,18 +40,33 @@ export const ExchangerStation = {
         TRAFFIC: 'Provoz',
         ENTRANCE_TO_AREA: 'Vchod do objektu GPS',
         PLACE_KPS_GPS: 'Umístění KPS/GPS',
-        NOTE_BASIC: 'Poznámka'
+        NOTE_BASIC: 'Poznámka',
+        PROCUREMENT_TECHNICAN: 'Technik zakázek',
+        AREA_MANAGER: 'Správce oblasti'
     },
 
     SITE: {
         MODBUS_ADDRESS: 'Adresa MODBUS',
         PROFIBUS_ADDRESS: 'Adresa PROFIBUS',
-        STATION_TYPE: 'Typ stanice',
+        STATION_TYPE: 'Typ modemu',
         MODBUS_TRANSFER: 'Převodník MODBUS',
         SIP_IP: 'SIM / IP',
         IP_SET: 'Nastavení IP',
         SIGNAL: 'Signál',
-        NOTE_SITE: 'Poznámka'
+        NOTE_SITE: 'Poznámka',
+        
+        // HEAT METERS
+        HEAT_METERS: 'Měřiče tepla',
+        MT_1: 'MT 1',
+        MT_2: 'MT 2',
+        MT_3: 'MT 3',
+        MT_4: 'MT 4',
+        MT_5: 'MT 5',
+        MT_6: 'MT 6',
+        MT_7: 'MT 7',
+        MT_8: 'MT 8',
+        HEAT_METERS_NOTE: 'Poznámka'
+
     },
 
     SOFTWARE: {
@@ -80,9 +95,11 @@ export const ExchangerStation = {
         ORDER_ACCOUNT: 'Konto zakázky',
         INVESTOR: 'Investor',
         PROJECT_SPONSOR: 'Zadavatel projektu',
-        DATE_OF_START: 'Datum zahájení',
+        DATE_OF_START: 'Datum zadání',
         APPROVAL_OF_PROJECT_DOCUMENTATION: 'Schválení projektové dokumentace',
         APPROVAL_OF_REAL: 'Skutečné schválení',
+        // DSP nad DSPS are the same
+        DSPS: 'DSPS',
         DSP_NAME: 'Jméno',
         DSP: 'DSP',
         DSP_DATE: 'Datum',

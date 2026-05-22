@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-10"></div>
         <div class="col-md-2 add-button-container">
-            <button class="btn btn-add-private" (click)="addContact()">
+            <button *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="btn btn-add-private" (click)="addContact()">
                 {{GLOBAL.CONFIRM.TITLE_CREATE_CONTACT}}
             </button>
         </div>
@@ -37,8 +37,8 @@
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.STREET}} </th>
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.CITY}} </th>
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.ZIP_CODE}} </th>
-                    <th class="text-center">{{CONTACT.CONTACTS.BUTTON_EDIT}}</th>
-                    <th class="text-center">{{CONTACT.CONTACTS.BUTTON_DELETE}}</th>
+                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{CONTACT.CONTACTS.BUTTON_EDIT}}</th>
+                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{CONTACT.CONTACTS.BUTTON_DELETE}}</th>
                 </tr>
             </thead>
             <tbody>
@@ -51,10 +51,10 @@
                     <td>{{c.street}}</td>
                     <td>{{c.city}}</td>
                     <td>{{c.zip_code}}</td>
-                    <td class="text-center"><button class="btn btn-update-private" (click)="edit(c.id)">
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center"><button class="btn btn-update-private" (click)="edit(c.id)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button></td>
-                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(c)">
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center"><button class="btn btn-delete-private" (click)="openDelete(c)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
                         </button></td>
                 </tr>
@@ -62,7 +62,8 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="7"></td>
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" colspan="7"></td>
+                    <td *ngIf="auth.user().role_id === 3" colspan="5"></td>
                     <td colspan="2">
                         <div class="d-flex justify-content-between mt-3">
 

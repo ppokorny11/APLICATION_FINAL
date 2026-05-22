@@ -95,5 +95,15 @@ class ExchangerController
         }
 
     }
+
+    // TOGGLE ACTIVE / DEACTIVE EXCHANGERS
+    public function updateActive($id)
+    {
+        $data = json_decode(file_get_contents("php://input"), true);
+
+        echo json_encode(
+            $this->service->updateActive($id, $data['is_active'])
+        );
+    }
     
 }

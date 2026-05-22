@@ -30,12 +30,12 @@
         <table class="table table-striped">
             <thead>
                 <tr>
+                    <th></th>
                     <th class="sort-table-item">{{EXCHANGER.BASIC.YEAR}}
-
                     </th>
                     <th class="sort-table-item">{{EXCHANGER.BASIC.STATION_ID}}
-
                     </th>
+                    <th class="sort-table-item">{{EXCHANGER.DOCUMENTATION.ARCHIVE_NUMBER}}</th>
                     <th class="sort-table-item">{{EXCHANGER.BASIC.CITY}}
                     </th>
                     <th class="sort-table-item">{{EXCHANGER.BASIC.AREA}}
@@ -48,16 +48,21 @@
                     </th>
                     <th>{{EXCHANGER.BASIC.DESCRIPTIVE_NUMBER}}</th>
                     <th>{{EXCHANGER.SITE.SIP_IP}}</th>
-                    <th>{{EXCHANGER.ADDED_INFORMATION.GUARANTEE_END}}</th>
                     <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
                     <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{EXCHANGER.BUTTONS.DELETE}}</th>
                 </tr>
             </thead>
             <tbody>
                 @for (r of exchangers(); track r.id) {
-                <tr>
+                <tr
+                    [class.row-not-active]="r.is_active == 0"
+                >
+                    <td>
+                        <input type="checkbox" [checked]="r.is_active == 1" class="form-check-input checkbox-input" (change)="toggleActive(r)" />
+                    </td>
                     <td>{{ r.rok }}</td>
                     <td>{{ r.id_stanice }}</td>
+                    <td>{{ r.archivni_cislo }}</td>
                     <td>{{ r.obec }}</td>
                     <td>{{ r.oblast }}</td>
                     <td>{{ r.provoz }}</td>
@@ -65,7 +70,6 @@
                     <td>{{ r.ulice }}</td>
                     <td>{{ r.cislo_popisne }}</td>
                     <td>{{ r.sim_ip }}</td>
-                    <td>{{ r.konec_zaruky }}</td> 
                     <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>

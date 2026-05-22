@@ -254,3 +254,9 @@
     color: black;
     font-weight: 600;
 }
+
+/* EXCHANGER LIST */
+.row-not-active td {
+    background: #93c6f0;
+    font-weight: 500;
+}

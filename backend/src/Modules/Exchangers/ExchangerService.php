@@ -84,4 +84,9 @@ class ExchangerService
     public function updateDuplicateSite($id, $oldId) {
         return $this->repo->updateDuplicateSite($id, $oldId);    
     }
+
+    // TOGGLE ACTIVE / DEACTIVE EXCHANGERS
+    public function updateActive($id, $is_active) {
+        return $this->repo->updateActive($id, $is_active);
+    }
 }

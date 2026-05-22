@@ -6,6 +6,7 @@ import { ICONS } from '../../../constants/icons';
 import { GLOBAL } from '../../../constants/global';
 import { CommonModule } from '@angular/common';
 import { ConfirmModal } from '../../confirm-modal/confirm-modal';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-contact-list',
@@ -14,6 +15,7 @@ import { ConfirmModal } from '../../confirm-modal/confirm-modal';
   templateUrl: './contact-list.html',
   styleUrl: '../../css/forms.css',
 })
+
 export class ContactList {
 
   readonly CONTACT = OTHERS;
@@ -25,6 +27,9 @@ export class ContactList {
 
   private api = inject(ApiService);
   private router = inject(Router);
+
+  // permissions
+  auth = inject(AuthService);
 
   contacts = signal<any[]>([]);
   search = signal('');

@@ -74,6 +74,64 @@
             <div class="col-md-4"> 
             <input type="text" class="form-control" formControlName="signal_item" />
         </div>
+        <div class="row" style="margin-top: 15px;">
+            <div class="col-md-4">
+                <button type="button" class="button-documentation" (click)="toggle('merice')">
+                    <i class="bi doc-icon-left" [ngClass]="ICON.DOCUMENT.TECHNOLOGY"></i>
+                    {{EXCHANGER.SITE.HEAT_METERS}}
+                    <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i></button>
+            </div>
+        </div>
+        <div class="row documentation-labels" *ngIf="activeSection === 'merice'">
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_1}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_1" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_2}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_2" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_3}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_3" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_4}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_4" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_5}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_5" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_6}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_6" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_7}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_7" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{{EXCHANGER.SITE.MT_8}}</label>
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" formControlName="mt_8" />
+            </div>
+        </div>
         <div class="col-md-12">
             <label class="form-label">{{EXCHANGER.SITE.NOTE_SITE}}</label>
             <textarea class="form-control" formControlName="poznamka_site">
