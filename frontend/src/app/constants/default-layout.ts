@@ -28,6 +28,12 @@ export const DEFAULT = {
         REPORT_TITLE: 'Přehledy',
         REPORT_ONLINE: 'Online uživatelé',
         REPORT_AUTHLOGS: 'Logy - přehledy',
+
+        // SETTINGS
+        SETTINGS_TITLE: 'Nastavení',
+        SETTINGS_TITLE_MESSAGE: 'Nastavení systému a hlavních práv',
+        SETTINGS_ROLE_ADD: 'Přidat práva',
+        SETTINGS_ROLE_LIST: 'Přehled práv'
     },
 
     USER: {

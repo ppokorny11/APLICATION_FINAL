@@ -1,0 +1,82 @@
+<div class="container add-container">
+    <div class="row">
+        <div class="col-md-9"></div>
+        <div class="col-md-3 add-button-container">
+            <button class="btn btn-add-private" (click)="createPremission()">
+                {{ROLES.PERMISSION.ROLE_CREATE}}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.SETINGS_ROLE_LIST"></i>
+                <span class="nadpis-text">{{title()}}</span>
+            </h3>
+        </div>
+        <div class="col-md-6">
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>{{ROLES.PERMISSION.ROLE_NAME}}</th>
+                    <th>{{ROLES.PERMISSION.ROLE_CZ}}</th>
+                    <th>{{ROLES.PERMISSION.ROLE_EN}}</th>
+                    <th>{{ROLES.PERMISSION.ROLE_DESCRIPTION}}</th>
+                    <th class="text-center">{{ROLES.PERMISSION.ROLE_ACTIVE}}</th>
+                    <th class="text-center">{{ROLES.BUTTONS.BUTTON_EDIT}}</th>
+                    <th class="text-center">{{ROLES.BUTTONS.BUTTON_DELETE}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (r of roles(); track r.id) {
+                <tr>
+                    <td>{{r.name}}</td>
+                    <td>{{r.cz}}</td>
+                    <td>{{r.en}}</td>
+                    <td>{{r.description}}</td>
+                    <td class="text-center">
+                        <button type="button" (click)="activateRole(r)"
+                        [ngClass]="
+                            r.is_active === 0 ? 'btn btn-active-grey'
+                            : 'btn btn-active-green'
+                        ">
+                            <i class="bi" [ngClass]="ICON.ROLES.ACTIVE"></i>
+                        </button>
+                        &nbsp;/&nbsp;
+                        <button type="button" (click)="deactivateRole(r)"
+                        [ngClass]="
+                            r.is_active === 1 ? 'btn btn-active-grey'
+                            : 'btn btn-active-red'
+                        ">
+                            <i class="bi" [ngClass]="ICON.ROLES.DEACTIVE"></i>
+                        </button>
+                    </td>
+                    <td class="text-center"><button class="btn btn-update-private" (click)="editRoles(r.id)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
+                        </button>
+                    </td>
+                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(r)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<app-confirm-modal [visible]="confirmVisible()" title={{ROLES.DELETE_ROLES.TITLE_TITLE}} [message]="
+    deleteTitle() + '<br><br><b>' + 
+    selectedRole()?.name +
+    '</b><br>' + 
+    selectedRole()?.description
+  " confirmText={{GLOBAL.CONFIRM.CONFIRM_DELETE}} cancelText={{GLOBAL.CONFIRM.CONFIRM_CANCEL}}
+    (confirmed)="confirmDelete()" (cancelled)="cancelDelete()" />
