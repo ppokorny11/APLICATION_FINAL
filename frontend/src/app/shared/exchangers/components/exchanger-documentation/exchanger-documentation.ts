@@ -52,6 +52,21 @@ export class ExchangerDocumentation {
     dsp_revize_4_poznamka: [''],
     dsp_revize_5: [''],
     dsp_revize_5_poznamka: [''],
+    dsps_komu: [''],
+    dsps_datum: [''],
+    dsps_revize: [''],
+    dsps_poznamka: [''],
+    dsps_par: [''],
+    dsps_revize_1: [''],
+    dsps_revize_1_poznamka: [''],
+    dsps_revize_2: [''],
+    dsps_revize_2_poznamka: [''],
+    dsps_revize_3: [''],
+    dsps_revize_3_poznamka: [''],
+    dsps_revize_4: [''],
+    dsps_revize_4_poznamka: [''],
+    dsps_revize_5: [''],
+    dsps_revize_5_poznamka: ['']
   });
 
   get fc() {
@@ -73,8 +88,7 @@ export class ExchangerDocumentation {
   save() {
     if (this.form.invalid) return;
 
-    this.api.put(`/api/exchangers/documentation/${this.id}`, this.form.value).subscribe(() => {
-      //console.log(this.form.value);
+    this.api.put(`/api/exchangers/documentation/${this.id}`, this.form.value).subscribe(() => {      
       alert(this.EXCHANGER.MESSAGES.DOCUMENTATION_EDIT);
       this.router.navigate(['/exchanger/documentation', this.id]);
     });
@@ -120,9 +134,9 @@ export class ExchangerDocumentation {
   }
 
   // toogle segment - main
-  activeSection: 'projekt' | 'zadavatel' | 'dsp' | null = 'projekt';
+  activeSection: 'projekt' | 'zadavatel' | 'dsp' | 'dsps' | null = 'projekt';
 
-  toggle(section: 'projekt' | 'zadavatel' | 'dsp') {
+  toggle(section: 'projekt' | 'zadavatel' | 'dsp' | 'dsps') {
     this.activeSection = this.activeSection === section ? null : section;
   }
 

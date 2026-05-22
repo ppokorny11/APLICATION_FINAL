@@ -38,6 +38,14 @@ export class ExchangerSite {
     sim_ip: [''],
     nastaveni_ip: [''],
     signal_item: [''],
+    mt_1: [''],
+    mt_2: [''],
+    mt_3: [''],
+    mt_4: [''],
+    mt_5: [''],
+    mt_6: [''],
+    mt_7: [''],
+    mt_8: [''],
     poznamka_site: ['']
   });
 
@@ -104,5 +112,13 @@ export class ExchangerSite {
   get hasId(): boolean {
     return !!this.route.snapshot.paramMap.get('id');
   }
+
+  // toogle segment - main
+  activeSection: string | null = null;
+
+  toggle(section: string) {
+    this.activeSection = this.activeSection === section ? null : section;
+  }
+
 
 }

@@ -16,6 +16,7 @@ import { AuthService } from '../../../core/services/auth.service';
   templateUrl: './exchanger-list.html',
   styleUrls: ['../css/exchanger.css', '../../css/forms.css'],
 })
+
 export class ExchangerList {
 
   readonly EXCHANGER = ExchangerStation;
@@ -37,7 +38,7 @@ export class ExchangerList {
 
   exchangers = signal<any[]>([]);
 
-  constructor() {}
+  constructor() { }
 
   ngOnInit() {
     this.load();
@@ -148,4 +149,28 @@ export class ExchangerList {
   addExchanger() {
     return this.router.navigate(['/exchanger/basic']);
   }
+
+  // TOGGLE ACTIVATION - CHECKBOX 
+  toggleActive(station: any) {
+
+    const newState = station.is_active == 1 ? 0 : 1;
+
+    this.api.put(`/api/exchangers/active/${station.id}`, {
+      is_active: newState
+    }).subscribe({
+
+      next: () => {
+        station.is_active = newState;
+        this.load();
+      },
+
+      error: (err) => {
+        console.error(err);
+        alert('Nepodařilo se změnit stav stanice');
+      }
+
+    });
+
+  }
+
 }
