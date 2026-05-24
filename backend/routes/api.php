@@ -20,7 +20,7 @@ $router->post('/api/reset-password', [AuthController::class, 'resetPassword']);
 
 /* ONLINE USERS */
 $router->get('/api/online-users', [AuthController::class, 'onlineUsers']);
-$router->get('/api/ping', [Ping::class, 'index']);
+$router->get('/api/ping', [Ping::class, 'index']); 
 
 /* AUDIT LOGS */
 $router->get('/api/auth-logs', [AuditController::class, 'getAllLogs']);

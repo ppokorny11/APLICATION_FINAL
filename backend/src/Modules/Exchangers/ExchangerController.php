@@ -93,7 +93,7 @@ class ExchangerController
                 'message' => $e->getMessage()
             ], 500);
         }
-
+        
     }
 
     // TOGGLE ACTIVE / DEACTIVE EXCHANGERS
