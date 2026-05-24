@@ -2,6 +2,7 @@
 
 namespace App\Core;
 
+
 class Ping
 {
     public function index(): void

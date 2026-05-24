@@ -80,6 +80,8 @@ class AuthRepository
             ->execute([$tokenHash]);
     }
 
+    
+
     public function updatePassword(int $userId, string $passwordHash): void
     {
         $stmt = $this->db->prepare("
