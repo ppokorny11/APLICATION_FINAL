@@ -71,9 +71,13 @@ export class UserCreate {
 
     this.service.create(this.form.value).subscribe({ 
       next: (res) => { 
+        
         if(confirm(USER.FORM_MESSAGE.USER_CREATED + USER.FORM_MESSAGE.USER_CREATED_2)) {
           this.router.navigate(['/user/list']);
         }
+        
+        //
+        return this.router.navigate(['/user/list']);
       },
       error: (err) => {
         

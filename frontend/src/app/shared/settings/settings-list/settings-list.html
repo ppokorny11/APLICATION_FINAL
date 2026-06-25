@@ -25,6 +25,7 @@
         <table class="table table-striped">
             <thead>
                 <tr>
+                    <th>{{ROLES.PERMISSION.ROLE_ID}}</th>
                     <th>{{ROLES.PERMISSION.ROLE_NAME}}</th>
                     <th>{{ROLES.PERMISSION.ROLE_CZ}}</th>
                     <th>{{ROLES.PERMISSION.ROLE_EN}}</th>
@@ -37,6 +38,7 @@
             <tbody>
                 @for (r of roles(); track r.id) {
                 <tr>
+                    <td>{{r.role_id}}</td>
                     <td>{{r.name}}</td>
                     <td>{{r.cz}}</td>
                     <td>{{r.en}}</td>

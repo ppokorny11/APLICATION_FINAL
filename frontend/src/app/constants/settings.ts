@@ -3,6 +3,7 @@ export const SETTINGS_LABELS = {
         ROLE_CREATE: 'Přidat práva uživatele',
         ROLE_EDIT: 'Upravit práva uživatele',
         ROLE_LIST: 'Seznam práv uživatele',
+        ROLE_ID: 'ID práva uživatele',
         ROLE_NAME: 'Název obecný',
         ROLE_CZ: 'Český překlad',
         ROLE_EN: 'Anglický překlad',

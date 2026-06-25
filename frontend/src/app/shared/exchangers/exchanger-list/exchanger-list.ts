@@ -48,7 +48,7 @@ export class ExchangerList {
   search = signal('');
   total = signal(0);
   page = signal(1);
-  limit = signal(10);
+  limit = signal(1000);
 
   sort = signal('id');
   dir = signal<'asc' | 'desc'>('desc');

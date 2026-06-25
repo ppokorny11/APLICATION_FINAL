@@ -22,10 +22,11 @@ class SettingRepository {
     {
         try {
         $data = json_decode(file_get_contents('php://input'), true);     
-        $stmt = $this->db->prepare("INSERT INTO roles (`name`, `cz`, `en`, `description`)
-        VALUES (?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO roles (`role_id`, `name`, `cz`, `en`, `description`)
+        VALUES (?, ?, ?, ?, ?)");
 
         $stmt->execute([ 
+            $data['role_id'],
             $data['name'],
             $data['cz'],
             $data['en'],
@@ -46,9 +47,10 @@ class SettingRepository {
     public function updateRoles($id, $data)
     {
         try { 
-            $stmt = $this->db->prepare("UPDATE `roles` SET `name` = ?, `cz` = ?, `en` = ?, `description` = ? WHERE id = ? ");
+            $stmt = $this->db->prepare("UPDATE `roles` SET `role_id` = ?, `name` = ?, `cz` = ?, `en` = ?, `description` = ? WHERE id = ? ");
 
             return $stmt->execute([
+                $data['role_id'],
                 $data['name'],
                 $data['cz'],
                 $data['en'],
@@ -67,7 +69,7 @@ class SettingRepository {
     // getAll
     public function getAllRoles()
     {
-        $sql = "SELECT * FROM roles";
+        $sql = "SELECT * FROM roles ORDER BY role_id ASC";
         $stmt = $this->db->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);

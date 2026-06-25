@@ -35,7 +35,7 @@ export class UserList {
   search = signal('');
   total = signal(0);
   page = signal(1);
-  limit = 10;
+  limit = 1000;
 
   sort = signal('id');
   dir = signal<'asc' | 'desc'>('desc');
@@ -68,7 +68,7 @@ export class UserList {
       }
     }).subscribe((res: any) => {
       this.users.set(res.data);
-      this.total.set(res.total);
+      this.total.set(res.total-1);
     });
   }
 

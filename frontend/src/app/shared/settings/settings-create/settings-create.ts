@@ -28,6 +28,7 @@ export class SettingsCreate {
   private router = inject(Router);
 
   form = this.fb.group({
+    'role_id': ['', Validators.required],
     'name': ['', Validators.required],
     'cz': ['', Validators.required],
     'en': ['', Validators.required],

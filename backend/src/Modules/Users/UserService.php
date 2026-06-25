@@ -63,6 +63,7 @@ class UserService
         // AUTH LOGS
         //$emailLog = $email;
         //$this->logs->insertLog('user_created', 'Created user: '.$emailLog.' '.$first_name.' '.$surname.'');
+        $this->logs->insertLog('', '');
 
         // 🔥 RESET TOKEN
         $token = bin2hex(random_bytes(32));

@@ -92,6 +92,15 @@ class AuthRepository
     }
     
     // LOGY AND AUDIT OF ACTIVITY USERS IN PORTAL
+    public function logEmail(?int $userId)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE id = ? LIMIT 1");
+        $stmt->execute([$userId]);
+        $data = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $data['email'] ?? null;
+    }
+
     public function logAuth(?int $userId, ?string $email, string $action, string $description): void
     {
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
@@ -115,21 +124,13 @@ class AuthRepository
 
     // online users
     public function getOnlineUsers()
-    {
-     
-    /*
-        $stmt = $this->db->query("
-            SELECT DISTINCT u.id, u.email, u.first_name, u.surname, u.phone
-            FROM user_sessions s
-            JOIN users u ON u.id = s.user_id
-            WHERE s.last_activity > NOW() - INTERVAL 30 MINUTE
-        ");
-    */    
+    {  
 
         $stmt = $this->db->query("
             SELECT DISTINCT u.id, u.email, u.first_name, u.surname, u.phone, u.role_id
             FROM user_sessions s
             JOIN users u ON u.id = s.user_id
+            WHERE s.last_activity >= NOW() - INTERVAL 5 MINUTE
         ");
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
@@ -145,11 +146,12 @@ class AuthRepository
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
-    public function updateLastActivity(string $tokenHash): void
+    // USER SESSIONS - WHEN IS USER ONLINE
+    public function updateLastActivity(string $tokenHash)
     {
         $stmt = $this->db->prepare("
             UPDATE user_sessions
-            SET last_activity = NOW()
+            SET last_activity = NOW(), expires_at = NOW() + INTERVAL 30 MINUTE
             WHERE token_hash = ?
         ");
 
@@ -177,5 +179,12 @@ class AuthRepository
             DELETE FROM user_sessions WHERE token_hash = ?
         ");
         $stmt->execute([$tokenHash]);
+    }
+
+    // DELETE SESSION WHEN LAST ACTIVITY IS - 2 HOURS
+    public function deleteIncativitySession() 
+    {
+        $stmt = $this->db->prepare("DELETE FROM user_sessions WHERE last_activity = NOW() - INTERVAL 2 HOUR");
+        $stmt->execute();
     }
 }

@@ -2,6 +2,7 @@
 namespace App\Modules\Audit;
 
 use App\Middleware\AuthMiddleware;
+use App\Core\Auth;
 
 class AuditService {
 
@@ -14,29 +15,19 @@ class AuditService {
         $this->midle = new AuthMiddleware();
     }
 
+    /* LOGS AUDIT - USER ACTIVITY */
     public function getAllLogs(string $search, int $page, int $limit, string $sort, string $dir): array
     {
         return $this->repo->getAllLogs($search, $page, $limit, $sort, $dir);
     }
 
-    public function insertLog(string $action, string $description):array
+    public function insertLog(string $action, string $description)
     {
-        $userId = $this->midle->handle();
-        $userEmail = $this->repo->logEmail($userId);
-        $this->repo->logAudit([
-                'user_id' => $userId,
-                'email' => $userEmail,
-                'action' => $action,
-                'description' => $description
-
-        ]);
-
-        return [
-            'user_id' => $userId,
-            'email' => $userEmail,
-            'action' => $action,
-            'description' => $description
-        ];
+        $userID = Auth::$userID;
+        $userEmail = Auth::$userEmail;
+        $session = Auth::$session;
+        var_dump($userID.'-'.$userEmail.'-'.$session);
+        
     }
 
     public function getUserDetails(int $userId): array 

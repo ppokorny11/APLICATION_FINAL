@@ -58,7 +58,9 @@ export class Main implements OnInit {
     // 🔥 každých 30s update session
     interval(30000).subscribe(() => {
       this.api.get('/api/ping').subscribe();
-      //this.api.put(`/api/lastActivity/${this.auth.getToken()}`, {}).subscribe();
+      if(this.auth.getToken) { 
+        this.api.put(`/api/activity/${this.auth.getToken()}`, {}).subscribe();
+      }
     });
   }
 

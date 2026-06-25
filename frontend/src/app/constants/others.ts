@@ -20,6 +20,7 @@ export const OTHERS = {
         EMAIL: 'Email',
         MOB_PHONE: 'Mobilní telefon',
         PHONE: 'Telefon',
+        POSITION: 'Pozice',
         COMPANY_TITLE: 'Firemní údaje',
         COMPANY_NAME: 'Název firmy',
         COMPANY_ICO: 'IČO',

@@ -52,7 +52,7 @@ export class StationList {
   search = signal('');
   total = signal(0);
   page = signal(1);
-  limit = signal(10);
+  limit = signal(1000);
 
   sort = signal('id');
   dir = signal<'asc' | 'desc'>('desc');
@@ -72,12 +72,13 @@ export class StationList {
     });
   }
 
+  
   changeLimit(value: number) {
     this.limit.set(value);
     this.page.set(1);
     this.load();
   }
-
+  
   // SEARCH
   private searchTimeout: any;
 
@@ -103,8 +104,9 @@ export class StationList {
   }
 
   /* PAGGINATOR */
-  totalPages = computed(() => Math.ceil(this.total() / this.limit()));
+  //totalPages = computed(() => Math.ceil(this.total() / this.limit()));
 
+  /*
   next() {
     if (this.page() < this.totalPages()) {
       this.page.set(this.page() + 1);
@@ -118,6 +120,7 @@ export class StationList {
       this.load();
     }
   }
+  */
 
   // edit station
   editStation(row: any) {

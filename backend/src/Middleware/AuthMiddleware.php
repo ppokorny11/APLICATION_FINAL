@@ -3,9 +3,11 @@
 namespace App\Middleware;
 
 use App\Modules\Auth\AuthRepository;
+use App\Middleware\AuthContext;
 
 class AuthMiddleware
 {
+   
     public static function handle(): ?int
     {
         $headers = getallheaders();
@@ -25,6 +27,20 @@ class AuthMiddleware
 
         $user = $repo->findUserBySession($tokenHash);
 
+        if ($user) {
+            AuthContext::$userId = $user['id'] ?? null;
+            AuthContext::$userEmail = $user['email'] ?? null;
+            AuthContext::$userToken = $token;
+        }
+
         return $user['id'] ?? null;
     }
+
+    // SET TOKEN FOR USER ACTIVITIES
+    public function setToken (string $token): string
+    {
+        $tokenSession = $token;
+        return $tokenSession;
+    }
+
 }

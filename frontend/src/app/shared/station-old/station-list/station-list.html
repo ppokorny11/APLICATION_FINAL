@@ -75,39 +75,8 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="4"></td>
-                    <td colspan="2">
-                        <div class="count-page-text">
-                            <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>
-                        </div>
-                    </td>
-                    <td colspan="1">
-                        <select class="form-select w-auto input-search" [ngModel]="limit()"
-                            (ngModelChange)="changeLimit($event)">
-                            <option [ngValue]="10">10</option>
-                            <option [ngValue]="25">25</option>
-                            <option [ngValue]="50">50</option>
-                            <option [ngValue]="100">100</option>
-                        </select>
-                    </td>
-                    <td colspan="4">
-                        <div class="d-flex justify-content-between mt-3">
-
-                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
-                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
-                            </button>
-
-                            <span class="page-text">
-                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
-                            </span>
-
-                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
-                                {{GLOBAL.PAGINATOG.NEXT}} →
-                            </button>
-
-                        </div>
-
-                    </td>
+                    <td colspan="10"></td>
+                    <td class="text-center" colspan="2"><strong>{{GLOBAL.TOTAL_RESULTS}} {{ total() }}</strong></td>
                 </tr>
             </tfoot>
         </table>

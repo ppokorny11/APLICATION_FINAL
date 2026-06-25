@@ -31,6 +31,7 @@ export class SettingsEdit {
   id!: number;
 
   form = this.fb.group({
+    'role_id': ['', Validators.required],
     'name': ['', Validators.required],
     'cz': ['', Validators.required],
     'en': ['', Validators.required],

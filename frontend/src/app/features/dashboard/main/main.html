@@ -178,7 +178,7 @@
           <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
         </a>
         <ul class="submenu" [class.open]="isOpen('exchanger')">
-          <li *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1">
+          <li *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1 || auth.user().role_id === 11 || auth.user().role_id === 6 || auth.user().role_id === 7 || auth.user().role_id === 9">
             <a routerLink="/exchanger/basic">
               <i class="bi" [ngClass]="ICON.MENU.EXCHANGER_ADD"></i>
               {{ITEM.MENU.EXCHANGER_ADD}}

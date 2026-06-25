@@ -89,4 +89,9 @@ class ExchangerService
     public function updateActive($id, $is_active) {
         return $this->repo->updateActive($id, $is_active);
     }
+
+    // SELECTION OF USERS FOR EXCHANGER STATION
+    public function getUsers() {
+        return $this->repo->getUsers();
+    }
 }

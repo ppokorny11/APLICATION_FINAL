@@ -6,6 +6,7 @@ import { ExchangerStation } from '../../../../constants/exchangerStation';
 import { ICONS } from '../../../../constants/icons';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StationHeader } from '../../../components/station-header/station-header';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-exchanger-software',
@@ -28,11 +29,16 @@ export class ExchangerSoftware {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
+  // permissions
+  auth = inject(AuthService);
+  viewMode = this.auth.user()?.role_id === 6 || this.auth.user()?.role_id === 7;
+  displayMode = this.auth.user()?.role_id === 12;
+
   id!: number;
 
   form = this.fb.group({
     nazev_projektu: [''],
-    stav_vs: [''],
+    stav_vs: ['Nespuštěno'],
     scope_web: [''],
     retizek: [''],
     datum_zprovozneni: [''],
@@ -55,7 +61,7 @@ export class ExchangerSoftware {
   }
 
   // set header
-  station = signal<any>(null);  
+  station = signal<any>(null);
 
   ngOnInit() {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
@@ -64,14 +70,16 @@ export class ExchangerSoftware {
       this.form.patchValue(res);
       this.station.set(res);
     });
+
+    this.getUsers();
   }
 
   save() {
     if (this.form.invalid) return;
 
     this.api.put(`/api/exchangers/software/${this.id}`, this.form.value).subscribe(() => {
-        alert(this.EXCHANGER.MESSAGES.SOFTWARE_EDIT);
-        this.router.navigate(['/exchanger/software', this.id]);
+      alert(this.EXCHANGER.MESSAGES.SOFTWARE_EDIT);
+      this.router.navigate(['/exchanger/software', this.id]);
     });
   }
 
@@ -112,6 +120,15 @@ export class ExchangerSoftware {
 
   get hasId(): boolean {
     return !!this.route.snapshot.paramMap.get('id');
+  }
+
+  // get users for select
+  users = signal<any[]>([]);
+
+  getUsers() {
+    this.api.get('/api/exchangers/users').subscribe((res: any) => {
+      this.users.set(res);
+    });
   }
 
 }

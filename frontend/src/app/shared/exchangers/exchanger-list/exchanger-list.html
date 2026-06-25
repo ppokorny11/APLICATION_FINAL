@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-9"></div>
         <div class="col-md-3 add-button-container">
-            <button *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="btn btn-add-private" (click)="addExchanger()">
+            <button *ngIf="auth.user().role_id === 1" class="btn btn-add-private" (click)="addExchanger()">
                 {{GLOBAL.CONFIRM.TITLE_CREATE_EXCHANGER}}
             </button>
         </div>
@@ -48,7 +48,7 @@
                     </th>
                     <th>{{EXCHANGER.BASIC.DESCRIPTIVE_NUMBER}}</th>
                     <th>{{EXCHANGER.SITE.SIP_IP}}</th>
-                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
+                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1 || auth.user().role_id === 11" class="text-center">{{EXCHANGER.BUTTONS.EDIT}}</th>
                     <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{EXCHANGER.BUTTONS.DELETE}}</th>
                 </tr>
             </thead>
@@ -70,7 +70,7 @@
                     <td>{{ r.ulice }}</td>
                     <td>{{ r.cislo_popisne }}</td>
                     <td>{{ r.sim_ip }}</td>
-                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1 || auth.user().role_id === 11 || auth.user().role_id === 6 || auth.user().role_id === 7 || auth.user().role_id === 9 || auth.user().role_id === 12" class="text-center"><button class="btn btn-update-private" (click)="editExchanger(r)">
                             <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
                         </button>
                     </td>
@@ -83,44 +83,9 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" colspan="4"></td>
-                    <td *ngIf="auth.user().role_id === 3" colspan="2"></td>
-                    <td colspan="3">
-                        <div class="count-page-text">
-                            <span>{{GLOBAL.PAGINATOG.TOTAL_COUNT_PAGE}}</span>
-                        </div>
-                    </td>
-                    <td colspan="1">
-                        <select class="form-select w-auto input-search" [ngModel]="limit()"
-                            (ngModelChange)="changeLimit($event)">
-                            <option [ngValue]="10">10</option>
-                            @if (totalPages() > 3) {
-                            <option [ngValue]="25">25</option>
-                            } @else if (totalPages() > 5) {
-                            <option [ngValue]="50">50</option>
-                            } @else if (totalPages() > 10) {
-                            <option [ngValue]="100">100</option>
-                            }
-                        </select>
-                    </td>
-                    <td colspan="4">
-                        <div class="d-flex justify-content-between mt-3">
-
-                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
-                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
-                            </button>
-
-                            <span class="page-text">
-                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
-                            </span>
-
-                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
-                                {{GLOBAL.PAGINATOG.NEXT}} →
-                            </button>
-
-                        </div>
-
-                    </td>
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" colspan="12"></td>
+                    <td *ngIf="auth.user().role_id === 11 || auth.user().role_id === 6 || auth.user().role_id === 7 || auth.user().role_id === 9 || auth.user().role_id === 12" colspan="10"></td>
+                    <td class="text-center" colspan="2"><strong>{{GLOBAL.TOTAL_RESULTS}} {{ total() }}</strong></td>
                 </tr>
             </tfoot>
         </table>

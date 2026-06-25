@@ -86,7 +86,9 @@ export const ExchangerStation = {
         MAP: 'MAP',
         WEB: 'WEB',
         VISUALIZATION: 'Vizualizace',
-        NOTE_SOFTWARE: 'Poznámka'
+        NOTE_SOFTWARE: 'Poznámka',
+        STATUE_VS_1: 'Nespuštěno',
+        STATUE_VS_2: 'Spuštěno'
     },
 
     DOCUMENTATION: {

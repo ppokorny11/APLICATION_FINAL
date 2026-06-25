@@ -62,11 +62,14 @@
             <label class="form-label">{{USER.ROLE}}<em class="field_required">*</em></label>
             <div class="input-group">
                 <select class="form-select" formControlName="role_id">
+                    <option value="">{{USER.ROLE_SET.EMPTY}}</option>
                     @for (r of roles(); track r.id) {
                     @if (r.id > 1) {
+                        @if (r.is_active === 1) {     
                         <option [value]="r.id">
-                            {{ r.name }}
+                            {{ r.cz }}
                         </option>
+                       }
                     }
                     }
                 </select>

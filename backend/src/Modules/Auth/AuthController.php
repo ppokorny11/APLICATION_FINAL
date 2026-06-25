@@ -73,9 +73,8 @@ class AuthController
     }
 
     // Update last activity
-    public function updateLastActivity() {
-        $token = json_decode(file_get_contents('php://input'), true);
-
+    public function updateLastActivity($token) {
+        
         $this->service->updateLastActivity($token);
         
         echo json_encode([
