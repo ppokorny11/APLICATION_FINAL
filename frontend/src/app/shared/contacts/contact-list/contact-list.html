@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-10"></div>
         <div class="col-md-2 add-button-container">
-            <button *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="btn btn-add-private" (click)="addContact()">
+            <button *ngIf="auth.user().role_id === 1" class="btn btn-add-private" (click)="addContact()">
                 {{GLOBAL.CONFIRM.TITLE_CREATE_CONTACT}}
             </button>
         </div>
@@ -33,10 +33,9 @@
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.NAME_SURNAME}} </th>
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.EMAIL}} </th>
                     <th class="sort-table-item" >{{CONTACT.CONTACTS.MOB_PHONE}} </th>
-                    <th class="sort-table-item" >{{CONTACT.CONTACTS.PHONE}} </th>
-                    <th class="sort-table-item" >{{CONTACT.CONTACTS.STREET}} </th>
-                    <th class="sort-table-item" >{{CONTACT.CONTACTS.CITY}} </th>
-                    <th class="sort-table-item" >{{CONTACT.CONTACTS.ZIP_CODE}} </th>
+                    <th class="sort-table-item" >{{CONTACT.CONTACTS.COMPANY_NAME}} </th>
+                    <th class="sort-table-item" >{{CONTACT.CONTACTS.POSITION}} </th>
+                    <th class="sort-table-item" colspan="3" >{{CONTACT.CONTACTS.ADDRESS}} </th>
                     <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{CONTACT.CONTACTS.BUTTON_EDIT}}</th>
                     <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">{{CONTACT.CONTACTS.BUTTON_DELETE}}</th>
                 </tr>
@@ -45,9 +44,10 @@
                 @for (c of contacts(); track c.id) {
                 <tr>
                     <td>{{c.first_name}} {{c.surname}}</td>
-                    <td>{{c.email}}</td>
+                    <td><a href="mailto:{{c.email}}" style="text-decoration: underline; color: black;">{{c.email}}</a></td>
                     <td>{{c.mob_phone}}</td>
-                    <td>{{c.phone}}</td>
+                    <td>{{c.comp_name}}</td>
+                    <td>{{c.position}}</td>
                     <td>{{c.street}}</td>
                     <td>{{c.city}}</td>
                     <td>{{c.zip_code}}</td>
@@ -62,26 +62,9 @@
             </tbody>
             <tfoot>
                 <tr>
-                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" colspan="7"></td>
-                    <td *ngIf="auth.user().role_id === 3" colspan="5"></td>
-                    <td colspan="2">
-                        <div class="d-flex justify-content-between mt-3">
-
-                            <button class="btn btn-page-button" (click)="prev()" [disabled]="page() === 1">
-                                ← {{GLOBAL.PAGINATOG.PREVIOUS}}
-                            </button>
-
-                            <span class="page-text">
-                                {{GLOBAL.PAGINATOG.PAGE}} {{ page() }} / {{ totalPages() }}
-                            </span>
-
-                            <button class="btn btn-page-button" (click)="next()" [disabled]="page() >= totalPages()">
-                                {{GLOBAL.PAGINATOG.NEXT}} →
-                            </button>
-
-                        </div>
-
-                    </td>
+                    <td *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" colspan="8"></td>
+                    <td *ngIf="auth.user().role_id === 11 || auth.user().role_id === 6 || auth.user().role_id === 7 || auth.user().role_id === 9 || auth.user().role_id === 12" colspan="6"></td>
+                    <td class="text-center" colspan="2"><strong>{{GLOBAL.TOTAL_RESULTS}} {{ total() }}</strong></td>
                 </tr>
             </tfoot>
         </table>

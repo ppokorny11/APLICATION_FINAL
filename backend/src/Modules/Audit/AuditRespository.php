@@ -26,13 +26,13 @@ class AuditRespository
 
         $stmt->execute([$userId]);
 
-        $data = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        $data = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         return $data['email'];
     }
 
-    // INSERT LOGS
-    public function logAudit(array $data)
+    // LOGY AND AUDIT OF ACTIVITY USERS IN PORTAL
+    public function logAudit(?int $userId, ?string $email, ?string $action, ?string $description)
     {
         $ip = $_SERVER['REMOTE_ADDR'] ?? null;
         $agent = $_SERVER['HTTP_USER_AGENT'] ?? null;
@@ -42,16 +42,10 @@ class AuditRespository
             VALUES (?, ?, ?, ?, ?, ?)
         ");
 
-        $description = $data['description'];
-
-        if (is_array($description)) {
-            $description = json_encode($description, JSON_UNESCAPED_UNICODE);
-        }
-
-         return $stmt->execute([
-            $data['user_id'],
-            $data['email'],
-            $data['action'],
+        $stmt->execute([
+            $userId,
+            $email,
+            $action,
             $description,
             $ip,
             $agent

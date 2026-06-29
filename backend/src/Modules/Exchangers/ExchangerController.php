@@ -14,7 +14,7 @@ class ExchangerController
     {
         $search = $_GET['search'] ?? '';
         $page   = (int)($_GET['page'] ?? 1);
-        $limit  = (int)($_GET['limit'] ?? 10);
+        $limit  = (int)($_GET['limit'] ?? 1000);
         $sort   = $_GET['sort'] ?? 'id';
         $dir    = $_GET['dir'] ?? 'desc';
 
@@ -104,6 +104,15 @@ class ExchangerController
         echo json_encode(
             $this->service->updateActive($id, $data['is_active'])
         );
+    }
+
+    // GET USERS FOR EXCHANGER STATION
+    public function getUsers() {
+        try {
+            echo json_encode($this->service->getUsers());
+        } catch (\Throwable $e) {
+            echo $e->getMessage();
+        }
     }
     
 }

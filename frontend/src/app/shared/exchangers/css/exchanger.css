@@ -192,3 +192,21 @@
 .doc-icon-left {
     margin-right: 7px;
 }
+
+/* --- VIEW MODE --- */
+.readonly-form input,
+.readonly-form textarea,
+.readonly-form select {
+    pointer-events: none;
+    background-color: #f8f9fa;
+}
+
+.readonly-form .btn {
+    pointer-events: none;
+    display: none;
+}
+
+/* --- DISPLAY MODE --- */
+.display-mode {
+    display: none;
+}

@@ -8,28 +8,27 @@
         </div>
     </div>
 </div>
-<app-station-header
-    [station] = "station()">
+<app-station-header [station]="station()">
 </app-station-header>
 <div class="container">
     <div class="row form-space">
         <div class="btn-group" role="group" aria-label="Basic example">
             <button type="button" (click)="stationBasic()"
                 class="btn menu-button">{{EXCHANGER.TITLE.EXCHANGER_BASIC}}</button>
-            <button type="button" (click)="stationSite()"
-                class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
-            <button type="button" (click)="stationSoftware()"
+            <button type="button" (click)="stationSite()" [class.display-mode]="displayMode" class="btn menu-button"
+                [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
+            <button type="button" (click)="stationSoftware()" [class.display-mode]="displayMode"
                 class="btn menu-button-active" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SOFTWARE}}</button>
-            <button type="button" (click)="stationDocumentation()"
+            <button type="button" (click)="stationDocumentation()" [class.display-mode]="displayMode"
                 class="btn menu-button" [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_DOCUMENTATION}}</button>
-            <button type="button" (click)="stationVizualization()"
+            <button type="button" (click)="stationVizualization()" [class.display-mode]="displayMode"
                 class="btn menu-button" [disabled]="hasId">{{EXCHANGER.TITLE.EXCHANGER_VISUALIZATION}}</button>
         </div>
     </div>
 </div>
 <div class="container">
 
-    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation" [class.readonly-form]="viewMode">
         <div class="col-md-2">
             <label class="form-label">{{EXCHANGER.SOFTWARE.PROJECT_NAME}}</label>
         </div>
@@ -53,7 +52,14 @@
             <label class="form-label">{{EXCHANGER.SOFTWARE.STATUE_VS}}</label>
         </div>
         <div class="col-md-4">
-            <input type="text" class="form-control" formControlName="stav_vs" />
+            <select class="form-select" formControlName="stav_vs">
+                <option value="{{EXCHANGER.SOFTWARE.STATUE_VS_1}}">{{
+                    EXCHANGER.SOFTWARE.STATUE_VS_1
+                    }}</option>
+                <option value="{{EXCHANGER.SOFTWARE.STATUE_VS_2}}">{{
+                    EXCHANGER.SOFTWARE.STATUE_VS_2
+                    }}</option>
+            </select>
         </div>
         <div class="col-md-2">
             <label class="form-label">{{EXCHANGER.SOFTWARE.DATE_OF_GO}}</label>
@@ -95,14 +101,23 @@
             <label class="form-label">{{EXCHANGER.SOFTWARE.SOFTWARE_AUTHOR}}</label>
         </div>
         <div class="col-md-4">
-            <input type="text" class="form-control" formControlName="software_autor" />
+            <select class="form-select" formControlName="software_autor">
+                @for(u of users(); track u.id) {
+                @if(u.role_id === 9) {
+                <option [value]="u.first_name + ' ' + u.surname">
+                    {{u.first_name}} {{u.surname}}
+                </option>
+                }
+                }
+            </select>
         </div>
         <div class="col-md-2">
             <label class="form-label">{{EXCHANGER.SOFTWARE.APLICATION}}</label>
         </div>
         <div class="col-md-1">
             <input type="hidden" formControlName="aplikace" value="0">
-            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1" formControlName="aplikace" />
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="aplikace" />
         </div>
         <div class="col-md-9"></div>
         <div class="col-md-2">
@@ -134,7 +149,8 @@
         </div>
         <div class="col-md-1">
             <input type="hidden" formControlName="vizualizace" value="0">
-            <input type="checkbox" class="form-check-input checkbox-input" id="vizualizace" formControlName="vizualizace" />
+            <input type="checkbox" class="form-check-input checkbox-input" id="vizualizace"
+                formControlName="vizualizace" />
         </div>
         <div class="col-md-9"></div>
         <div class="col-md-12">

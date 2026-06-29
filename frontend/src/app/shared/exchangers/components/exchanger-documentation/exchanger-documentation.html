@@ -16,20 +16,20 @@
         <div class="btn-group" role="group" aria-label="Basic example">
             <button type="button" (click)="stationBasic()"
                 class="btn menu-button">{{EXCHANGER.TITLE.EXCHANGER_BASIC}}</button>
-            <button type="button" (click)="stationSite()" class="btn menu-button"
+            <button type="button" (click)="stationSite()" class="btn menu-button" [class.display-mode]="displayMode"
                 [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SITE}}</button>
-            <button type="button" (click)="stationSoftware()" class="btn menu-button"
+            <button type="button" (click)="stationSoftware()" class="btn menu-button" [class.display-mode]="displayMode"
                 [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_SOFTWARE}}</button>
-            <button type="button" (click)="stationDocumentation()" class="btn menu-button-active"
+            <button type="button" (click)="stationDocumentation()" class="btn menu-button-active" [class.display-mode]="displayMode"
                 [disabled]="!hasId">{{EXCHANGER.TITLE.EXCHANGER_DOCUMENTATION}}</button>
-            <button type="button" (click)="stationVizualization()" class="btn menu-button"
+            <button type="button" (click)="stationVizualization()" class="btn menu-button" [class.display-mode]="displayMode"
                 [disabled]="hasId">{{EXCHANGER.TITLE.EXCHANGER_VISUALIZATION}}</button>
         </div>
     </div>
 </div>
 <div class="container">
 
-    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation">
+    <form [formGroup]="form" (ngSubmit)="save()" class="row g-3 needs-validation" [class.readonly-form]="viewMode">
         <!-- PROJECT DOCUMENTATION -->
         <div class="row">
             <div class="col-md-4">

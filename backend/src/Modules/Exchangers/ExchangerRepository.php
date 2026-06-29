@@ -20,13 +20,13 @@ class ExchangerRepository
 
 
             // whitelist proti SQL injection
-            $allowedSort = ['id','rok','id_stanice','obec','oblast', 'oznaceni_stanice', 'ulice'];
+            $allowedSort = ['id','rok','id_stanice','obec','oblast', 'oznaceni_stanice', 'ulice', 'archivni_cislo'];
             if (!in_array($sort, $allowedSort)) {
                 $sort = 'id';
             }
 
             $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
-
+            
             $sql = "
                 SELECT SQL_CALC_FOUND_ROWS *
                 FROM exchanger_data_table
@@ -36,7 +36,8 @@ class ExchangerRepository
                     obec LIKE :search OR
                     oblast LIKE :search OR
                     oznaceni_stanice LIKE :search OR
-                    ulice LIKE :search
+                    ulice LIKE :search OR
+                    archivni_cislo LIKE :search
                 ORDER BY $sort $dir
                 LIMIT :limit OFFSET :offset
             ";
@@ -486,5 +487,13 @@ class ExchangerRepository
             $is_active,
             $id
         ]);
+    }
+
+    // SELECTION OF USERS FOR EXCHANGER STATION
+    public function getUsers() {
+        $stmt = $this->db->prepare("SELECT * FROM users");
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

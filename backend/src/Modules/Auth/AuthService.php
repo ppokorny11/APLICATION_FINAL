@@ -3,6 +3,7 @@
 namespace App\Modules\Auth;
 
 use App\Core\Response;
+use App\Core\Auth;
 use App\Services\Mail\MailService;
 use App\Modules\RBAC\RBACService;
 use App\Modules\Audit\AuditService;
@@ -45,8 +46,10 @@ class AuthService
         $controlSessions = $this->repo->controlSession($user['id']);
 
         if($controlSessions === 0) {
+            $this->repo->deleteIncativitySession();
             $this->repo->storeSession($user['id'], $tokenHash);
         } else {
+            $this->repo->deleteIncativitySession();
             $this->repo->deleteUserSessions($user['id']);
             $this->repo->storeSession($user['id'], $tokenHash);
         } 
@@ -64,6 +67,11 @@ class AuthService
 
         // paermissions
         $permissions = (new RBACService())->getUserPermissions($user['id']);
+
+        // set user data for logs
+        Auth::$userID = $user['id'];
+        Auth::$userEmail = $user['email'];
+        Auth::$session = $tokenHash;
 
         return [
             'token' => $tokenHash,

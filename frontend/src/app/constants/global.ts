@@ -127,5 +127,7 @@ export const GLOBAL = {
         ERROR_WRONG: 'Došlo k chybě zkuste to znovu!!!',
         ERROR_EXPIRED_TOKEN: 'Vypršel čas k aktivaci účtu!!!',
         ERROR_EXPIRED_TOKEN_MESSAGE: 'Kontaktujte administrátora aplikace.'
-    }
+    },
+
+    TOTAL_RESULTS: 'Počet položek: '
 }

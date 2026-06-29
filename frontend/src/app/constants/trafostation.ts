@@ -12,6 +12,7 @@ export const TRAFOSTATION = {
 
     PAGE: {
         TOTAL: 'Celkem:',
+        TOTAL_RESULTS: 'Celkem položek v databázi:',
         PERVIOUS: 'Předchozí',
         NEXT: 'Další',
         PAGE: 'Strana',

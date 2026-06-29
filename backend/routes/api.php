@@ -11,7 +11,6 @@ use App\Core\Ping;
 $router->post('/api/login', [AuthController::class, 'login']);
 $router->get('/api/me', [AuthController::class, 'me']);
 $router->post('/api/logout', [AuthController::class, 'logout']);
-$router->put('/api/activity/{token}', [AuditController::class, 'updateLastActivity']);
 
 // forgot password - reset password
 $router->post('/api/request-password', [AuthController::class, 'requestPassword']);
@@ -20,7 +19,8 @@ $router->post('/api/reset-password', [AuthController::class, 'resetPassword']);
 
 /* ONLINE USERS */
 $router->get('/api/online-users', [AuthController::class, 'onlineUsers']);
-$router->get('/api/ping', [Ping::class, 'index']); 
+$router->get('/api/ping', [Ping::class, 'index']);
+$router->put('/api/activity/{token}', [AuthController::class, 'updateLastActivity']); 
 
 /* AUDIT LOGS */
 $router->get('/api/auth-logs', [AuditController::class, 'getAllLogs']);
@@ -70,6 +70,7 @@ $router->delete('/api/stations-old/{id}', [StationController::class, 'delete']);
 use App\Modules\Exchangers\ExchangerController;
 
 $router->get('/api/exchangers', [ExchangerController::class, 'index']);
+$router->get('/api/exchangers/users', [ExchangerController::class, 'getUsers']);
 $router->get('/api/exchangers/{id}', [ExchangerController::class, 'show']);
 $router->get('/api/exchangers/header/{id}', [ExchangerController::class, 'getHeaderDetails']);
 $router->post('/api/exchangers/basic', [ExchangerController::class, 'store']);
@@ -79,6 +80,7 @@ $router->put('/api/exchangers/software/{id}', [ExchangerController::class, 'upda
 $router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 'updateDocumentation']);
 $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
 $router->put('/api/exchangers/active/{id}', [ExchangerController::class, 'updateActive']);
+
 
 // DUPLICATE STATION
 $router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplicateBasic']);

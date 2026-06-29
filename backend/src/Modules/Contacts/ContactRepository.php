@@ -20,7 +20,7 @@ class ContactRepository
 
 
             // whitelist proti SQL injection
-            $allowedSort = ['id','email','first_name','surname','city', 'mob_phone', 'phone', 'street', 'zip_code'];
+            $allowedSort = ['id','email','first_name','surname','city', 'mob_phone', 'position', 'street', 'zip_code'];
             if (!in_array($sort, $allowedSort)) {
                 $sort = 'id';
             }
@@ -35,12 +35,11 @@ class ContactRepository
                     first_name LIKE :search OR
                     surname LIKE :search OR
                     mob_phone LIKE :search OR
-                    phone LIKE :search OR
+                    position LIKE :search OR
                     street LIKE :search OR
                     city LIKE :search OR
                     zip_code LIKE :search
                 ORDER BY $sort $dir
-                LIMIT :limit OFFSET :offset
             ";
 
             $stmt = $this->db->prepare($sql);
@@ -111,7 +110,7 @@ class ContactRepository
     {
         $stmt = $this->db->prepare("
             INSERT INTO contacts 
-            (first_name, surname, email, mob_phone, phone, comp_name, ico, dic, street, city, zip_code)
+            (first_name, surname, email, mob_phone, position, comp_name, ico, dic, street, city, zip_code)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
 
@@ -120,7 +119,7 @@ class ContactRepository
             $data['surname'],
             $data['email'],
             $data['mob_phone'],
-            $data['phone'],
+            $data['position'],
             $data['comp_name'],
             $data['ico'],
             $data['dic'],
@@ -140,7 +139,7 @@ class ContactRepository
                 surname = ?,
                 email = ?,
                 mob_phone = ?,
-                phone = ?,
+                position = ?,
                 comp_name = ?,
                 ico = ?,
                 dic = ?,
@@ -155,7 +154,7 @@ class ContactRepository
             $data['surname'],
             $data['email'],
             $data['mob_phone'],
-            $data['phone'],
+            $data['position'],
             $data['comp_name'],
             $data['ico'],
             $data['dic'],

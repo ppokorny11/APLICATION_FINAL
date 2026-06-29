@@ -34,7 +34,7 @@ export class ContactEdit {
     surname: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     mob_phone: ['', [Validators.required, Validators.pattern(/^[0-9]{9}$/)]],
-    phone: [''],
+    position: [''],
     comp_name: [''],
     ico: [''],
     dic: [''],

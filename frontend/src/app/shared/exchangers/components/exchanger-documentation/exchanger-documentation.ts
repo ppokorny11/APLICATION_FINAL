@@ -6,6 +6,7 @@ import { ExchangerStation } from '../../../../constants/exchangerStation';
 import { ICONS } from '../../../../constants/icons';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StationHeader } from '../../../components/station-header/station-header';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-exchanger-documentation',
@@ -26,6 +27,11 @@ export class ExchangerDocumentation {
   private api = inject(ApiService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+
+  // permissions
+  auth = inject(AuthService);
+  viewMode = this.auth.user()?.role_id === 9 || this.auth.user()?.role_id === 6;
+  displayMode = this.auth.user()?.role_id === 12;
 
   id!: number;
 

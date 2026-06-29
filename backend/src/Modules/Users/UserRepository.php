@@ -28,7 +28,7 @@ class UserRepository
         $dir = strtolower($dir) === 'asc' ? 'ASC' : 'DESC';
 
         $sql = "
-            SELECT SQL_CALC_FOUND_ROWS u.*,
+            SELECT SQL_CALC_FOUND_ROWS u.*, r.role_id AS roleID,
             r.name AS role_name, r.cz AS role_cz, r.en AS role_en
             FROM users AS u JOIN roles as r
             ON r.id = u.role_id 

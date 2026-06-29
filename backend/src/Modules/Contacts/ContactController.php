@@ -18,7 +18,7 @@ class ContactController
     {
         $search = $_GET['search'] ?? '';
         $page   = (int)($_GET['page'] ?? 1);
-        $limit  = (int)($_GET['limit'] ?? 10);
+        $limit  = (int)($_GET['limit'] ?? 1000);
         $sort   = $_GET['sort'] ?? 'id';
         $dir    = $_GET['dir'] ?? 'desc';
 

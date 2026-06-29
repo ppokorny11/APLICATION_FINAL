@@ -49,13 +49,8 @@
             }
         </div>
         <div class="col-md-3">
-            <label class="form-label">{{CONTACT.CONTACTS.PHONE}}</label>
-            <input type="text" class="form-control" formControlName="phone">
-             @if (fc['phone'].touched) {
-            @if (fc['phone'].errors?.['pattern']) {
-            <span class="error-message">{{CONTACT.MESSAGE.CLAS_PHONE}}</span>
-            }
-            }
+            <label class="form-label">{{CONTACT.CONTACTS.POSITION}}</label>
+            <input type="text" class="form-control" formControlName="position">
         </div>
         <div class="col-md-12">
             <h5 class="company-title-form">
