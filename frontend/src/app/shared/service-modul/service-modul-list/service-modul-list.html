@@ -1,0 +1,89 @@
+<div class="container add-container">
+    <div class="row">
+        <div class="col-md-9"></div>
+        <div class="col-md-3 add-button-container">
+            <button *ngIf="auth.user().role_id === 1" class="btn btn-add-private" (click)="addExchanger()">
+                {{GLOBAL.CONFIRM.TITLE_CREATE_EXCHANGER}}
+            </button>
+        </div>
+    </div>
+</div>
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.EXCHANGERS"></i>
+                <span class="nadpis-text">{{SERVICE.TITLES.SERVICE_MODULES_LIST}}</span>
+            </h3>
+        </div>
+        <div class="col-md-2">
+            <h6 class="search-text">{{GLOBAL.SEARCH.SEARCH_STATION_TEXT}}</h6>
+        </div>
+        <div class="col-md-4">
+            <input class="form-control" placeholder="{{GLOBAL.SEARCH.SEARCH_PLACEHOLDER}}"
+                (input)="onSearch($any($event.target).value)" />
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th class="sort-table-item">{{SERVICE.FORM.STATION_ID}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.SERVICE_TYPE}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.TECHNICIAN}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.PRIORITY}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.STATUE}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.SUBJECT}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.START_DATE}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.REALIZATION_DATE}}</th>
+                    <th class="sort-table-item">{{SERVICE.FORM.END_DATE}}</th>
+                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1 || auth.user().role_id === 11"
+                        class="text-center">{{SERVICE.BUTTONS.EDIT}}</th>
+                    <th *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1" class="text-center">
+                        {{SERVICE.BUTTONS.DELETE}}</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                @for (s of services(); track s.id) {
+                <tr>
+                    <td>{{s.station_id}}</td>
+                    <td>{{serviceTypeLabels[s.service_type]}}</td>
+                    <td>{{s.surname}} {{s.first_name}}</td>
+                    <td>{{priorityLabels[s.priority]}}</td>
+                    <td>{{statusLabels[s.status]}}</td>
+                    <td>{{s.subject}}</td>
+                    <td>{{s.start_date | date:'dd. MM. yyyy'}}</td>
+                    <td>{{s.realization_date | date:'dd. MM. yyyy'}}</td>
+                    <td>{{s.end_date | date:'dd. MM. yyyy'}}</td>
+                    <td class="text-center"><button class="btn btn-update-private" (click)="editService(s)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.EDIT"></i>
+                        </button>
+                    </td>
+                    <td class="text-center"><button class="btn btn-delete-private" (click)="openDelete(s)">
+                            <i class="bi" [ngClass]="ICON.GLOBAL.DELETE"></i>
+                        </button>
+                    </td>
+                </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="8"></td>
+                    <td colspan="3" style="text-align: right; padding-right: 25px;">{{SERVICE.MESSAGES.TOTAL_COUNT}} <strong>{{total()}}</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<app-confirm-modal [visible]="confirmVisible()" title={{SERVICE.DELETE.TITLE}} [message]="
+    deleteTitle() + '<br><br><b>' + 
+    serviceTypes() + ': ' + serviceTypeLabels[selectedServices()?.service_type] + '<br>' +
+    stationId() + ': ' + selectedServices()?.station_id + '<br>' +
+    subject() + ': ' + selectedServices()?.subject
+  " confirmText={{SERVICE.DELETE.MESSAGE}} cancelText={{SERVICE.DELETE.CANCEL}} (confirmed)="confirmDelete()"
+    (cancelled)="cancelDelete()" />
