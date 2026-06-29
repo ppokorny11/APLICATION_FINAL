@@ -46,7 +46,12 @@ export const ICONS = {
         // SETTINGS
         SETTINGS: 'bi-gear-wide-connected',
         SETTINGS_ROLE_ADD: 'bi-award',
-        SETINGS_ROLE_LIST: 'bi-sliders2'
+        SETINGS_ROLE_LIST: 'bi-sliders2',
+
+        // SERVICE MODULES
+        SERVICE: 'bi-motherboard',
+        SERVICE_ADD: 'bi-plus-circle',
+        SERVICE_LIST: 'bi-card-list'
     },
 
     ROLES: {

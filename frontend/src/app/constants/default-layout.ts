@@ -33,7 +33,12 @@ export const DEFAULT = {
         SETTINGS_TITLE: 'Nastavení',
         SETTINGS_TITLE_MESSAGE: 'Nastavení systému a hlavních práv',
         SETTINGS_ROLE_ADD: 'Přidat práva',
-        SETTINGS_ROLE_LIST: 'Přehled práv'
+        SETTINGS_ROLE_LIST: 'Přehled práv',
+
+        // SERVICE MODULES
+        SERVICE_MODULES_TITLE: 'Servisní zásahy',
+        SERVICE_MODULES_ADD: 'Přidat servis',
+        SERVICE_MODULES_LIST: 'Seznam servisů'
     },
 
     USER: {

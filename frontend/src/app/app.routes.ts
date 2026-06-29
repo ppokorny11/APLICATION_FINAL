@@ -308,6 +308,34 @@ export const routes: Routes = [
             .then(m => m.SettingsEdit),
         canActivate: [permissionGuard],
         data: { permission: 'admin.users.view'}
+      },
+
+      // SERVICE MODULES
+      {
+        path: 'service/list',
+        loadComponent: () =>
+          import('./shared/service-modul/service-modul-list/service-modul-list')
+            .then(m => m.ServiceModulList),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
+      },
+
+      {
+        path: 'service/create',
+        loadComponent: () =>
+          import('./shared/service-modul/service-modul-create/service-modul-create')
+            .then(m => m.ServiceModulCreate),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
+      },
+
+      {
+        path: 'service/edit/:id',
+        loadComponent: () =>
+          import('./shared/service-modul/service-modul-edit/service-modul-edit')
+            .then(m => m.ServiceModulEdit),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
       }
     ]
 

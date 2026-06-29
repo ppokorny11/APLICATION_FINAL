@@ -193,6 +193,29 @@
         </ul>
       </li>
 
+      <!-- SERVICE MODULES -->
+      <li [class.active]="isActive('/service')">
+        <a (click)="toggleDropdown('service')" title="{{ITEM.MENU.SERVICE_MODULES_TITLE}}">
+          <i class="bi" [ngClass]="ICON.MENU.SERVICE"></i>
+          <span>{{ITEM.MENU.SERVICE_MODULES_TITLE}}</span>
+          <i class="bi ms-auto" [ngClass]="ICON.MENU.ARROW"></i>
+        </a>
+        <ul class="submenu" [class.open]="isOpen('service')">
+          <li *ngIf="auth.user().role_id === 2 || auth.user().role_id === 1 || auth.user().role_id === 11 || auth.user().role_id === 6 || auth.user().role_id === 7 || auth.user().role_id === 9">
+            <a routerLink="/service/create">
+              <i class="bi" [ngClass]="ICON.MENU.SERVICE_ADD"></i>
+              {{ITEM.MENU.SERVICE_MODULES_ADD}}
+            </a>
+          </li>
+          <li>
+            <a routerLink="/service/list">
+              <i class="bi" [ngClass]="ICON.MENU.SERVICE_LIST"></i>
+              {{ITEM.MENU.SERVICE_MODULES_LIST}}
+            </a>
+          </li>
+        </ul>
+      </li>
+
     </ul>
 
     <!-- MOBILE USER -->

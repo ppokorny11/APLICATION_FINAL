@@ -81,6 +81,16 @@ $router->put('/api/exchangers/documentation/{id}', [ExchangerController::class, 
 $router->delete('/api/exchangers/{id}', [ExchangerController::class, 'delete']);
 $router->put('/api/exchangers/active/{id}', [ExchangerController::class, 'updateActive']);
 
+// SERVICE ORDERS
+use App\Modules\Service\ServiceController;
+
+$router->get('/api/service-orders', [ServiceController::class, 'index']);
+$router->get('/api/service-orders/exchanger-data', [ServiceController::class, 'getExchangerData']);
+$router->get('/api/service-orders/users', [ServiceController::class, 'getUsers']);
+$router->get('/api/service-orders/{id}', [ServiceController::class, 'show']);
+$router->post('/api/service-orders', [ServiceController::class, 'insert']);
+$router->put('/api/service-orders/{id}', [ServiceController::class, 'update']);
+$router->delete('/api/service-orders/{id}', [ServiceController::class, 'delete']);
 
 // DUPLICATE STATION
 $router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplicateBasic']);
