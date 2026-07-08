@@ -213,6 +213,12 @@
               {{ITEM.MENU.SERVICE_MODULES_LIST}}
             </a>
           </li>
+          <li *ngIf="auth.user().role_id === 2">
+            <a routerLink="/service/email">
+              <i class="bi" [ngClass]="ICON.MENU.SERVICE_EMAIL"></i>
+              {{ITEM.MENU.SERVICE_MODULES_EMAIL}}
+            </a>
+          </li>
         </ul>
       </li>
 

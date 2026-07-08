@@ -38,7 +38,8 @@ export const DEFAULT = {
         // SERVICE MODULES
         SERVICE_MODULES_TITLE: 'Servisní zásahy',
         SERVICE_MODULES_ADD: 'Přidat servis',
-        SERVICE_MODULES_LIST: 'Seznam servisů'
+        SERVICE_MODULES_LIST: 'Seznam servisů',
+        SERVICE_MODULES_EMAIL: 'Nastavení emailů'
     },
 
     USER: {

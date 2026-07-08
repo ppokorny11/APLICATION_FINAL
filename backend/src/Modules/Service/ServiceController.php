@@ -57,4 +57,45 @@ class ServiceController
     {
         echo json_encode($this->service->getUsers());
     }
+
+    // EMAILS SETTINGS
+    public function updateEmailSettings($id)
+    {
+        $data = json_decode(file_get_contents("php://input"), true);
+        echo json_encode($this->service->updateEmailSettings($id,$data));
+    }
+
+    // EMAIL ADDRESSES SETTINGS
+    public function updateEmailAddress($id)
+    {
+        $data = json_decode(file_get_contents("php://input"), true);
+        echo json_encode($this->service->updateEmailAddress($id,$data));
+    }
+
+    // GET EMAIL SETTINGS
+    public function getEmailSettings($id)
+    {
+        echo json_encode($this->service->getEmailSettings($id));
+    }
+
+    // GET EMAIL ADDRESSES
+    public function getEmailAddresses()
+    {
+        echo json_encode($this->service->getEmailAddresses());
+    }
+
+    // SEND NOTIFICATION EMAIL
+    public function sendNotification($id)
+    {
+        $this->service->sendNotification($id);
+        echo json_encode(['message' => 'Notification email sent successfully.']);
+    }
+
+    // IS EMAIL SEND ACTIVE
+    public function isEmailSendActive()
+    {
+        echo json_encode($this->service->isEmailSendActive());
+    }
+
+
 }

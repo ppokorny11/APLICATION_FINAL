@@ -7,6 +7,7 @@ import { ExchangerStation } from '../../../constants/exchangerStation';
 import { SERVICE_MODULES } from '../../../constants/service.modul';
 import { ICONS } from '../../../constants/icons';
 import { CommonModule } from '@angular/common';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-service-modul-edit',
@@ -59,6 +60,7 @@ export class ServiceModulEdit {
 
     this.getExchangerData();
     this.getUsers();
+    this.sendEmailActive();
   }
 
   // -------------
@@ -90,6 +92,27 @@ export class ServiceModulEdit {
   getExchangerData() {
     this.api.get('/api/service-orders/exchanger-data').subscribe((res: any) => {
       this.exchangerData.set(res);
+    });
+  }
+
+  // is sending email active
+  isEmailSendActive = signal<any[]>([]);
+
+  sendEmailActive() {
+    this.api.get('/api/service-orders/send-active').subscribe((res: any) => {
+      this.isEmailSendActive.set(res);
+    });
+  }
+  // send notification
+  isSendingEmail = signal(false);
+
+  sendNotification() {
+    this.isSendingEmail.set(true);
+    this.api.post(`/api/service-orders/send-notification/${this.id}`, {})
+    .pipe(finalize(() => this.isSendingEmail.set(false)))
+    .subscribe(() => {
+      alert(this.SERVICE.MESSAGES.NOTIFICATION_EMAIL_SEND);
+      this.router.navigate(['/service/list']);
     });
   }
 }

@@ -9,6 +9,10 @@ import { Router } from '@angular/router';
 import { ConfirmModal } from '../../confirm-modal/confirm-modal';
 import { AuthService } from '../../../core/services/auth.service';
 
+// Export
+import { ExportService } from '../../export/services/export.service';
+import { ExportColumn } from '../../export/interfaces/export-column.interface';
+
 @Component({
   selector: 'app-exchanger-list',
   standalone: true,
@@ -27,6 +31,7 @@ export class ExchangerList {
 
   private api = inject(ApiService);
   private router = inject(Router);
+  private exportService = inject(ExportService);
 
   // Permissions
   auth = inject(AuthService);
@@ -171,6 +176,99 @@ export class ExchangerList {
 
     });
 
+  }
+
+  // EXPORT COLUMNS
+  get exportColumns() {
+    return [
+      {
+        key: 'rok',
+        title: this.EXCHANGER.BASIC.YEAR
+      },
+
+      {
+        key: 'id_stanice',
+        title: this.EXCHANGER.BASIC.STATION_ID
+      },
+
+      {
+        key: 'archivni_cislo',
+        title: this.EXCHANGER.DOCUMENTATION.ARCHIVE_NUMBER
+      },
+
+      {
+        key: 'obec',
+        title: this.EXCHANGER.BASIC.CITY
+      },
+
+      {
+        key: 'oblast',
+        title: this.EXCHANGER.BASIC.AREA
+      },
+
+      {
+        key: 'provoz',
+        title: this.EXCHANGER.BASIC.TRAFFIC
+      },
+
+      {
+        key: 'oznaceni_stanice',
+        title: this.EXCHANGER.BASIC.STATION_DESIGNATION
+      },
+
+      {
+        key: 'ulice',
+        title: this.EXCHANGER.BASIC.STREET
+      },
+
+      {
+        key: 'cislo_popisne',
+        title: this.EXCHANGER.BASIC.DESCRIPTIVE_NUMBER
+      },
+
+      {
+        key: 'sim_ip',
+        title: this.EXCHANGER.SITE.SIP_IP
+      }
+    ];
+  }
+
+   // EXPORT TO EXCEL
+  exportExcel(): void {   
+    this.exportService.exportExcel(
+      this.exchangers(),
+      this.exportColumns,
+      {
+        filename: 'Vymenikove_stanice',
+        sheetName: 'Výměníkové stanice',
+        title: 'Seznam výměníkových stanic',
+        author: 'TERMONTA Praha a.s.'
+      }
+    );
+
+  }
+
+  
+  // EXPORT TO PDF
+  exportPdf() {
+
+    this.exportService.exportPdf(
+
+        this.exchangers(),
+
+        this.exportColumns,
+
+        {
+
+            filename: 'Vymenikove_stanice',
+
+            title: 'Seznam výměníkových stanic',
+
+            author: 'TERMONTA Praha a.s.'
+
+        }
+
+    );
   }
 
 }

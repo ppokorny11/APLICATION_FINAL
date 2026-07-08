@@ -1,0 +1,218 @@
+<div class="container nadpis-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.SERVICE_EMAIL"></i>
+                <span class="nadpis-text">{{SERVICE.TITLES.SERVICE_MODULES_EMAILS}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <form [formGroup]="send" (ngSubmit)="setSend()" class="row g-3 needs-validation">
+        <div class="col-md-3">
+            <label class="form-label"><strong>{{SERVICE.FORM.EMAIL_SEND_SET}}</strong></label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="send_email" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="send_email" value="1"
+                formControlName="send_email" />
+        </div>
+        <div class="col-md-8"><em>{{SERVICE.MESSAGES.NOTIFICATIONS_MESSAGE}}</em></div>
+        <div class="col-md-3">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TECHNICIAN}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="send_technician" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="send_technician" value="1"
+                formControlName="send_technician" />
+        </div>
+        <div class="col-md-8"><em>{{SERVICE.MESSAGES.NOTIFICATIONS_TECHNICIAN_MESSAGE}}</em></div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-add-private">
+                {{SERVICE.BUTTONS.SAVE}}
+            </button>
+            <button type="button" class="btn btn-back-private" (click)="serviceList()">
+                {{SERVICE.BUTTONS.BACK}}
+            </button>
+        </div>
+    </form>
+</div>
+<div class="container nadpis-container set-emails-container">
+    <div class="row">
+        <div class="col-md-10">
+            <h3 class="">
+                <i class="bi nadpis-item" [ngClass]="ICON.MENU.SERVICE_EMAIL_AT"></i>
+                <span class="nadpis-text">{{SERVICE.FORM.EMAIL_SEND_CUSTOM_ADDRESS}}</span>
+            </h3>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <form [formGroup]="emails"  class="row g-3 needs-validation">
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_1}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_1" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_1" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_1" />
+        </div>
+        <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(1)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_1}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_1" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_2}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_2" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_2" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_2" />
+        </div>
+         <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(2)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+                <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_2}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_2" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_3}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_3" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_3" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_3" />
+        </div>
+         <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(3)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+                <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_3}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_3" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_4}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_4" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_4" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_4" />
+        </div>
+         <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(4)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_4}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_4" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_5}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_5" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_5" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_5" />
+        </div>
+         <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(5)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_5}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_5" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM. EMAIL_ADDRESS_TEXT_6}}</label>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" formControlName="email_6" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_SEND_TEXT}}</label>
+        </div>
+        <div class="col-md-1">
+            <input type="hidden" formControlName="is_active_6" value="0">
+            <input type="checkbox" class="form-check-input checkbox-input" id="aplikace" value="1"
+                formControlName="is_active_6" />
+        </div>
+         <div class="col-md-4">
+            <button type="button" class="btn btn-add-private" (click)="setEmails(6)">
+                {{SERVICE.BUTTONS.SAVE_EMAILS_ADDRESS}}
+            </button>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">{{SERVICE.FORM.EMAIL_NOTE_6}}</label>
+        </div>
+        <div class="col-md-8">
+            <input type="text" class="form-control" formControlName="description_6" />
+        </div>
+        <div class="col-md-2"></div>
+        <div class="col-md-5">
+            <button type="submit" class="btn btn-add-private">
+                {{SERVICE.BUTTONS.SAVE_EMAILS}}
+            </button>
+            <button type="button" class="btn btn-back-private" (click)="serviceList()">
+                {{SERVICE.BUTTONS.BACK}}
+            </button>
+        </div>
+    </form>
+</div>

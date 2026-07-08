@@ -61,15 +61,10 @@ export class ServiceModulCreate {
 
     if (this.form.invalid) return;
 
-    //console.log('ODESÍLÁM', this.form.value);
-    //console.log('Created by:', this.auth.user());
-
     this.api.post('/api/service-orders', this.form.value)
       .subscribe({
 
         next: (res) => {
-
-          //console.log('OK', res);
 
           alert(this.SERVICE.TITLES.SERVICE_MODULES_ADD_MESSAGE);
 

@@ -93,14 +93,13 @@ class UserRepository
     public function getById($id)
     {
         $stmt = $this->db->prepare("
-            SELECT u.*, ur.role_id
-            FROM users u
-            LEFT JOIN user_roles ur ON ur.user_id = u.id
-            WHERE u.id = :id
-            LIMIT 1
+            SELECT *
+            FROM users 
+            WHERE id = ?
+            
         ");
 
-        $stmt->execute(['id' => $id]);
+        $stmt->execute([$id]);
 
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
@@ -161,7 +160,7 @@ class UserRepository
         $stmt = $this->db->prepare("
             UPDATE users SET 
             email = ?, first_name = ?, surname = ?, phone = ?, street = ?, 
-            city = ?, zip_code = ?
+            city = ?, zip_code = ?, role_id = ?
             WHERE id = ?
         ");
 
@@ -173,6 +172,7 @@ class UserRepository
             $data['street'],
             $data['city'],
             $data['zip_code'],
+            $data['role_id'],
             $id
         ]);
     }

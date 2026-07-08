@@ -8,6 +8,7 @@ import { SERVICE_MODULES } from '../../../constants/service.modul';
 import { AuthService } from '../../../core/services/auth.service';
 import { ApiService } from '../../../core/services/api.service';
 import { Router } from '@angular/router';
+import { ExportService } from '../../export/services/export.service';
 
 @Component({
   selector: 'app-service-modul-list',
@@ -27,6 +28,7 @@ export class ServiceModulList {
   auth = inject(AuthService);
   private api = inject(ApiService);
   private router = inject(Router);
+  private exportService = inject(ExportService);
 
   services = signal<any[]>([]);
 
@@ -59,6 +61,32 @@ export class ServiceModulList {
     reclamation: this.SERVICE.SERVICE_TYPES.RECLAMAITION
   };
 
+  getStatusClass(status: string): string {
+
+    switch (status) {
+
+      case 'new':
+        return 'status-new';
+
+      case 'realization':
+        return 'status-progress';
+
+      case 'waiting':
+        return 'status-waiting';
+      /*
+              case 'done':
+                  return 'status-done';
+      
+              case 'cancel':
+                  return 'status-cancel';
+      */
+      default:
+        return '';
+
+    }
+
+  }
+
   // DELETE TEXTS
   stationId = signal(this.SERVICE.FORM.STATION_ID);
   serviceTypes = signal(this.SERVICE.FORM.SERVICE_TYPE);
@@ -89,7 +117,7 @@ export class ServiceModulList {
   cancelDelete() {
     this.confirmVisible.set(false);
   }
- 
+
 
   // -------------------
   confirmDelete() {
@@ -114,7 +142,6 @@ export class ServiceModulList {
         dir: this.dir()
       }
     }).subscribe((res: any) => {
-      console.log(res.data);
       this.services.set(res.data);
       this.total.set(res.total);
     });
@@ -198,5 +225,98 @@ export class ServiceModulList {
     });
 
   }
+
+  // COLUMNS FOR EXPORT
+  get exportColumns() {
+    return [
+
+      {
+        key: 'station_id',
+        title: this.SERVICE.FORM.STATION_ID,
+        width: 18
+      },
+
+      {
+        key: 'service_type',
+        title: this.SERVICE.FORM.SERVICE_TYPE,
+        formatter: (value: string) => this.serviceTypeLabels[value]
+      },
+
+      {
+        key: 'surname',
+        title: this.SERVICE.FORM.TECHNICIAN,
+        formatter: (_: any, row: any) => `${row.surname} ${row.first_name}`
+      },
+
+      {
+        key: 'priority',
+        title: this.SERVICE.FORM.PRIORITY,
+        formatter: (value: string) => this.priorityLabels[value]
+      },
+
+      {
+        key: 'status',
+        title: this.SERVICE.FORM.STATUE,
+        formatter: (value: string) => this.statusLabels[value]
+      },
+
+      {
+        key: 'subject',
+        title: this.SERVICE.FORM.SUBJECT,
+        width: 40
+      },
+
+      {
+        key: 'start_date',
+        title: this.SERVICE.FORM.START_DATE
+      },
+
+      {
+        key: 'realization_date',
+        title: this.SERVICE.FORM.REALIZATION_DATE
+      }
+
+    ];
+  }
+
+
+  // EXPORT TO EXCEL
+  exportExcel(): void {   
+    this.exportService.exportExcel(
+      this.services(),
+      this.exportColumns,
+      {
+        filename: 'Servisni_zasahy',
+        sheetName: 'Servisní zásahy',
+        title: 'Seznam servisních zásahů',
+        author: 'TERMONTA Praha a.s.'
+      }
+    );
+
+  }
+
+  
+  // EXPORT TO PDF
+  exportPdf() {
+
+    this.exportService.exportPdf(
+
+        this.services(),
+
+        this.exportColumns,
+
+        {
+
+            filename: 'Servisni_zasahy',
+
+            title: 'Seznam servisních zásahů',
+
+            author: 'TERMONTA Praha a.s.'
+
+        }
+
+    );
+  
+}
 
 }

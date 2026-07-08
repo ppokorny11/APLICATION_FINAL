@@ -58,7 +58,6 @@ export class AuthLogs implements OnInit {
         dir: this.dir()
       }
     }).subscribe((res: any) => {
-      //console.log(res.data);
       this.authLogs.set(res.data);
       this.total.set(res.total);
     });

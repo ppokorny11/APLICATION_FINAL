@@ -17,12 +17,13 @@
             <select id="stationSelect" class="form-select" formControlName="station_id">
                 <option value="">Vyberte stanici</option>
                 @for (r of exchangerData(); track r.id) {
-                    <option [value]="r.id_stanice">                    
-                        {{ r.rok }} | {{ r.id_stanice }} | {{ r.obec }} | {{ r.oblast }} | {{ r.provoz }} | {{ r.oznaceni_stanice }} | {{ r.ulice }} | {{ r.cislo_popisne }} | {{ r.sim_ip }}
-                    </option>
+                <option [value]="r.id_stanice">
+                    {{ r.rok }} | {{ r.id_stanice }} | {{ r.obec }} | {{ r.oblast }} | {{ r.provoz }} | {{
+                    r.oznaceni_stanice }} | {{ r.ulice }} | {{ r.cislo_popisne }} | {{ r.sim_ip }}
+                </option>
                 }
             </select>
-             @if (fc['station_id'].touched && fc['station_id'].errors?.['required']) {
+            @if (fc['station_id'].touched && fc['station_id'].errors?.['required']) {
             <span class="error-message">{{SERVICE.MESSAGES.FIELD_REQUIRED}}</span>
             }
         </div>
@@ -38,7 +39,7 @@
                 <option value="maintenance">{{SERVICE.SERVICE_TYPES.MAINTENANCE}}</option>
                 <option value="reclamation">{{SERVICE.SERVICE_TYPES.RECLAMAITION}}</option>
             </select>
-             @if (fc['service_type'].touched && fc['service_type'].errors?.['required']) {
+            @if (fc['service_type'].touched && fc['service_type'].errors?.['required']) {
             <span class="error-message">{{SERVICE.MESSAGES.FIELD_REQUIRED}}</span>
             }
         </div>
@@ -59,8 +60,8 @@
         <div class="col-md-4">
             <select class="form-select" formControlName="user_id">
                 <option value="">{{SERVICE.FORM.SERVICE_TECHNICAN_EMPTY}}</option>
-                @for (u  of users(); track u.id) {
-                    <option value="{{u.id}}">{{u.surname}} {{u.first_name}}</option>
+                @for (u of users(); track u.id) {
+                <option value="{{u.id}}">{{u.surname}} {{u.first_name}}</option>
                 }
             </select>
             <!-- 
@@ -81,7 +82,7 @@
             </select>
         </div>
         <div class="col-md-2">
-            <label class="form-label">{{SERVICE.FORM.SUBJECT}}<em class="field_required">*</em></label>    
+            <label class="form-label">{{SERVICE.FORM.SUBJECT}}<em class="field_required">*</em></label>
         </div>
         <div class="col-md-10">
             <input type="text" class="form-control" formControlName="subject" />
@@ -90,19 +91,19 @@
             }
         </div>
         <div class="col-md-2">
-            <label class="form-label">{{SERVICE.FORM.DESCRIPTION}}</label>    
+            <label class="form-label">{{SERVICE.FORM.DESCRIPTION}}</label>
         </div>
         <div class="col-md-10">
             <textarea class="form-control" formControlName="description" rows="5"></textarea>
         </div>
         <div class="col-md-2">
-            <label class="form-label">{{SERVICE.FORM.PLANNED_DATE}}</label>    
+            <label class="form-label">{{SERVICE.FORM.PLANNED_DATE}}</label>
         </div>
         <div class="col-md-3">
             <input type="date" class="form-control" formControlName="planned_date" />
         </div>
         <div class="col-md-2">
-            <label class="form-label">{{SERVICE.FORM.REALIZATION_DATE}}</label>    
+            <label class="form-label">{{SERVICE.FORM.REALIZATION_DATE}}</label>
         </div>
         <div class="col-md-3">
             <input type="date" class="form-control" formControlName="realization_date" />
@@ -118,6 +119,27 @@
             <button type="button" class="btn btn-back-private" (click)="serviceList()">
                 {{SERVICE.BUTTONS.BACK}}
             </button>
+            @if (isEmailSendActive().length > 0 && isEmailSendActive()[0].send_email === 1 ) {
+            <button type="button" class="btn btn-add-private" (click)="sendNotification()" [disabled]="isSendingEmail()">
+
+                @if (!isSendingEmail()) {
+
+                <span>
+                    <i class="bi bi-envelope"></i>
+                    {{SERVICE.BUTTONS.SEND_NOTIFICATION}}
+                </span>
+
+                } @else {
+
+                <span>
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    {{SERVICE.BUTTONS.SEND_SEND}}
+                </span>
+
+                }
+
+            </button>
+            }
         </div>
     </form>
 </div>

@@ -75,7 +75,6 @@ export class UserList {
   userDeactivate(user: any) {
     this.api.put(`/api/users/deactiv/${user.id}`, {})
       .subscribe(() => {
-        //console.log(user.id);
         this.load();
       });
   }
@@ -83,7 +82,6 @@ export class UserList {
   userActivate(user: any) {
     this.api.put(`/api/users/activ/${user.id}`, {})
       .subscribe(() => {
-        //console.log(user.id);
         this.load();
       });
   }

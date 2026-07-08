@@ -103,7 +103,7 @@
         <div class="col-md-4">
             <select class="form-select" formControlName="software_autor">
                 @for(u of users(); track u.id) {
-                @if(u.role_id === 9) {
+                @if(u.role_id === 9 || u.role_id === 2) {
                 <option [value]="u.first_name + ' ' + u.surname">
                     {{u.first_name}} {{u.surname}}
                 </option>

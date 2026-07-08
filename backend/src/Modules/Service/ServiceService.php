@@ -1,6 +1,8 @@
 <?php
 namespace App\Modules\Service;
 
+use App\Services\Mail\MailService;
+
 class ServiceService
 {
     private ServiceRepository $repository;
@@ -44,5 +46,55 @@ class ServiceService
     public function getUsers()
     {
         return $this->repository->getUsers();
+    }
+
+    // EMAILS SETTINGS
+    public function updateEmailSettings($id,$data)
+    {
+        return $this->repository->updateEmailSettings($id,$data);
+    }
+
+    // EMAIL ADDRESS SETTINGS
+    public function updateEmailAddress($id,$data)
+    {
+        return $this->repository->updateEmailAddresses($id,$data);
+    }
+
+    // GET EMAIL SETTINGS
+    public function getEmailSettings($id)
+    {
+        return $this->repository->getEmailSettings($id);
+    }
+
+    // GET EMAIL ADDRESSES
+    public function getEmailAddresses()
+    {
+        return $this->repository->getEmailAddresses();
+    }
+
+    // SEND NOTIFICATION EMAIL
+    public function sendNotification(int $id): void
+    {
+        $dataService = $this->repository->getServiceDetailsForEmail($id);
+        $emailAddresses = $this->repository->sendNotification();
+        $isEmailSendActive = $this->repository->isEmailSendActive();
+
+        // Email send
+        (new MailService())->notification(
+            $emailAddresses,
+            $isEmailSendActive,
+            'Nová servisní objednávka',
+            'service_notification',
+            [
+                'serviceData' => $dataService
+            ]
+        );
+        
+    }
+
+    // IS EMAIL SEND ACTIVE
+    public function isEmailSendActive()
+    {
+        return $this->repository->isEmailSendActive();
     }
 }

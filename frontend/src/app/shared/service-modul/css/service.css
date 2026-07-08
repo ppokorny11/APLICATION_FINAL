@@ -1,0 +1,24 @@
+.set-emails-container {
+    margin-top: 20px;
+}
+
+/* background colors */
+.status-new{
+    background:#eef7ff;
+}
+
+.status-progress{
+    background:#ddefff;
+}
+
+.status-waiting{
+    background:#d4e9ff;
+}
+
+.status-done{
+    background:#c7e2ff;
+}
+
+.status-cancel{
+    background:#f5f5f5;
+}

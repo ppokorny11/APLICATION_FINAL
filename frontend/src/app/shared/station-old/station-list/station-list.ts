@@ -6,13 +6,16 @@ import { GLOBAL } from '../../../constants/global';
 import { ICONS } from '../../../constants/icons';
 import { ApiService } from '../../../core/services/api.service';
 import { Router } from '@angular/router';
+// EXPORT
+import { ExportService } from '../../export/services/export.service';
+import { ExportColumn } from '../../export/interfaces/export-column.interface';
 
 @Component({
   selector: 'app-station-list',
   standalone: true,
   imports: [ReactiveFormsModule, CommonModule, FormsModule],
   templateUrl: './station-list.html',
-  styleUrls: ['../css/station.css','../../css/forms.css'],
+  styleUrls: ['../css/station.css', '../../css/forms.css'],
 })
 export class StationList {
 
@@ -23,6 +26,7 @@ export class StationList {
 
   private api = inject(ApiService);
   private router = inject(Router);
+  private exportService = inject(ExportService);
 
   displayedColumns = [
     'id',
@@ -72,13 +76,13 @@ export class StationList {
     });
   }
 
-  
+
   changeLimit(value: number) {
     this.limit.set(value);
     this.page.set(1);
     this.load();
   }
-  
+
   // SEARCH
   private searchTimeout: any;
 
@@ -132,6 +136,98 @@ export class StationList {
     return this.router.navigate(['station/duplicate', row.id]);
   }
 
+  // EXPORT COLUMNS
+  get exportColumns() {
+    return [
+      {
+        key: 'rok',
+        title: this.STATION.STATION_A
+      },
+
+      {
+        key: 'id_stanice',
+        title: this.STATION.STATION_B
+      },
+
+      {
+        key: 'obec',
+        title: this.STATION.STATION_C
+      },
+
+      {
+        key: 'oblast',
+        title: this.STATION.STATION_D
+      },
+
+      {
+        key: 'provoz',
+        title: this.STATION.STATION_E
+      },
+
+      {
+        key: 'oznaceni_stanice',
+        title: this.STATION.STATION_F
+      },
+
+      {
+        key: 'ulice',
+        title: this.STATION.STATION_G
+      },
+
+      {
+        key: 'cislo_popisne',
+        title: this.STATION.STATION_H
+      },
+
+      {
+        key: 'sim_ip',
+        title: this.STATION.STATION_P
+      },
+
+      {
+        key: 'konec_zaruky',
+        title: this.STATION.STATION_AV
+      }
+    ];
+  }
+
+  // EXPORT TO EXCEL
+  exportExcel(): void {
+    this.exportService.exportExcel(
+      this.stations(),
+      this.exportColumns,
+      {
+        filename: 'Vymenikove_stanice_stare',
+        sheetName: 'Výměníkové stanice staré',
+        title: 'Seznam starých výměníkových stanic',
+        author: 'TERMONTA Praha a.s.'
+      }
+    );
+
+  }
+
+
+  // EXPORT TO PDF
+  exportPdf() {
+
+    this.exportService.exportPdf(
+
+      this.stations(),
+
+      this.exportColumns,
+
+      {
+
+        filename: 'Vymenikove_stanice_stare',
+
+        title: 'Seznam starých výměníkových stanic',
+
+        author: 'TERMONTA Praha a.s.'
+
+      }
+
+    );
+  }
 
 
 }

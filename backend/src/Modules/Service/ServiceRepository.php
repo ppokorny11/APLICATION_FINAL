@@ -169,7 +169,84 @@ class ServiceRepository {
 
     public function getUsers() 
     {
-        $stmt = $this->db->query("SELECT * FROM users WHERE role_id = 6 ORDER BY surname ASC");
+        $stmt = $this->db->query("SELECT * FROM users WHERE role_id = 6 || role_id = 2 ORDER BY surname ASC");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    // EMAIL SENDING SETTINGS
+    public function updateEmailSettings($id, $data)
+    {
+        $stmt = $this->db->prepare("UPDATE service_email_set SET 
+            `send_email` = ?, 
+            `send_technician` = ? 
+            WHERE id = ?");
+        
+        return $stmt->execute([
+            $data['send_email'],
+            $data['send_technician'],
+            $id
+        ]);
+    }
+    
+    // EMAILS ADDRESS SETTINGS
+    public function updateEmailAddresses($id, $data)
+    {
+        $stmt = $this->db->prepare("UPDATE service_emails_address SET 
+            `email_address` = ?,
+            `description` = ?,
+            `is_active` = ?  
+            WHERE id = ?");
+        
+        return $stmt->execute([
+            $data['email_'. $id],
+            $data['description_'. $id],
+            $data['is_active_'. $id],
+            $id
+        ]);
+    }
+
+    public function getEmailSettings($id)
+    {
+        $stmt = $this->db->prepare("SELECT * FROM service_email_set WHERE id = ?");
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function getEmailAddresses()
+    {
+        $stmt = $this->db->query("SELECT * FROM service_emails_address");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function isEmailSendActive() 
+    {
+        $stmt = $this->db->query("SELECT * FROM service_email_set WHERE id = 1");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // SEND NOTIFICATION EMAIL
+    public function sendNotification()
+    {
+       $stmt = $this->db->query("SELECT * FROM service_emails_address 
+       WHERE is_active = 1 AND email_address IS NOT NULL 
+       ORDER BY id ASC");
+       return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // SELECTION OF SERVICE BY ID AND DEATILS FOR EMAIL NOTIFICATION
+    public function getServiceDetailsForEmail(int $id): array
+    {
+        $stmt = $this->db->prepare("
+            SELECT so.*, u.first_name AS first_name, u.surname AS surname, u.email AS email,
+            edt.id_stanice AS station_id, edt.oznaceni_stanice AS oznaceni_stanice, edt.obec AS obec, 
+            edt.ulice AS ulice, edt.cislo_popisne AS psc, edt.oblast AS oblast
+            FROM service_orders so
+            LEFT JOIN users u ON u.id = so.user_id
+            LEFT JOIN exchanger_data_table edt ON edt.id_stanice = so.station_id
+            WHERE so.id = ?
+        ");
+        $stmt->execute([$id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    
 }

@@ -51,7 +51,9 @@ export const ICONS = {
         // SERVICE MODULES
         SERVICE: 'bi-motherboard',
         SERVICE_ADD: 'bi-plus-circle',
-        SERVICE_LIST: 'bi-card-list'
+        SERVICE_LIST: 'bi-card-list',
+        SERVICE_EMAIL: 'bi-envelope-check',
+        SERVICE_EMAIL_AT: 'bi-envelope-at'
     },
 
     ROLES: {

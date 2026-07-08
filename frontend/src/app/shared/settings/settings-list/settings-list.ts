@@ -78,7 +78,6 @@ export class SettingsList {
   activateRole(role: any) {
     this.api.put(`/api/settings/roles/active/${role.id}`, {})
       .subscribe(() => {
-        //console.log(user.id);
         this.loadData();
       });
   }
@@ -86,7 +85,6 @@ export class SettingsList {
   deactivateRole(role: any) {
     this.api.put(`/api/settings/roles/deactive/${role.id}`, {})
       .subscribe(() => {
-        //console.log(user.id);
         this.loadData();
       });
   }

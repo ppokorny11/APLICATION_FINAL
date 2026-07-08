@@ -87,10 +87,19 @@ use App\Modules\Service\ServiceController;
 $router->get('/api/service-orders', [ServiceController::class, 'index']);
 $router->get('/api/service-orders/exchanger-data', [ServiceController::class, 'getExchangerData']);
 $router->get('/api/service-orders/users', [ServiceController::class, 'getUsers']);
+$router->get('/api/service-orders/send-active', [ServiceController::class, 'isEmailSendActive']);
+$router->get('/api/service-orders/email-settings/{id}', [ServiceController::class, 'getEmailSettings']);
+$router->get('/api/service-orders/email-addresses', [ServiceController::class, 'getEmailAddresses']);
 $router->get('/api/service-orders/{id}', [ServiceController::class, 'show']);
 $router->post('/api/service-orders', [ServiceController::class, 'insert']);
 $router->put('/api/service-orders/{id}', [ServiceController::class, 'update']);
 $router->delete('/api/service-orders/{id}', [ServiceController::class, 'delete']);
+// EMAIL SETTINGS
+$router->put('/api/service-orders/email-settings/{id}', [ServiceController::class, 'updateEmailSettings']);
+// EMAIL ADDRESS SETTINGS
+$router->put('/api/service-orders/email-addresses/{id}', [ServiceController::class, 'updateEmailAddress']);
+// SEND NOTIFICATION EMAIL
+$router->post('/api/service-orders/send-notification/{id}', [ServiceController::class, 'sendNotification']);
 
 // DUPLICATE STATION
 $router->post('/api/duplicate/basic', [ExchangerController::class, 'createDuplicateBasic']);

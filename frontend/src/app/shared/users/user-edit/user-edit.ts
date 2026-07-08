@@ -55,18 +55,18 @@ export class UserEdit {
     this.id = Number(this.route.snapshot.paramMap.get('id'));
 
     this.loadRoles();
-    this.loadUser();
+    
   }
 
   loadRoles() {
     this.api.get('/api/roles').subscribe((res: any) => {
       this.roles.set(res);
+      this.loadUser();
     });
   }
 
   loadUser() {
     this.api.get(`/api/users/${this.id}`).subscribe((user: any) => {
-
       this.form.patchValue({
         first_name: user.first_name,
         surname: user.surname,

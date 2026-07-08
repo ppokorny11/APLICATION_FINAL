@@ -78,6 +78,25 @@
                     <td colspan="10"></td>
                     <td class="text-center" colspan="2"><strong>{{GLOBAL.TOTAL_RESULTS}} {{ total() }}</strong></td>
                 </tr>
+                <tr>
+                    <td colspan="5" style="background: none; border: none;">
+                        
+                        <button type="button" class="btn btn-add-private" (click)="exportExcel()">
+
+                            <i class="bi bi-file-earmark-excel"></i>
+
+                            Export Excel
+
+                        </button>
+                        <button class="btn btn-delete-private" (click)="exportPdf()">
+
+                            <i class="bi bi-file-earmark-pdf"></i>
+
+                            Export PDF
+
+                        </button>
+                    </td>
+                </tr>
             </tfoot>
         </table>
     </div>

@@ -336,6 +336,15 @@ export const routes: Routes = [
             .then(m => m.ServiceModulEdit),
         canActivate: [permissionGuard],
         data: { permission: 'admin.users.view'}
+      },
+
+      {
+        path: 'service/email',
+        loadComponent: () =>
+          import('./shared/service-modul/service-email/service-email')
+            .then(m => m.ServiceEmail),
+        canActivate: [permissionGuard],
+        data: { permission: 'admin.users.view'}
       }
     ]
 
